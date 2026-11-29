@@ -17,23 +17,23 @@ sealed interface Screen {
             get() = this
     }
 
+    interface PlatformScreen: Screen {
+        val platform: Platform
+    }
+
     interface NoBottomBarScreen
 
     @Serializable
     data object Profiles: RootScreen
 
-    interface ProfileScreen {
-        val platform: Platform
-    }
-
     @Serializable
-    data class ProfileExpanded(override val platform: Platform): Screen, ProfileScreen {
+    data class ProfileExpanded(override val platform: Platform): PlatformScreen {
         override val rootScreen: RootScreen
             get() = Profiles
     }
 
     @Serializable
-    data class ProfileSettings(override val platform: Platform): Screen, ProfileScreen, NoBottomBarScreen {
+    data class ProfileSettings(override val platform: Platform): PlatformScreen, NoBottomBarScreen {
         override val rootScreen: RootScreen
             get() = Profiles
     }

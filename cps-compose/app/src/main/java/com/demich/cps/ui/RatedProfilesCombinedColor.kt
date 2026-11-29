@@ -75,7 +75,7 @@ private fun colorState(
 
 private fun Screen.platformOrNull(): Platform? =
     when (this) {
-        is Screen.ProfileScreen -> platform
+        is Screen.PlatformScreen -> platform
         else -> null
     }
 
