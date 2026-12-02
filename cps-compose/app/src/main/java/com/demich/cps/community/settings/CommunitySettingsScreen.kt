@@ -25,7 +25,6 @@ import com.demich.cps.ui.platformLogoPainterOrThrow
 import com.demich.cps.ui.settings.Item
 import com.demich.cps.ui.settings.MultiSelectEnum
 import com.demich.cps.ui.settings.Select
-import com.demich.cps.ui.settings.SelectEnum
 import com.demich.cps.ui.settings.SettingsColumn
 import com.demich.cps.ui.settings.SettingsContainerScope
 import com.demich.cps.ui.settings.SettingsSectionHeader
@@ -100,10 +99,11 @@ private fun CommunitySettingsScreen() {
 @Composable
 context(scope: SettingsContainerScope, storage: CommunitySettingsDataStore)
 private fun DefaultTabSettingsItem() {
-    SelectEnum(
+    Select(
         item = storage.codeforcesDefaultTab,
         title = "Default tab",
-        options = [MAIN, TOP, RECENT]
+        options = [MAIN, TOP, RECENT],
+        optionTitle = { Text(text = it.name) }
     )
 }
 

@@ -113,24 +113,6 @@ fun <T> SelectSubtitled(
 
 @Composable
 context(scope: SettingsContainerScope)
-fun <T: Enum<T>> SelectEnum(
-    title: String,
-    description: String = "",
-    item: DataStoreItem<T>,
-    options: Iterable<T>,
-    optionTitle: @Composable (T) -> Unit = { Text(text = it.name) }
-) {
-    Select(
-        title = title,
-        description = description,
-        item = item,
-        options = options,
-        optionTitle = optionTitle
-    )
-}
-
-@Composable
-context(scope: SettingsContainerScope)
 fun <T: Enum<T>> MultiSelectEnum(
     title: String,
     item: DataStoreItem<Set<T>>,
