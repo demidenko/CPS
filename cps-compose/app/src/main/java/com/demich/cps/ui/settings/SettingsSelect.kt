@@ -28,13 +28,11 @@ context(scope: SettingsContainerScope)
 fun <T> Select(
     title: String,
     description: String = "",
-    item: DataStoreItem<T>,
     options: Iterable<T>,
-    optionTitle: @Composable (T) -> Unit
+    selected: T,
+    optionTitle: @Composable (T) -> Unit,
+    onChange: (T) -> Unit
 ) {
-    val scope = backgroundCoroutineScope
-    val selectedOption by collectItemAsState { item }
-
     var showChangeDialog by rememberSaveable { mutableStateOf(false) }
 
     ItemWithTrailer(
@@ -43,7 +41,7 @@ fun <T> Select(
     ) {
         TextButton(onClick = { showChangeDialog = true }) {
             ProvideTextStyle(TextStyle(fontSize = CPSFontSize.settingsTitle, color = cpsColors.accent)) {
-                optionTitle(selectedOption)
+                optionTitle(selected)
             }
         }
     }
@@ -52,12 +50,63 @@ fun <T> Select(
         CPSDialogSelect(
             title = title,
             options = options,
-            initSelected = selectedOption,
+            initSelected = selected,
             optionTitle = optionTitle,
             onDismissRequest = { showChangeDialog = false },
-            onSelectOption = {
-                item.saveIn(scope, it)
-            }
+            onSelectOption = onChange
+        )
+    }
+}
+
+@Composable
+context(scope: SettingsContainerScope)
+fun <T> Select(
+    title: String,
+    description: String = "",
+    item: DataStoreItem<T>,
+    options: Iterable<T>,
+    optionTitle: @Composable (T) -> Unit
+) {
+    val scope = backgroundCoroutineScope
+    val selected by collectItemAsState { item }
+
+    Select(
+        title = title,
+        description = description,
+        options = options,
+        selected = selected,
+        optionTitle = optionTitle,
+        onChange = {
+            item.saveIn(scope, it)
+        }
+    )
+}
+
+@Composable
+context(scope: SettingsContainerScope)
+fun <T> SelectSubtitled(
+    title: String,
+    options: Iterable<T>,
+    selected: T,
+    optionTitle: @Composable (T) -> Unit,
+    onChange: (T) -> Unit
+) {
+    var showChangeDialog by rememberSaveable { mutableStateOf(false) }
+
+    Subtitled(
+        modifier = Modifier.clickable { showChangeDialog = true },
+        title = title,
+        subtitle = { optionTitle(selected) }
+    )
+
+    if (showChangeDialog) {
+        CPSDialogSelect(
+            title = title,
+            options = options,
+            initSelected = selected,
+            optionTitle = optionTitle,
+            onDismissRequest = { showChangeDialog = false },
+            onSelectOption = onChange
         )
     }
 }
@@ -71,31 +120,21 @@ fun <T> SelectSubtitled(
     onOptionSaved: suspend (T) -> Unit,
     optionTitle: @Composable (T) -> Unit
 ) {
-    val selectedOption by collectItemAsState { item }
-    var showChangeDialog by rememberSaveable { mutableStateOf(false) }
+    val selected by collectItemAsState { item }
+    val scope = backgroundCoroutineScope
 
-    Subtitled(
-        modifier = Modifier.clickable { showChangeDialog = true },
+    SelectSubtitled(
         title = title,
-        subtitle = { optionTitle(selectedOption) }
-    )
-
-    if (showChangeDialog) {
-        val scope = backgroundCoroutineScope
-        CPSDialogSelect(
-            title = title,
-            options = options,
-            initSelected = selectedOption,
-            optionTitle = optionTitle,
-            onDismissRequest = { showChangeDialog = false },
-            onSelectOption = {
-                scope.launch {
-                    item.save(it)
-                    onOptionSaved(it)
-                }
+        options = options,
+        selected = selected,
+        optionTitle = optionTitle,
+        onChange = {
+            scope.launch {
+                item.save(it)
+                onOptionSaved(it)
             }
-        )
-    }
+        }
+    )
 }
 
 @Composable
