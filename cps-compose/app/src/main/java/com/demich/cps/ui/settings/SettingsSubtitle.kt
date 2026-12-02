@@ -17,23 +17,39 @@ import com.demich.datastore_itemized.DataStoreValue
 
 @Composable
 context(scope: SettingsContainerScope)
+fun SubtitledByValue(
+    modifier: Modifier = Modifier,
+    title: String,
+    subtitle: @Composable context(SettingsContainerScope) () -> Unit
+) {
+    Item(modifier = modifier) {
+        ColumnSpaced(
+            space = 2.dp
+        ) {
+            Title(title = title)
+            ProvideTextStyle(cpsColors.subtitleTextStyle()) {
+                subtitle()
+            }
+        }
+    }
+}
+
+@Composable
+context(scope: SettingsContainerScope)
 fun <T> SubtitledByValue(
     modifier: Modifier = Modifier,
     item: DataStoreValue<T>,
     title: String,
     subtitle: @Composable context(SettingsContainerScope) (T) -> Unit
 ) {
-    Item(modifier = modifier) {
-        val value by collectItemAsState { item }
-        ColumnSpaced(
-            space = 2.dp
-        ) {
-            Title(title = title)
-            ProvideTextStyle(cpsColors.subtitleTextStyle()) {
-                subtitle(value)
-            }
+    val value by collectItemAsState { item }
+    SubtitledByValue(
+        modifier = modifier,
+        title = title,
+        subtitle = {
+            subtitle(value)
         }
-    }
+    )
 }
 
 
