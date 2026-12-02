@@ -5,14 +5,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.byValue
 import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -120,33 +123,35 @@ private fun DurationPickerDialog(
         }
     }
 
-    var input by remember {
+    val state = remember {
         val number = when (mode) {
             HOURS -> initDuration.inWholeHours
             DAYS -> initDuration.inWholeDays
         }
-        mutableStateOf(number.toString())
+        TextFieldState(initialText = number.toString())
     }
 
-    val duration: Duration? by rememberUpdatedState(
-        input.toIntOrNull()?.let { number ->
-            when (mode) {
-                HOURS -> number.hours
-                DAYS -> number.days
+    val duration: Duration? by remember {
+        computedStateOf {
+            state.text.toString().toIntOrNull()?.let { number ->
+                when (mode) {
+                    HOURS -> number.hours
+                    DAYS -> number.days
+                }
             }
         }
-    )
+    }
 
     CPSDialog(
         onDismissRequest = onDismissRequest,
         dismissOnClickOutside = false
     ) {
         OutlinedTextField(
-            value = input,
-            onValueChange = { str ->
-                input = str.filter { it.isDigit() }
+            state = state,
+            inputTransformation = InputTransformation.byValue { current, proposed ->
+                proposed.filter { it.isDigit() }
             },
-            singleLine = true,
+            lineLimits = SingleLine,
             keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Number),
             textStyle = TextStyle(
                 color = cpsColors.content,
