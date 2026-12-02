@@ -113,32 +113,6 @@ fun <T> SelectSubtitled(
 
 @Composable
 context(scope: SettingsContainerScope)
-fun <T> SelectSubtitled(
-    title: String,
-    item: DataStoreItem<T>,
-    options: Iterable<T>,
-    onOptionSaved: suspend (T) -> Unit,
-    optionTitle: @Composable (T) -> Unit
-) {
-    val selected by collectItemAsState { item }
-    val scope = backgroundCoroutineScope
-
-    SelectSubtitled(
-        title = title,
-        options = options,
-        selected = selected,
-        optionTitle = optionTitle,
-        onChange = {
-            scope.launch {
-                item.save(it)
-                onOptionSaved(it)
-            }
-        }
-    )
-}
-
-@Composable
-context(scope: SettingsContainerScope)
 fun <T: Enum<T>> SelectEnum(
     title: String,
     description: String = "",

@@ -25,7 +25,7 @@ private fun ContestsSettingsScreen() {
             ContestPlatformsSettingsItem()
             DateConstraintsSettingsItem()
             ClistApiAccessSettingsItem()
-            AutoUpdateSettingsItem(item = settingsStorage.autoUpdateInterval)
+            AutoUpdateSettingsItem()
 
             if (devModeEnabled) {
                 DeletedContestsSettingsItem(item = unitsFactory.infoStorage().ignoredContests)
