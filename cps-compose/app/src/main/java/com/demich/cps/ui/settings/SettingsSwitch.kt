@@ -2,13 +2,13 @@ package com.demich.cps.ui.settings
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.demich.cps.ui.CPSSwitch
 import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.collectAsStateWithNull
 import com.demich.cps.utils.context
-import com.demich.cps.utils.onNotNull
 import com.demich.cps.workers.CPSPeriodicWorkProvider
 import com.demich.cps.workers.ProfilesWorker
 import com.demich.datastore_itemized.DataStoreItem
@@ -45,18 +45,16 @@ private inline fun SwitchByItem(
     description: String = "",
     crossinline onCheckedChange: suspend CoroutineScope.(Boolean) -> Unit
 ) {
-    val state = item.collectAsStateWithNull()
-    state.onNotNull { checked ->
-        val scope = backgroundCoroutineScope
-        Switch(
-            checked = checked,
-            title = title,
-            description = description
-        ) {
-            scope.launch {
-                item.save(it)
-                onCheckedChange(it)
-            }
+    val checked by item.collectAsStateWithNull()
+    val scope = backgroundCoroutineScope
+    Switch(
+        checked = checked,
+        title = title,
+        description = description
+    ) {
+        scope.launch {
+            item.save(it)
+            onCheckedChange(it)
         }
     }
 }
