@@ -17,7 +17,7 @@ import com.demich.datastore_itemized.DataStoreValue
 
 @Composable
 context(scope: SettingsContainerScope)
-fun SubtitledByValue(
+fun Subtitled(
     modifier: Modifier = Modifier,
     title: String,
     subtitle: @Composable context(SettingsContainerScope) () -> Unit
@@ -43,7 +43,7 @@ fun <T> SubtitledByValue(
     subtitle: @Composable context(SettingsContainerScope) (T) -> Unit
 ) {
     val value by collectItemAsState { item }
-    SubtitledByValue(
+    Subtitled(
         modifier = modifier,
         title = title,
         subtitle = {

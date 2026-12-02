@@ -71,18 +71,17 @@ fun <T> SelectSubtitled(
     onOptionSaved: suspend (T) -> Unit,
     optionTitle: @Composable (T) -> Unit
 ) {
+    val selectedOption by collectItemAsState { item }
     var showChangeDialog by rememberSaveable { mutableStateOf(false) }
 
-    SubtitledByValue(
+    Subtitled(
         modifier = Modifier.clickable { showChangeDialog = true },
-        item = item,
         title = title,
-        subtitle = { optionTitle(it) }
+        subtitle = { optionTitle(selectedOption) }
     )
 
     if (showChangeDialog) {
         val scope = backgroundCoroutineScope
-        val selectedOption by collectItemAsState { item }
         CPSDialogSelect(
             title = title,
             options = options,
