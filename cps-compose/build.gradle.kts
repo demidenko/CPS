@@ -46,10 +46,13 @@ fun Project.configureKotlin() {
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(javaVersion.toString()))
 
-            freeCompilerArgs.add("-Xcontext-sensitive-resolution")
-            freeCompilerArgs.add("-Xreturn-value-checker=full")
-            freeCompilerArgs.add("-Xcollection-literals")
-            freeCompilerArgs.add("-Xname-based-destructuring=name-mismatch")
+            freeCompilerArgs.apply {
+                add("-Xcontext-sensitive-resolution")
+                add("-Xreturn-value-checker=full")
+                add("-Xcollection-literals")
+                add("-Xname-based-destructuring=name-mismatch")
+                add("-Xcompanion-blocks-and-extensions")
+            }
         }
     }
 }
