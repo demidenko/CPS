@@ -56,10 +56,10 @@ class ProfilesWorker(
 }
 
 private suspend fun CodeforcesProfileManager.checkRating(context: Context) {
-    profileStorage(context).fromSnapshot {
-        val userInfo = profile.value?.userInfoOrNull() ?: return
+    profileStorage(context).run {
+        val userInfo = profile()?.userInfoOrNull() ?: return
 
-        val lastRatingChange = CodeforcesClient(apiAccess = apiAccess.value)
+        val lastRatingChange = CodeforcesClient()
             .getUserRatingChanges(handle = userInfo.handle)
             .lastOrNull() ?: return
 
