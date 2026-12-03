@@ -45,16 +45,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.launch
-import kotlin.reflect.KProperty1
 
 @Composable
 context(scope: SettingsContainerScope)
 internal fun <T> ApiAccessSettingsItem(
     item: DataStoreValue<T>,
     itemTitle: String,
-    itemSubtitle: @Composable (context(SettingsContainerScope) (T) -> Unit),
+    itemSubtitle: @Composable (context(SettingsContainerScope) (T & Any) -> Unit),
     dialogTitle: String,
-    fields: List<Pair<String, KProperty1<T & Any, String>>>,
+    fields: List<Pair<String, (T & Any) -> String>>,
     decode: (List<String>) -> T & Any,
     onSave: (T & Any) -> Unit,
     onHelp: (() -> Unit)? = null,
@@ -65,14 +64,19 @@ internal fun <T> ApiAccessSettingsItem(
         modifier = Modifier.clickable { showDialog = true },
         item = item,
         title = itemTitle,
-        subtitle = itemSubtitle
+        subtitle = {
+            when (it) {
+                null -> Text(text = "undefined")
+                else -> itemSubtitle(it)
+            }
+        }
     )
 
     if (showDialog) {
         val fieldsState = suspendAsState {
             val init = item()
             fields.map { [title, prop] ->
-                Field(title = title, initValue = init?.let { prop.get(it) } ?: "")
+                Field(title = title, initValue = init?.let { prop(it) } ?: "")
             }
         }
 

@@ -332,7 +332,6 @@ private fun CodeforcesApiAccessSettingsItem(
         itemSubtitle = {
             Text(
                 text = when {
-                    it == null -> "undefined"
                     it.key.isBlank() -> "key is empty"
                     it.secret.isBlank() -> "secret is empty"
                     else -> "ok"

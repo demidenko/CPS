@@ -28,19 +28,15 @@ internal fun ClistApiAccessSettingsItem() {
         item = storage.clistApiAccess,
         itemTitle = "Clist API access",
         itemSubtitle = {
-            if (it == null) {
-                Text(text = "undefined")
-            } else {
-                Text(
-                    text = buildAnnotatedString {
-                        append(it.login)
-                        if (it.key.isBlank()) append(" [api-key is empty]", color = cpsColors.error)
-                    },
-                    fontFamily = FontFamily.Monospace,
-                    color = cpsColors.content,
-                    fontSize = 13.sp
-                )
-            }
+            Text(
+                text = buildAnnotatedString {
+                    append(it.login)
+                    if (it.key.isBlank()) append(" [api-key is empty]", color = cpsColors.error)
+                },
+                fontFamily = FontFamily.Monospace,
+                color = cpsColors.content,
+                fontSize = 13.sp
+            )
         },
         dialogTitle = "clist.by::api",
         fields = listOf(
