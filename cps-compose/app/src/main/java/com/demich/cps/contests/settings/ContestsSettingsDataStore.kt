@@ -46,6 +46,14 @@ class ContestsSettingsDataStore(context: Context): ItemizedDataStore(context.dat
 
 private val Context.datastore by dataStoreWrapper("contests_settings")
 
+val ContestsSettingsDataStore.clistApiAccess get() =
+    combine {
+        val login = clistApiLogin.value
+        val key = clistApiKey.value
+        if (login.isBlank() && key.isBlank()) null
+        else ClistApiAccess(login = login, key = key)
+    }
+
 @Serializable
 data class ContestDateRelativeConstraints(
     val maxDuration: Duration,
@@ -59,19 +67,24 @@ data class ContestDateRelativeConstraints(
     )
 }
 
-val ContestsSettingsDataStore.clistApiAccess get() =
-    combine {
-        val login = clistApiLogin.value
-        val key = clistApiKey.value
-        if (login.isBlank() && key.isBlank()) null
-        else ClistApiAccess(login = login, key = key)
-    }
-
 val ContestsSettingsDataStore.contestsDateConstraints get() =
     combine {
         ContestDateRelativeConstraints(
             maxDuration = contestMaxDuration.value,
             nowToStartTimeMaxDuration = contestMaxNowToStart.value,
             endTimeToNowMaxDuration = contestMaxEndToNow.value
+        )
+    }
+
+data class ContestsCombinedEnabledPlatforms(
+    val platforms: Set<Platform>,
+    val clistResources: List<ClistResource>
+)
+
+val ContestsSettingsDataStore.combinedEnabledPlatforms
+    get() = combine {
+        ContestsCombinedEnabledPlatforms(
+            platforms = enabledPlatforms.value,
+            clistResources = clistAdditionalResources.value
         )
     }

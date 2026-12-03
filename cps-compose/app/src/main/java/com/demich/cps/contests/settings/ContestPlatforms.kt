@@ -31,9 +31,7 @@ import com.demich.cps.ui.settings.Subtitle
 import com.demich.cps.ui.theme.cpsColors
 import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.collectItemAsState
-import com.demich.datastore_itemized.combine
 import com.demich.datastore_itemized.edit
-import com.demich.datastore_itemized.value
 import com.demich.kotlin_stdlib_boost.toEnumSet
 import kotlinx.coroutines.launch
 
@@ -65,23 +63,10 @@ internal fun ContestPlatformsSettingsItem() {
     )
 }
 
-private data class CombinedEnabledPlatforms(
-    val platforms: Set<Platform>,
-    val clistResources: List<ClistResource>
-)
-
-private val ContestsSettingsDataStore.combinedEnabledPlatforms
-    get() = combine {
-        CombinedEnabledPlatforms(
-            platforms = enabledPlatforms.value,
-            clistResources = clistAdditionalResources.value
-        )
-    }
-
 @Composable
 context(scope: SettingsContainerScope)
 private fun EnabledPlatformsSubtitle(
-    enabledPlatforms: CombinedEnabledPlatforms
+    enabledPlatforms: ContestsCombinedEnabledPlatforms
 ) {
     Subtitle(
         selected = remember(enabledPlatforms) {
@@ -95,7 +80,7 @@ private fun EnabledPlatformsSubtitle(
 
 @Composable
 private fun ContestPlatformsSettingsItemExpandedContent(
-    enabledPlatforms: CombinedEnabledPlatforms,
+    enabledPlatforms: ContestsCombinedEnabledPlatforms,
     onCheckedChange: (Platform, Boolean) -> Unit
 ) {
     val availableSources = remember {
