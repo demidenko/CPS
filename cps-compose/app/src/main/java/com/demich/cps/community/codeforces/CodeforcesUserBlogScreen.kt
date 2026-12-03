@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.demich.cps.community.LocalCommunityUnitsFactory
 import com.demich.cps.community.follow.CodeforcesUserBlogPreview
 import com.demich.cps.features.codeforces.follow.database.CodeforcesFollowRepository
@@ -42,7 +43,6 @@ import com.demich.cps.ui.filter.filterByTokensAsSubsequence
 import com.demich.cps.ui.filter.rememberFilterState
 import com.demich.cps.utils.ProvideSystemTimeEachMinute
 import com.demich.cps.utils.backgroundFetchStateHost
-import com.demich.cps.utils.collectAsStateWithLifecycle
 import com.demich.cps.utils.rememberUUIDState
 import com.sebaslogen.resaca.viewModelScoped
 import kotlinx.coroutines.flow.Flow
@@ -81,9 +81,9 @@ private fun CodeforcesUserBlogScreen(
         .flowOfFetchBlogEntries(blogId = blogId, repository = unitsFactory::followRepository, key = uuidState.value)
         .collectAsState()
 
-    val userBlogInfo by collectAsStateWithLifecycle {
+    val userBlogInfo by remember(blogId) {
         unitsFactory.followRepository().flowOfUserBlogInfo(blogId = blogId)
-    }
+    }.collectAsStateWithLifecycle(initialValue = null) // TODO: nullable starts with null
 
     CodeforcesUserBlogScreen(
         userBlogInfo = userBlogInfo,
