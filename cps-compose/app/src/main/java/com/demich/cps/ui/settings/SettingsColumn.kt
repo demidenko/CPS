@@ -28,6 +28,18 @@ inline fun SettingsColumn(
     modifier: Modifier = Modifier,
     content: @Composable context(SettingsContainerScope) () -> Unit
 ) {
+    val container = SettingsContainerScope { modifier, content ->
+        Box(
+            modifier = modifier
+                .background(cpsColors.backgroundAdditional, RoundedCornerShape(4.dp))
+                .fillMaxWidth()
+                .padding(all = 10.dp),
+            contentAlignment = Alignment.CenterStart
+        ) {
+            content()
+        }
+    }
+
     val border: Dp = 10.dp
     //spaceBy adds space only between items but start + end required too
     ColumnSpaced(
@@ -38,7 +50,7 @@ inline fun SettingsColumn(
             .verticalScroll(rememberScrollState())
     ) {
         Spacer(modifier = Modifier.fillMaxWidth())
-        context(SettingsColumnScopeInstance) {
+        context(container) {
             content()
         }
         Spacer(modifier = Modifier.fillMaxWidth())
@@ -71,22 +83,4 @@ inline fun SettingsSectionHeader(
         }
     }
     content()
-}
-
-object SettingsColumnScopeInstance: SettingsContainerScope {
-    @Composable
-    override fun append(
-        modifier: Modifier,
-        content: @Composable () -> Unit
-    ) {
-        Box(
-            modifier = modifier
-                .background(cpsColors.backgroundAdditional, RoundedCornerShape(4.dp))
-                .fillMaxWidth()
-                .padding(all = 10.dp),
-            contentAlignment = Alignment.CenterStart
-        ) {
-            content()
-        }
-    }
 }

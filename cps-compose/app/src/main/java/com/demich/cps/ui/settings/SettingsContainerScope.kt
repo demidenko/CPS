@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 
-interface SettingsContainerScope {
+fun interface SettingsContainerScope {
     @Composable
     fun append(
         modifier: Modifier,
