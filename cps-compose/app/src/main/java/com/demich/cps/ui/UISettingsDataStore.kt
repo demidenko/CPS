@@ -13,11 +13,7 @@ import com.demich.datastore_itemized.value
 val Context.settingsUI: UISettingsDataStore
     get() = UISettingsDataStore(this)
 
-class UISettingsDataStore(context: Context): ItemizedDataStore(context.settingsUI_dataStore) {
-    companion object {
-        private val Context.settingsUI_dataStore by dataStoreWrapper("settings_ui")
-    }
-
+class UISettingsDataStore(context: Context): ItemizedDataStore(context.datastore) {
     val devModeEnabled = itemBoolean(name = "develop_enabled", defaultValue = false)
 
     val darkLightMode = itemEnum<DarkLightMode>(name = "dark_light_mode", defaultValue = SYSTEM)
@@ -30,6 +26,8 @@ class UISettingsDataStore(context: Context): ItemizedDataStore(context.settingsU
 
     val navigationLayoutType = itemEnum<NavigationLayoutType>(name = "navigation_bar_layout", defaultValue = start)
 }
+
+private val Context.datastore by dataStoreWrapper("settings_ui")
 
 val UISettingsDataStore.uiSpecs get() = combine {
     CPSUISpecs(

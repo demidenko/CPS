@@ -20,12 +20,7 @@ import kotlin.time.Instant
 val Context.settingsContests: ContestsSettingsDataStore
     get() = ContestsSettingsDataStore(this)
 
-class ContestsSettingsDataStore(context: Context): ItemizedDataStore(context.contests_settings_dataStore) {
-
-    companion object {
-        private val Context.contests_settings_dataStore by dataStoreWrapper("contests_settings")
-    }
-
+class ContestsSettingsDataStore(context: Context): ItemizedDataStore(context.datastore) {
     val enabledPlatforms = itemEnumSet<Platform>(name = "enabled_platforms")
     val clistAdditionalResources = jsonCPS.itemList<ClistResource>(name = "clist_additional_resources")
 
@@ -61,6 +56,8 @@ class ContestsSettingsDataStore(context: Context): ItemizedDataStore(context.con
 
     val autoUpdateInterval = jsonCPS.itemNullable<Duration>(name = "autoupdate_interval")
 }
+
+private val Context.datastore by dataStoreWrapper("contests_settings")
 
 @Serializable
 data class ContestDateRelativeConstraints(

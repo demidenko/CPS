@@ -19,11 +19,7 @@ import com.demich.datastore_itemized.value
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.Serializable
 
-class CodeforcesMonitorDataStore(context: Context): ItemizedDataStore(context.cf_monitor_dataStore) {
-    companion object {
-        private val Context.cf_monitor_dataStore by dataStoreWrapper(name = "cf_monitor")
-    }
-
+class CodeforcesMonitorDataStore(context: Context): ItemizedDataStore(context.datastore) {
     val args = jsonCPS.itemNullable<CodeforcesMonitorArgs>(name = "args")
 
     val lastRequestFailureMsg = jsonCPS.itemNullable<String>(name = "last_request_failure_msg")
@@ -44,6 +40,8 @@ class CodeforcesMonitorDataStore(context: Context): ItemizedDataStore(context.cf
 
     suspend fun reset() = resetAll()
 }
+
+private val Context.datastore by dataStoreWrapper(name = "cf_monitor")
 
 @Serializable
 data class CodeforcesMonitorArgs(

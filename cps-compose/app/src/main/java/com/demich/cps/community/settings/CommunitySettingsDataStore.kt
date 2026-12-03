@@ -16,11 +16,7 @@ import com.demich.datastore_itemized.value
 val Context.settingsCommunity: CommunitySettingsDataStore
     get() = CommunitySettingsDataStore(this)
 
-class CommunitySettingsDataStore(context: Context): ItemizedDataStore(context.community_settings_dataStore) {
-    companion object {
-        private val Context.community_settings_dataStore by dataStoreWrapper("community_settings")
-    }
-
+class CommunitySettingsDataStore(context: Context): ItemizedDataStore(context.datastore) {
     val codeforcesDefaultTab = itemEnum<CodeforcesTab>(name = "cf_default_tab", defaultValue = TOP)
     val codeforcesLocale = jsonCPS.item<CodeforcesLocale>(name = "cf_locale") {
         if (isRuSystemLanguage()) RU else EN
@@ -35,6 +31,8 @@ class CommunitySettingsDataStore(context: Context): ItemizedDataStore(context.co
 
     val renderAllPages = itemBoolean(name = "render_all_pages", defaultValue = true)
 }
+
+private val Context.datastore by dataStoreWrapper("community_settings")
 
 val CommunitySettingsDataStore.codeforcesScreenSpecs
     get() = combine {

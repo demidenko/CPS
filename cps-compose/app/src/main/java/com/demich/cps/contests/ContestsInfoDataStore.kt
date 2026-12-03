@@ -7,14 +7,12 @@ import com.demich.cps.utils.jsonCPS
 import com.demich.datastore_itemized.ItemizedDataStore
 import com.demich.datastore_itemized.dataStoreWrapper
 
-class ContestsInfoDataStore(context: Context): ItemizedDataStore(context.contests_info_datastore) {
-    companion object {
-        private val Context.contests_info_datastore by dataStoreWrapper(name = "contests_list_info")
-    }
-
+class ContestsInfoDataStore(context: Context): ItemizedDataStore(context.datastore) {
     val ignoredContests = jsonCPS.item(name = "ignored_contests") {
         emptyTimedCollection<ContestCompositeId>()
     }
 
     val settingsSnapshot = jsonCPS.itemNullable<ContestsFetchSettingsSnapshot>(name = "settings_snapshot")
 }
+
+private val Context.datastore by dataStoreWrapper(name = "contests_list_info")

@@ -10,9 +10,7 @@ val Context.settingsProfiles: ProfilesSettingsStorage
     get() = ProfilesSettingsStorage(context = this)
 
 class ProfilesSettingsStorage(context: Context): ItemizedDataStore(context.dataStore) {
-    companion object {
-        private val Context.dataStore by dataStoreWrapper(name = "profiles_settings")
-    }
-
     val platformsOrder = jsonCPS.itemList<Platform>(name = "platforms_order")
 }
+
+private val Context.dataStore by dataStoreWrapper(name = "profiles_settings")
