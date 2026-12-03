@@ -3,9 +3,8 @@ package com.demich.cps.ui.lazylist
 import androidx.compose.foundation.lazy.LazyListItemInfo
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.snapshotFlow
+import com.demich.cps.utils.zipWithPrev
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 
 suspend fun LazyListState.autoScrollToTop(
@@ -32,18 +31,3 @@ fun LazyListState.trackFirstVisibleChanges(
             else -> false
         }
     }
-
-private fun <T, R> Flow<T>.zipWithPrev(
-    transform: (T, T) -> R
-): Flow<R> = flow {
-    var prev: Any? = UNDEFINED
-    collect {
-        prev.let { prev ->
-            @Suppress("UNCHECKED_CAST")
-            if (prev !== UNDEFINED) emit(transform(prev as T, it))
-        }
-        prev = it
-    }
-}
-
-private object UNDEFINED

@@ -9,7 +9,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -89,3 +91,18 @@ fun ViewModel.uniqueLaunch(mutex: Mutex, block: suspend CoroutineScope.() -> Uni
         }
     }
 }
+
+fun <T, R> Flow<T>.zipWithPrev(
+    transform: (T, T) -> R
+): Flow<R> = flow {
+    var prev: Any? = UNDEFINED
+    collect {
+        prev.let { prev ->
+            @Suppress("UNCHECKED_CAST")
+            if (prev !== UNDEFINED) emit(transform(prev as T, it))
+        }
+        prev = it
+    }
+}
+
+private object UNDEFINED
