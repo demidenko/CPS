@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
@@ -47,6 +48,7 @@ import com.demich.cps.ui.theme.CPSColors
 import com.demich.cps.ui.theme.CPSRatingColors
 import com.demich.cps.ui.theme.cpsColors
 import com.demich.cps.utils.backgroundCoroutineScope
+import com.demich.cps.utils.collectItemAsState
 import com.demich.cps.utils.context
 import com.demich.cps.utils.emptyTimedCollection
 import com.demich.cps.utils.jsonCPS
@@ -326,8 +328,10 @@ private fun CodeforcesApiAccessSettingsItem(
     val uriHandler = LocalUriHandler.current
     val scope = backgroundCoroutineScope
 
+    val value by collectItemAsState { profileStorage.apiAccess }
+
     ApiAccessSettingsItem(
-        item = profileStorage.apiAccess,
+        value = value,
         itemTitle = "Api access",
         itemSubtitle = {
             Text(

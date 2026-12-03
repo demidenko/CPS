@@ -37,8 +37,6 @@ import com.demich.cps.ui.CPSIconButton
 import com.demich.cps.ui.CPSIcons
 import com.demich.cps.ui.dialogs.CPSDialog
 import com.demich.cps.ui.dialogs.CPSDialogCancelAcceptButtons
-import com.demich.cps.utils.collectItemAsState
-import com.demich.datastore_itemized.DataStoreValue
 import com.sebaslogen.resaca.viewModelScoped
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,7 +47,7 @@ import kotlinx.coroutines.launch
 @Composable
 context(scope: SettingsContainerScope)
 internal fun <T> ApiAccessSettingsItem(
-    item: DataStoreValue<T>,
+    value: T,
     itemTitle: String,
     itemSubtitle: @Composable (context(SettingsContainerScope) (T & Any) -> Unit),
     dialogTitle: String,
@@ -59,9 +57,6 @@ internal fun <T> ApiAccessSettingsItem(
     onHelp: (() -> Unit)? = null,
     checkBlock: suspend (T & Any) -> Unit // TODO nullable lambda
 ) {
-    val state = collectItemAsState { item }
-    val value = state.value
-
     var showDialog by rememberSaveable { mutableStateOf(false) }
 
     Subtitled(

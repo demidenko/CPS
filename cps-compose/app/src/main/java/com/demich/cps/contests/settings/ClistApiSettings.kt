@@ -2,6 +2,7 @@ package com.demich.cps.contests.settings
 
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
@@ -14,18 +15,21 @@ import com.demich.cps.ui.settings.SettingsContainerScope
 import com.demich.cps.ui.theme.cpsColors
 import com.demich.cps.utils.append
 import com.demich.cps.utils.backgroundCoroutineScope
+import com.demich.cps.utils.collectItemAsState
 import com.demich.datastore_itemized.edit
 import com.demich.datastore_itemized.value
 import kotlinx.coroutines.launch
 
 @Composable
 context(scope: SettingsContainerScope, storage: ContestsSettingsDataStore)
-internal fun ClistApiAccessSettingsItem() {
+fun ClistApiAccessSettingsItem() {
     val uriHandler = LocalUriHandler.current
     val scope = backgroundCoroutineScope
 
+    val value by collectItemAsState { storage.clistApiAccess }
+
     ApiAccessSettingsItem(
-        item = storage.clistApiAccess,
+        value = value,
         itemTitle = "Clist API access",
         itemSubtitle = {
             Text(
