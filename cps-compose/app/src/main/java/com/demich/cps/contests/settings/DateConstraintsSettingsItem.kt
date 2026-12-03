@@ -31,20 +31,19 @@ import com.demich.cps.ui.settings.Expandable
 import com.demich.cps.ui.settings.SettingsContainerScope
 import com.demich.cps.ui.settings.Subtitle
 import com.demich.cps.ui.theme.cpsColors
-import com.demich.cps.utils.backgroundCoroutineScope
-import com.demich.cps.utils.collectItemAsState
-import com.demich.datastore_itemized.saveIn
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 
 @Composable
-context(scope: SettingsContainerScope, storage: ContestsSettingsDataStore)
-internal fun DateConstraintsSettingsItem() {
-    val scope = backgroundCoroutineScope
+context(scope: SettingsContainerScope)
+fun DateConstraintsSettingsItem(
+    dateConstraints: ContestDateRelativeConstraints,
+    onMaxDurationChange: (Duration) -> Unit,
+    onNowToStartTimeMaxDurationChange: (Duration) -> Unit,
+    onEndTimeToNowMaxDurationChange: (Duration) -> Unit
 
-    val dateConstraints by collectItemAsState { storage.contestsDateConstraints }
-
+) {
     Expandable(
         title = "Date constraints",
         collapsedContent = {
@@ -55,17 +54,17 @@ internal fun DateConstraintsSettingsItem() {
                 DurationRow(
                     title = "Max duration = ",
                     duration = dateConstraints.maxDuration,
-                    onDurationChange = { storage.contestMaxDuration.saveIn(scope, it) }
+                    onDurationChange = onMaxDurationChange
                 )
                 DurationRow(
                     title = "Max start - now = ",
                     duration = dateConstraints.nowToStartTimeMaxDuration,
-                    onDurationChange = { storage.contestMaxNowToStart.saveIn(scope, it) }
+                    onDurationChange = onNowToStartTimeMaxDurationChange
                 )
                 DurationRow(
                     title = "Max now - end = ",
                     duration = dateConstraints.endTimeToNowMaxDuration,
-                    onDurationChange = { storage.contestMaxEndToNow.saveIn(scope, it) }
+                    onDurationChange = onEndTimeToNowMaxDurationChange
                 )
             }
         }

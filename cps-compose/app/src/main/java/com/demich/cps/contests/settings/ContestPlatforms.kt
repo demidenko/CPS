@@ -29,17 +29,14 @@ import com.demich.cps.ui.settings.Expandable
 import com.demich.cps.ui.settings.SettingsContainerScope
 import com.demich.cps.ui.settings.Subtitle
 import com.demich.cps.ui.theme.cpsColors
-import com.demich.cps.utils.backgroundCoroutineScope
-import com.demich.cps.utils.collectItemAsState
-import com.demich.datastore_itemized.edit
 import com.demich.kotlin_stdlib_boost.toEnumSet
-import kotlinx.coroutines.launch
 
 @Composable
-context(scope: SettingsContainerScope, storage: ContestsSettingsDataStore)
-internal fun ContestPlatformsSettingsItem() {
-    val enabledPlatforms by collectItemAsState { storage.combinedEnabledPlatforms }
-
+context(scope: SettingsContainerScope)
+fun ContestPlatformsSettingsItem(
+    enabledPlatforms: ContestsCombinedEnabledPlatforms,
+    onCheckedChange: (Platform, Boolean) -> Unit
+) {
     Expandable(
         title = "Platforms",
         collapsedContent = {
@@ -48,16 +45,9 @@ internal fun ContestPlatformsSettingsItem() {
             )
         },
         expandedContent = {
-            val scope = backgroundCoroutineScope
             ContestPlatformsSettingsItemExpandedContent(
                 enabledPlatforms = enabledPlatforms,
-                onCheckedChange = { platform, checked ->
-                    scope.launch {
-                        storage.enabledPlatforms.edit {
-                            if (checked) add(platform) else remove(platform)
-                        }
-                    }
-                }
+                onCheckedChange = onCheckedChange
             )
         }
     )

@@ -2,7 +2,6 @@ package com.demich.cps.contests.settings
 
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
@@ -12,22 +11,17 @@ import com.demich.cps.platforms.clients.ClistClient
 import com.demich.cps.ui.settings.ApiAccessSettingsItem
 import com.demich.cps.ui.settings.SettingsContainerScope
 import com.demich.cps.ui.theme.cpsColors
-import com.demich.cps.utils.backgroundCoroutineScope
-import com.demich.cps.utils.collectItemAsState
-import com.demich.datastore_itemized.edit
-import com.demich.datastore_itemized.value
-import kotlinx.coroutines.launch
 
 @Composable
-context(scope: SettingsContainerScope, storage: ContestsSettingsDataStore)
-fun ClistApiAccessSettingsItem() {
+context(scope: SettingsContainerScope)
+fun ClistApiAccessSettingsItem(
+    apiAccess: ClistApiAccess?,
+    onChange: (ClistApiAccess) -> Unit
+) {
     val uriHandler = LocalUriHandler.current
-    val scope = backgroundCoroutineScope
-
-    val value by collectItemAsState { storage.clistApiAccess }
 
     ApiAccessSettingsItem(
-        value = value,
+        value = apiAccess,
         itemTitle = "Clist API access",
         itemSubtitle = {
             Text(
@@ -45,14 +39,7 @@ fun ClistApiAccessSettingsItem() {
         decode = { list ->
             ClistApiAccess(login = list[0], key = list[1])
         },
-        onSave = {
-            scope.launch {
-                storage.edit {
-                    clistApiLogin.value = it.login
-                    clistApiKey.value = it.key
-                }
-            }
-        },
+        onSave = onChange,
         onHelp = {
             uriHandler.openUri(ClistUrls.apiHelp)
         },
