@@ -33,6 +33,7 @@ inline fun SettingsColumn(
     ColumnSpaced(
         space = border,
         modifier = modifier
+            .background(cpsColors.backgroundNavigation)
             .padding(horizontal = border)
             .verticalScroll(rememberScrollState())
     ) {
