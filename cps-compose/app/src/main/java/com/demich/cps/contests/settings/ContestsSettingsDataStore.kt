@@ -26,23 +26,10 @@ class ContestsSettingsDataStore(context: Context): ItemizedDataStore(context.dat
 
     val clistApiLogin = itemString(name = "clist_api_login")
     val clistApiKey = itemString(name = "clist_api_key")
-    val clistApiAccess = combine {
-        val login = clistApiLogin.value
-        val key = clistApiKey.value
-        if (login.isBlank() && key.isBlank()) null
-        else ClistApiAccess(login = login, key = key)
-    }
 
     val contestMaxDuration = jsonCPS.item(name = "contest_max_duration", defaultValue = 30.days)
     val contestMaxNowToStart = jsonCPS.item(name = "contest_max_now_to_start", defaultValue = 120.days)
     val contestMaxEndToNow = jsonCPS.item(name = "contest_max_end_to_now", defaultValue = 7.days)
-    val contestsDateConstraints = combine {
-        ContestDateRelativeConstraints(
-            maxDuration = contestMaxDuration.value,
-            nowToStartTimeMaxDuration = contestMaxNowToStart.value,
-            endTimeToNowMaxDuration = contestMaxEndToNow.value
-        )
-    }
 
     val fetchPriorityLists = jsonCPS.itemMap(name = "loading_priorities") {
         ContestsFetchSource.entries.sortedWith(
@@ -71,3 +58,20 @@ data class ContestDateRelativeConstraints(
         maxDuration = maxDuration
     )
 }
+
+val ContestsSettingsDataStore.clistApiAccess get() =
+    combine {
+        val login = clistApiLogin.value
+        val key = clistApiKey.value
+        if (login.isBlank() && key.isBlank()) null
+        else ClistApiAccess(login = login, key = key)
+    }
+
+val ContestsSettingsDataStore.contestsDateConstraints get() =
+    combine {
+        ContestDateRelativeConstraints(
+            maxDuration = contestMaxDuration.value,
+            nowToStartTimeMaxDuration = contestMaxNowToStart.value,
+            endTimeToNowMaxDuration = contestMaxEndToNow.value
+        )
+    }
