@@ -34,8 +34,8 @@ private fun ContestsSettingsScreen() {
     val specsState = remember { settingsStorage.flowOfSpecs() }
         .collectAsState(initial = null)
 
-    specsState.onNotNull { specs ->
-        SettingsColumn {
+    SettingsColumn {
+        specsState.onNotNull { specs ->
             ContestPlatformsSettingsItem(
                 enabledPlatforms = specs.enabledPlatforms,
                 onCheckedChange = { platform, checked ->
@@ -84,10 +84,10 @@ private fun ContestsSettingsScreen() {
                     }
                 }
             )
+        }
 
-            if (devModeEnabled) {
-                DeletedContestsSettingsItem(item = unitsFactory.infoStorage().ignoredContests)
-            }
+        if (devModeEnabled) {
+            DeletedContestsSettingsItem(item = unitsFactory.infoStorage().ignoredContests)
         }
     }
 
