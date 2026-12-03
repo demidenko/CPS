@@ -17,8 +17,6 @@ import com.demich.cps.ui.dialogs.CPSDialogSelect
 import com.demich.cps.ui.theme.cpsColors
 import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.collectItemAsState
-import com.demich.cps.utils.collectUntilFirst
-import com.demich.cps.utils.onNotNull
 import com.demich.datastore_itemized.DataStoreItem
 import com.demich.datastore_itemized.saveIn
 import kotlinx.coroutines.launch
@@ -121,36 +119,36 @@ fun <T: Enum<T>> MultiSelectEnum(
     onNewSelected: suspend (Set<T>) -> Unit,
     optionContent: @Composable (T) -> Unit = { Text(text = optionName(it)) }
 ) {
+    val state = collectItemAsState { item }
+    val selected = state.value
+
     var showChangeDialog by rememberSaveable { mutableStateOf(false) }
 
-    SubtitledByValue(
-        item = item,
+    Subtitled(
         title = title,
         modifier = Modifier.clickable { showChangeDialog = true }
-    ) { newsFeeds ->
+    ) {
         Subtitle(
-            selected = newsFeeds,
+            selected = selected,
             name = optionName
         )
     }
 
     if (showChangeDialog) {
-        val selectedState = item.collectUntilFirst()
-        selectedState.onNotNull { selected ->
-            val scope = backgroundCoroutineScope
-            CPSDialogMultiSelectEnum(
-                title = title,
-                options = options,
-                initSelected = selected,
-                optionContent = optionContent,
-                onDismissRequest = { showChangeDialog = false },
-                onSaveSelected = {
-                    scope.launch {
-                        item.save(it)
-                        onNewSelected(it - selected)
-                    }
+        val scope = backgroundCoroutineScope
+        CPSDialogMultiSelectEnum(
+            title = title,
+            options = options,
+            initSelected = selected,
+            optionContent = optionContent,
+            onDismissRequest = { showChangeDialog = false },
+            onSaveSelected = {
+                val diff = it - selected
+                scope.launch {
+                    item.save(it)
+                    onNewSelected(diff) // TODO: remove it and track flow globally
                 }
-            )
-        }
+            }
+        )
     }
 }
