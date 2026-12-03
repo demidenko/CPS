@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
@@ -36,8 +37,7 @@ import com.demich.cps.ui.CPSIconButton
 import com.demich.cps.ui.CPSIcons
 import com.demich.cps.ui.dialogs.CPSDialog
 import com.demich.cps.ui.dialogs.CPSDialogCancelAcceptButtons
-import com.demich.cps.utils.onNotNull
-import com.demich.cps.utils.suspendAsState
+import com.demich.cps.utils.collectItemAsState
 import com.demich.datastore_itemized.DataStoreValue
 import com.sebaslogen.resaca.viewModelScoped
 import kotlinx.coroutines.Dispatchers
@@ -59,38 +59,38 @@ internal fun <T> ApiAccessSettingsItem(
     onHelp: (() -> Unit)? = null,
     checkBlock: suspend (T & Any) -> Unit // TODO nullable lambda
 ) {
+    val state = collectItemAsState { item }
+    val value = state.value
+
     var showDialog by rememberSaveable { mutableStateOf(false) }
-    SubtitledByValue(
+
+    Subtitled(
         modifier = Modifier.clickable { showDialog = true },
-        item = item,
         title = itemTitle,
         subtitle = {
-            when (it) {
+            when (value) {
                 null -> Text(text = "undefined")
-                else -> itemSubtitle(it)
+                else -> itemSubtitle(value)
             }
         }
     )
 
     if (showDialog) {
-        val fieldsState = suspendAsState {
-            val init = item()
+        val initFields = remember {
             fields.map { [title, prop] ->
-                Field(title = title, initValue = init?.let { prop(it) } ?: "")
+                Field(title = title, initValue = value?.let { prop(it) } ?: "")
             }
         }
 
-        fieldsState.onNotNull { fields ->
-            ApiDialog(
-                title = dialogTitle,
-                fields = fields,
-                decode = decode,
-                onSave = onSave,
-                onDismissRequest = { showDialog = false },
-                onHelp = onHelp,
-                checkBlock = checkBlock
-            )
-        }
+        ApiDialog(
+            title = dialogTitle,
+            fields = initFields,
+            decode = decode,
+            onSave = onSave,
+            onDismissRequest = { showDialog = false },
+            onHelp = onHelp,
+            checkBlock = checkBlock
+        )
     }
 }
 
