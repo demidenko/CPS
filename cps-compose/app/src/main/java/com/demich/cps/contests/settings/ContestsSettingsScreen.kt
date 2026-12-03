@@ -9,9 +9,13 @@ import com.demich.cps.navigation.CPSNavigator
 import com.demich.cps.navigation.Screen
 import com.demich.cps.navigation.ScreenStaticTitleState
 import com.demich.cps.platforms.Platform
+import com.demich.cps.platforms.api.clist.ClistApiAccess
 import com.demich.cps.ui.settings.SettingsColumn
 import com.demich.cps.ui.theme.LocalDevModeEnabled
 import com.demich.cps.utils.LaunchedEffectOneTime
+import com.demich.datastore_itemized.flowOf
+import com.demich.datastore_itemized.value
+import kotlin.time.Duration
 
 @Composable
 private fun ContestsSettingsScreen() {
@@ -51,3 +55,19 @@ fun CPSNavigator.ScreenScope<Screen.ContestsSettings>.NavContentContestsSettings
 
 val contestPlatforms: List<Platform> =
     Contest.platformsExceptUnknown.map { it.toGeneralPlatform() }
+
+private data class Specs(
+    val enabledPlatforms: ContestsCombinedEnabledPlatforms,
+    val dateConstraints: ContestDateRelativeConstraints,
+    val clistApiAccess: ClistApiAccess?,
+    val autoUpdateInterval: Duration?
+)
+
+private fun ContestsSettingsDataStore.flowOfSpecs() = flowOf {
+    Specs(
+        enabledPlatforms = combinedEnabledPlatforms.value,
+        dateConstraints = contestsDateConstraints.value,
+        clistApiAccess = clistApiAccess.value,
+        autoUpdateInterval = autoUpdateInterval.value
+    )
+}
