@@ -39,10 +39,7 @@ import kotlin.time.Duration.Companion.hours
 context(scope: SettingsContainerScope)
 fun DateConstraintsSettingsItem(
     dateConstraints: ContestDateRelativeConstraints,
-    onMaxDurationChange: (Duration) -> Unit,
-    onNowToStartTimeMaxDurationChange: (Duration) -> Unit,
-    onEndTimeToNowMaxDurationChange: (Duration) -> Unit
-
+    onChange: (ContestDateRelativeConstraints) -> Unit
 ) {
     Expandable(
         title = "Date constraints",
@@ -54,17 +51,17 @@ fun DateConstraintsSettingsItem(
                 DurationRow(
                     title = "Max duration = ",
                     duration = dateConstraints.maxDuration,
-                    onDurationChange = onMaxDurationChange
+                    onDurationChange = { onChange(dateConstraints.copy(maxDuration = it)) }
                 )
                 DurationRow(
                     title = "Max start - now = ",
                     duration = dateConstraints.nowToStartTimeMaxDuration,
-                    onDurationChange = onNowToStartTimeMaxDurationChange
+                    onDurationChange = { onChange(dateConstraints.copy(nowToStartTimeMaxDuration = it)) }
                 )
                 DurationRow(
                     title = "Max now - end = ",
                     duration = dateConstraints.endTimeToNowMaxDuration,
-                    onDurationChange = onEndTimeToNowMaxDurationChange
+                    onDurationChange = { onChange(dateConstraints.copy(endTimeToNowMaxDuration = it)) }
                 )
             }
         }

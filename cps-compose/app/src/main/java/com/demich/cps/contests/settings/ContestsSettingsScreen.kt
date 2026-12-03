@@ -18,7 +18,6 @@ import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.onNotNull
 import com.demich.datastore_itemized.edit
 import com.demich.datastore_itemized.flowOf
-import com.demich.datastore_itemized.saveIn
 import com.demich.datastore_itemized.value
 import kotlinx.coroutines.launch
 import kotlin.time.Duration
@@ -50,9 +49,15 @@ private fun ContestsSettingsScreen() {
 
             DateConstraintsSettingsItem(
                 dateConstraints = specs.dateConstraints,
-                onMaxDurationChange = { settingsStorage.contestMaxDuration.saveIn(scope, it) },
-                onNowToStartTimeMaxDurationChange = { settingsStorage.contestMaxNowToStart.saveIn(scope, it) },
-                onEndTimeToNowMaxDurationChange = { settingsStorage.contestMaxEndToNow.saveIn(scope, it) }
+                onChange = {
+                    scope.launch {
+                        settingsStorage.edit {
+                            contestMaxDuration.value = it.maxDuration
+                            contestMaxNowToStart.value = it.nowToStartTimeMaxDuration
+                            contestMaxEndToNow.value = it.endTimeToNowMaxDuration
+                        }
+                    }
+                }
             )
 
             ClistApiAccessSettingsItem(
