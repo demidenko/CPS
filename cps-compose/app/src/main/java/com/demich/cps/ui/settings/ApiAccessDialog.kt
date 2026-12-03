@@ -152,10 +152,10 @@ private fun ApiAccessFieldTextField(
     TextField(
         modifier = modifier,
         value = input,
+        onValueChange = { onChangeInput(it.filter { !it.isWhitespace() }) },
         singleLine = true,
         textStyle = TextStyle(fontSize = inputTextSize, fontFamily = FontFamily.Monospace),
         label = { Text(text = title, style = CPSDefaults.MonospaceTextStyle) },
-        onValueChange = onChangeInput,
         isError = input.isBlank()
     )
 }
