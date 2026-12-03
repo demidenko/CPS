@@ -3,7 +3,6 @@ package com.demich.cps.ui.settings
 import androidx.compose.material.ProvideTextStyle
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -12,8 +11,6 @@ import com.demich.cps.ui.CPSFontSize
 import com.demich.cps.ui.WordsWithCounterOnOverflow
 import com.demich.cps.ui.theme.CPSColors
 import com.demich.cps.ui.theme.cpsColors
-import com.demich.cps.utils.collectItemAsState
-import com.demich.datastore_itemized.DataStoreValue
 
 @Composable
 context(scope: SettingsContainerScope)
@@ -33,25 +30,6 @@ fun Subtitled(
         }
     }
 }
-
-@Composable
-context(scope: SettingsContainerScope)
-fun <T> SubtitledByValue(
-    modifier: Modifier = Modifier,
-    item: DataStoreValue<T>,
-    title: String,
-    subtitle: @Composable context(SettingsContainerScope) (T) -> Unit
-) {
-    val value by collectItemAsState { item }
-    Subtitled(
-        modifier = modifier,
-        title = title,
-        subtitle = {
-            subtitle(value)
-        }
-    )
-}
-
 
 private fun CPSColors.subtitleTextStyle() =
     TextStyle(
