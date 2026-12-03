@@ -63,9 +63,11 @@ internal fun <T> ApiAccessSettingsItem(
         modifier = Modifier.clickable { showDialog = true },
         title = itemTitle,
         subtitle = {
-            when (value) {
-                null -> Text(text = "undefined")
-                else -> itemSubtitle(value)
+            if (value == null) Text(text = "undefined")
+            else {
+                val firstEmpty = fields.firstOrNull { it.second(value).isEmpty() }
+                if (firstEmpty != null) Text("${firstEmpty.first} is empty")
+                else itemSubtitle(value)
             }
         }
     )

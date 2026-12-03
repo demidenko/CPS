@@ -334,13 +334,7 @@ private fun CodeforcesApiAccessSettingsItem(
         value = value,
         itemTitle = "Api access",
         itemSubtitle = {
-            Text(
-                text = when {
-                    it.key.isBlank() -> "key is empty"
-                    it.secret.isBlank() -> "secret is empty"
-                    else -> "ok"
-                }
-            )
+            Text(text = "ok")
         },
         dialogTitle = "codeforces::api",
         fields = listOf(

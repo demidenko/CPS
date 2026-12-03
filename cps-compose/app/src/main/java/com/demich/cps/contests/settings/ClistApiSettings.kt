@@ -4,7 +4,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import com.demich.cps.platforms.api.clist.ClistApiAccess
@@ -13,7 +12,6 @@ import com.demich.cps.platforms.clients.ClistClient
 import com.demich.cps.ui.settings.ApiAccessSettingsItem
 import com.demich.cps.ui.settings.SettingsContainerScope
 import com.demich.cps.ui.theme.cpsColors
-import com.demich.cps.utils.append
 import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.collectItemAsState
 import com.demich.datastore_itemized.edit
@@ -33,10 +31,7 @@ fun ClistApiAccessSettingsItem() {
         itemTitle = "Clist API access",
         itemSubtitle = {
             Text(
-                text = buildAnnotatedString {
-                    append(it.login)
-                    if (it.key.isBlank()) append(" [api-key is empty]", color = cpsColors.error)
-                },
+                text = it.login,
                 fontFamily = FontFamily.Monospace,
                 color = cpsColors.content,
                 fontSize = 13.sp
