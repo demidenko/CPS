@@ -19,7 +19,7 @@ val Context.settingsCommunity: CommunitySettingsDataStore
 class CommunitySettingsDataStore(context: Context): ItemizedDataStore(context.datastore) {
     val codeforcesDefaultTab = itemEnum<CodeforcesTab>(name = "cf_default_tab", defaultValue = TOP)
     val codeforcesLocale = jsonCPS.item<CodeforcesLocale>(name = "cf_locale") {
-        if (isRuSystemLanguage()) RU else EN
+        if (isRuSystemLanguage(context)) RU else EN
     }
 
     val codeforcesFollowEnabled = itemBoolean(name = "cf_follow_enabled", defaultValue = false)

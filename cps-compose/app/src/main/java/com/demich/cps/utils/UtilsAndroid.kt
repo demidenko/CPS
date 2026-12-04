@@ -6,7 +6,6 @@ import android.content.Intent
 import android.text.Html
 import android.text.Spanned
 import android.widget.Toast
-import androidx.compose.ui.text.intl.Locale
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
 
@@ -25,5 +24,5 @@ fun makePendingIntentOpenUrl(url: String, context: Context): PendingIntent =
 fun String.asHtmlToSpanned(): Spanned =
     Html.fromHtml(this, HtmlCompat.FROM_HTML_MODE_LEGACY)
 
-fun isRuSystemLanguage(): Boolean =
-    Locale.current.language == "ru"
+fun isRuSystemLanguage(context: Context): Boolean =
+    context.resources.configuration.locales[0].language.equals("ru", ignoreCase = true)
