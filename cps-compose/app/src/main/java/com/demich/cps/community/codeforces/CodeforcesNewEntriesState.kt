@@ -4,6 +4,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
@@ -12,7 +13,6 @@ import com.demich.cps.platforms.api.codeforces.CodeforcesUrls
 import com.demich.cps.platforms.utils.codeforces.CodeforcesWebBlogEntry
 import com.demich.cps.utils.NewEntryType
 import com.demich.cps.utils.backgroundCoroutineScope
-import com.demich.cps.utils.collectAsState
 import com.demich.cps.utils.context
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -22,7 +22,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 
 interface NewEntriesState {
-    val types: Map<Int, NewEntryType>
+    val types: Map<Int, NewEntryType>?
     fun markSeen(ids: List<Int>)
     fun markOpened(id: Int)
 }
@@ -32,7 +32,9 @@ fun rememberNewEntriesState(): NewEntriesState {
     val context = context
     val scope = backgroundCoroutineScope
     val item = remember { CodeforcesNewEntriesDataStore(context).commonNewEntries }
-    val typesState = collectAsState { item.asFlow().map { it.mapValues { it.value.type } } }
+    val typesState = remember { item.asFlow().map { it.mapValues { it.value.type } } }
+        .collectAsState(initial = null)
+
     return remember {
         object : NewEntriesState {
             override val types by typesState
@@ -90,7 +92,8 @@ fun rememberCodeforcesNewEntriesState(
 
             override fun isNew(id: Int): Boolean {
                 if (!showNewEntries) return false
-                val type = newEntriesState.types[id]
+                val map = newEntriesState.types ?: return false
+                val type = map[id]
                 return type == null || type == SEEN
             }
         }

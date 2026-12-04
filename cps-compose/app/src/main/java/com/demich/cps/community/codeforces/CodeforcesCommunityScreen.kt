@@ -220,10 +220,10 @@ private fun CodeforcesCommunityBackgroundLoader.newEntryCountersState(
     val entriesIdsState = flowIds.collectAsStateWithLifecycle(initialValue = null)
     return remember(newEntriesState) {
         derivedStateOf {
-            when (val ids = entriesIdsState.value) {
-                null -> null
-                else -> ids.newEntriesCountersBy(newEntriesState.types)
-            }
+            val ids = entriesIdsState.value
+            val types = newEntriesState.types
+            if (ids == null || types == null) null
+            else ids.newEntriesCountersBy(types)
         }
     }
 }
