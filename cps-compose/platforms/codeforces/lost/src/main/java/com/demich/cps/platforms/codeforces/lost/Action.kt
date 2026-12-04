@@ -148,7 +148,7 @@ private suspend fun CodeforcesLostStorage.updateFresh(
     val suspects = getEntriesOf<CodeforcesLostBlogEntrySuspect>()
 
     if (suspects.size > 1) {
-        api.runCatching { getRecentActions() }
+        val _ = api.runCatching { getRecentActions() }
             .unwrapCancellation()
     }
 

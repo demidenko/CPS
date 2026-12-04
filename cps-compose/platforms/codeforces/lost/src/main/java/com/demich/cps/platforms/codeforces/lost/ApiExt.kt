@@ -26,7 +26,7 @@ internal fun CodeforcesApi.withBlogEntriesCache(
                 forEach {
                     it.blogEntry?.let { blogEntry ->
                         // TODO: multiple writes
-                        getOrPut(id = blogEntry.id) { blogEntry }
+                        val _ = getOrPut(id = blogEntry.id) { blogEntry }
                     }
                 }
             }
