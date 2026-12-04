@@ -121,6 +121,34 @@ fun rectSaver() = listSaver(
     }
 )
 
+@Composable
+fun <T : Any> rememberSaveableList(
+    saver: Saver<T, out Any>,
+    init: () -> List<T>
+): List<T> {
+    return rememberSaveable(
+        saver = remember(saver) { saver.asListSaver() },
+        init = init
+    )
+}
+
+private fun <T : Any, Saveable : Any> Saver<T, Saveable>.asListSaver(): Saver<List<T>, Any> {
+    val itemSaver = this
+    return listSaver(
+        save = { list ->
+            list.map { item ->
+                with(itemSaver) { save(item) }
+            }
+        },
+        restore = { list ->
+            @Suppress("UNCHECKED_CAST")
+            list.map { savedItem ->
+                requireNotNull(itemSaver.restore(savedItem as Saveable))
+            }
+        }
+    )
+}
+
 inline fun Dp.plusIf(condition: Boolean, value: () -> Dp): Dp =
     if (condition) this + value() else this
 
