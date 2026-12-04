@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Divider
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,7 +64,6 @@ internal fun CodeforcesRecentBlogEntries(
 internal fun Modifier.recentBlogEntryPaddings() =
     padding(start = 3.dp, end = 3.dp, bottom = 2.dp, top = 3.dp)
 
-@Immutable
 internal data class CodeforcesRecentCommentsOfBlogEntry(
     val blogEntry: CodeforcesRecentFeedBlogEntry,
     val comments: List<CodeforcesWebComment>

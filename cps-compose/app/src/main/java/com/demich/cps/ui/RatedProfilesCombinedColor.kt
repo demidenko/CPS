@@ -3,7 +3,6 @@ package com.demich.cps.ui
 import android.content.Context
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
@@ -79,7 +78,6 @@ private fun Screen.platformOrNull(): Platform? =
         else -> null
     }
 
-@Immutable
 private data class RatedRank(
     val rank: Double,
     val colorTag: RatingColorTag,
