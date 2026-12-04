@@ -134,7 +134,7 @@ private fun <T: Any> ApiDialog(
 
         ApiAccessControls(
             modifier = Modifier.padding(top = 8.dp),
-            currentValue = { decode(states.map { it.text.toString() }) },
+            currentValue = { decode(states.map { it.text.toString().trim() }) },
             checkBlock = checkBlock,
             onSave = onSave,
             onCancelRequest = onDismissRequest
@@ -156,7 +156,6 @@ private fun ApiAccessFieldTextField(
     TextField(
         modifier = modifier,
         state = state,
-//        onValueChange = { onChangeInput(it.filter { !it.isWhitespace() }) },
         lineLimits = SingleLine,
         textStyle = TextStyle(fontSize = inputTextSize, fontFamily = FontFamily.Monospace),
         label = { Text(text = title, style = CPSDefaults.MonospaceTextStyle) },
