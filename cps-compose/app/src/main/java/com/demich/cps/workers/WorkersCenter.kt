@@ -43,7 +43,7 @@ abstract class CPSWork(
         workManager.getWorkInfosForUniqueWorkFlow(name)
             .map { it.firstOrNull() }
 
-    open fun flowOfInfo(): Flow<Map<String, Any?>> = flowOf(emptyMap())
+    open fun flowOfDevInfo(): Flow<Map<String, Any?>> = flowOf(emptyMap())
 }
 
 abstract class CPSOneTimeWork(

@@ -37,7 +37,7 @@ class CodeforcesMonitorLauncherWorker(
                     )
                 } else null
 
-            override fun flowOfInfo() =
+            override fun flowOfDevInfo() =
                 CodeforcesProfileManager().profileStorage(context).flowOf {
                     mapOf(
                         "last submission id" to monitorLastSubmissionId.value,

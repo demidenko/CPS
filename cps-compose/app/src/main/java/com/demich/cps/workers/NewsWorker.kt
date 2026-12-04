@@ -43,7 +43,7 @@ class NewsWorker(
                     )
                 } else null
 
-            override fun flowOfInfo() =
+            override fun flowOfDevInfo() =
                 NewsFeedStorage(context).flowOf {
                     newsFeedsLastIds.value.mapKeys { it.key.name }
                 }

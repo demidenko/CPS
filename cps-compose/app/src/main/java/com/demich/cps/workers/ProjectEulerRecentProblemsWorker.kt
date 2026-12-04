@@ -37,7 +37,7 @@ class ProjectEulerRecentProblemsWorker(
                     )
                 } else null
 
-            override fun flowOfInfo() =
+            override fun flowOfDevInfo() =
                 context.workerStorage.flowOf {
                     mapOf("next problem" to problemPublishTime.value)
                 }

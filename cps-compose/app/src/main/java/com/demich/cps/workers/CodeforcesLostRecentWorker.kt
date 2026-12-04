@@ -54,7 +54,7 @@ class CodeforcesLostRecentWorker(
                     )
                 } else null
 
-            override fun flowOfInfo() =
+            override fun flowOfDevInfo() =
                 combine(
                     flow = CodeforcesLostDataStore(context).flowOfEntries(),
                     flow2 = context.workerStorage.hintNotNew.asFlow()

@@ -362,7 +362,8 @@ private fun WorkerDialog(
     val workInfo by work.workInfoAsState()
     val eventsState = work.eventsState()
 
-    val infoState = remember(work.name) { work.flowOfInfo() }.collectAsStateWithLifecycle(initialValue = null)
+    val devInfoState = remember(work.name) { work.flowOfDevInfo() }
+        .collectAsStateWithLifecycle(initialValue = null)
 
     CPSDialog(
         modifier = Modifier.fillMaxWidth(),
@@ -418,7 +419,7 @@ private fun WorkerDialog(
                     }
                 }
 
-                infoState.onNotNull { info ->
+                devInfoState.onNotNull { info ->
                     info.forEach { (key, value) ->
                         Text(text = "$key: $value", fontSize = 12.sp)
                     }
