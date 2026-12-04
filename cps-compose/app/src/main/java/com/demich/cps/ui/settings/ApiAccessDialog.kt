@@ -6,17 +6,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
 import androidx.compose.material.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
@@ -37,6 +38,7 @@ import com.demich.cps.ui.CPSIconButton
 import com.demich.cps.ui.CPSIcons
 import com.demich.cps.ui.dialogs.CPSDialog
 import com.demich.cps.ui.dialogs.CPSDialogCancelAcceptButtons
+import com.demich.cps.utils.rememberSaveableList
 import com.sebaslogen.resaca.viewModelScoped
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -116,14 +118,13 @@ private fun <T: Any> ApiDialog(
             onHelp = onHelp
         )
 
-        val strings = rememberSaveable {
-            fields.map { it.initValue }.toMutableStateList()
+        val states = rememberSaveableList(saver = TextFieldState.Saver) {
+            fields.map { TextFieldState(initialText = it.initValue) }
         }
 
         fields.forEachIndexed { index, field ->
             ApiAccessFieldTextField(
-                input = strings[index],
-                onChangeInput = { strings[index] = it },
+                state = states[index],
                 title = field.title,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -133,7 +134,7 @@ private fun <T: Any> ApiDialog(
 
         ApiAccessControls(
             modifier = Modifier.padding(top = 8.dp),
-            currentValue = { decode(strings) },
+            currentValue = { decode(states.map { it.text.toString() }) },
             checkBlock = checkBlock,
             onSave = onSave,
             onCancelRequest = onDismissRequest
@@ -143,20 +144,23 @@ private fun <T: Any> ApiDialog(
 
 @Composable
 private fun ApiAccessFieldTextField(
-    input: String,
-    onChangeInput: (String) -> Unit,
+    state: TextFieldState,
     title: String,
     modifier: Modifier = Modifier,
     inputTextSize: TextUnit = 15.sp
 ) {
+    val isError by remember(state) {
+        computedStateOf { state.text.isBlank() }
+    }
+
     TextField(
         modifier = modifier,
-        value = input,
-        onValueChange = { onChangeInput(it.filter { !it.isWhitespace() }) },
-        singleLine = true,
+        state = state,
+//        onValueChange = { onChangeInput(it.filter { !it.isWhitespace() }) },
+        lineLimits = SingleLine,
         textStyle = TextStyle(fontSize = inputTextSize, fontFamily = FontFamily.Monospace),
         label = { Text(text = title, style = CPSDefaults.MonospaceTextStyle) },
-        isError = input.isBlank()
+        isError = isError
     )
 }
 
