@@ -22,6 +22,7 @@ import com.demich.cps.LocalCodeforcesProfileManager
 import com.demich.cps.platforms.codeforces.follow.storage.CodeforcesUserBlogInfo
 import com.demich.cps.platforms.utils.codeforces.CodeforcesRatingColorTag
 import com.demich.cps.platforms.utils.codeforces.CodeforcesUnratedTag
+import com.demich.cps.platforms.utils.codeforces.fromRating
 import com.demich.cps.profiles.userinfo.CodeforcesUserInfo
 import com.demich.cps.profiles.userinfo.ProfileResult
 import com.demich.cps.profiles.userinfo.handle

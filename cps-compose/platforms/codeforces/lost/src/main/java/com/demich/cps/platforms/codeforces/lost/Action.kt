@@ -10,6 +10,7 @@ import com.demich.cps.platforms.utils.codeforces.CodeforcesRecentFeedBlogEntry
 import com.demich.cps.platforms.utils.codeforces.CodeforcesRecentFeedPageParser
 import com.demich.cps.platforms.utils.codeforces.CodeforcesUnratedTag
 import com.demich.cps.platforms.utils.codeforces.CodeforcesUserTag
+import com.demich.cps.platforms.utils.codeforces.fromRating
 import com.demich.cps.platforms.utils.codeforces.getUsersCatchingFilterFound
 import kotlin.time.Instant
 
