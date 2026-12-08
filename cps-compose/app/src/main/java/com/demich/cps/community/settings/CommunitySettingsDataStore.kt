@@ -28,8 +28,6 @@ class CommunitySettingsDataStore(context: Context): ItemizedDataStore(context.da
     val codeforcesLostMinRatingTag = jsonCPS.item<CodeforcesRatingColorTag?>(name = "cf_lost_min_rating", defaultValue = { ORANGE })
 
     val enabledNewsFeeds = itemEnumSet<CommunityNewsFeed>(name = "news_feeds")
-
-    val renderAllPages = itemBoolean(name = "render_all_pages", defaultValue = true)
 }
 
 private val Context.datastore by dataStoreWrapper("community_settings")
@@ -39,16 +37,14 @@ val CommunitySettingsDataStore.codeforcesScreenSpecs
         CodeforcesCommunityScreenSpecs(
             defaultTab = codeforcesDefaultTab.value,
             followEnabled = codeforcesFollowEnabled.value,
-            lostEnabled = codeforcesLostEnabled.value,
-            renderAllPages = renderAllPages.value
+            lostEnabled = codeforcesLostEnabled.value
         )
     }
 
 data class CodeforcesCommunityScreenSpecs(
     val defaultTab: CodeforcesTab,
     val followEnabled: Boolean,
-    val lostEnabled: Boolean,
-    val renderAllPages: Boolean
+    val lostEnabled: Boolean
 )
 
 fun CommunitySettingsDataStore.flowOfNotificationsRequired() =

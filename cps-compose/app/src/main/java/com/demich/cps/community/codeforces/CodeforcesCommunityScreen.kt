@@ -54,8 +54,7 @@ enum class CodeforcesTab {
 @Composable
 fun CodeforcesCommunityScreen(
     backgroundLoader: CodeforcesCommunityBackgroundLoader,
-    pagerState: CodeforcesCommunityPagerState,
-    renderAllPages: Boolean
+    pagerState: CodeforcesCommunityPagerState
 ) {
     val newEntriesState = rememberNewEntriesState()
     Column {
@@ -69,7 +68,6 @@ fun CodeforcesCommunityScreen(
         CodeforcesPager(
             backgroundLoader = backgroundLoader,
             pagerState = pagerState,
-            renderAllPages = renderAllPages,
             newEntriesState = newEntriesState,
             modifier = Modifier.fillMaxSize()
         )
@@ -110,13 +108,12 @@ private fun CodeforcesCommunityBackgroundLoader.loadingStatusState(tab: Codeforc
 private fun CodeforcesPager(
     backgroundLoader: CodeforcesCommunityBackgroundLoader,
     pagerState: CodeforcesCommunityPagerState,
-    renderAllPages: Boolean,
     newEntriesState: NewEntriesState,
     modifier: Modifier = Modifier
 ) {
     ProvideSystemTimeEachMinute {
         HorizontalPager(
-            beyondViewportPageCount = if (renderAllPages) pagerState.tabs.size - 1 else 0,
+            beyondViewportPageCount = pagerState.tabs.size - 1,
             state = pagerState,
             key = { index -> pagerState.tabs[index] },
             modifier = modifier

@@ -29,9 +29,7 @@ import com.demich.cps.ui.settings.SettingsColumn
 import com.demich.cps.ui.settings.SettingsContainerScope
 import com.demich.cps.ui.settings.SettingsSectionHeader
 import com.demich.cps.ui.settings.Switch
-import com.demich.cps.ui.settings.SwitchByItem
 import com.demich.cps.ui.settings.SwitchByWork
-import com.demich.cps.ui.theme.LocalDevModeEnabled
 import com.demich.cps.ui.theme.cpsColors
 import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.collectAsStateWithNull
@@ -63,8 +61,6 @@ fun CPSNavigator.ScreenScope<Screen.CommunitySettings>.NavContentCommunitySettin
 @Composable
 context(storage: CommunitySettingsDataStore)
 private fun CommunitySettingsScreen() {
-    val devEnabled = LocalDevModeEnabled.current
-
     SettingsColumn(
         modifier = Modifier.fillMaxHeight()
     ) {
@@ -83,15 +79,6 @@ private fun CommunitySettingsScreen() {
             painter = rememberVectorPainter(image = CPSIcons.NewsFeeds)
         ) {
             NewsFeedsSettingsItem()
-        }
-
-        if (devEnabled) {
-            SettingsSectionHeader(
-                title = "dev",
-                painter = rememberVectorPainter(image = CPSIcons.Development)
-            ) {
-                RenderAllPages()
-            }
         }
     }
 }
@@ -243,14 +230,5 @@ private fun NewsFeedsSettingsItem() {
                 ProjectEulerRecentProblemsWorker.getWork(context).startImmediate()
             }
         }
-    )
-}
-
-@Composable
-context(scope: SettingsContainerScope, storage: CommunitySettingsDataStore)
-private fun RenderAllPages() {
-    SwitchByItem(
-        item = storage.renderAllPages,
-        title = "Render all tabs"
     )
 }

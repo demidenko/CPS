@@ -93,8 +93,7 @@ private fun CPSNavigator.ScreenScope<Screen.Community>.NavContentCommunityScreen
 
     CodeforcesCommunityScreen(
         backgroundLoader = backgroundLoader,
-        pagerState = pagerState,
-        renderAllPages = specs.renderAllPages
+        pagerState = pagerState
     )
 
     bottomBar = communityBottomBarBuilder(
