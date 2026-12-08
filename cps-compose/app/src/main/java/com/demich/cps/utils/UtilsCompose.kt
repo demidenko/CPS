@@ -86,8 +86,9 @@ inline fun <reified T> Json.asSaver() =
         save = { encodeToString(it) }
     )
 
+@JvmName("offsetSaver")
 @Stable
-fun offsetSaver() = listSaver(
+companion fun Offset.saver() = listSaver(
     save = {
         listOf(it.x, it.y)
     },
@@ -96,8 +97,9 @@ fun offsetSaver() = listSaver(
     }
 )
 
+@JvmName("sizeSaver")
 @Stable
-fun sizeSaver() = listSaver(
+companion fun Size.saver() = listSaver(
     save = {
         listOf(it.width, it.height)
     },
@@ -106,8 +108,9 @@ fun sizeSaver() = listSaver(
     }
 )
 
+@JvmName("rectSaver")
 @Stable
-fun rectSaver() = listSaver(
+companion fun Rect.saver() = listSaver(
     save = {
         listOf(it.left, it.top, it.right, it.bottom)
     },

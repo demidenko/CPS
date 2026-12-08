@@ -27,7 +27,7 @@ import com.demich.cps.ui.geom.projectPoint
 import com.demich.cps.ui.geom.projectVector
 import com.demich.cps.ui.geom.rectProjector
 import com.demich.cps.ui.geom.scale
-import com.demich.cps.utils.rectSaver
+import com.demich.cps.utils.saver
 import kotlin.math.absoluteValue
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -39,7 +39,7 @@ internal fun rememberViewPortState(
     inflateHorizontal: Dp = 0.dp,
     inflateVertical: Dp = 0.dp,
 ): ViewPortState  {
-    val rectState = rememberSaveable(stateSaver = rectSaver()) { mutableStateOf(Rect.Zero) }
+    val rectState = rememberSaveable(stateSaver = Rect.saver()) { mutableStateOf(Rect.Zero) }
     return remember(rectState) {
         ViewPortState(
             rectState = rectState,
