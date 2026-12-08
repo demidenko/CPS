@@ -71,8 +71,6 @@ data class Contest (
     }
 
     companion object {
-        val platformsExceptUnknown: List<ContestPlatform> = ContestPlatform.entries - ContestPlatform.unknown
-
         fun comparatorAt(time: Instant) = Comparator<Contest> { c1, c2 ->
             val phase1 = c1.phaseAt(time)
             val phase2 = c2.phaseAt(time)

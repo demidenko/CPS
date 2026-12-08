@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import com.demich.cps.contests.LocalContestsUnitsFactory
-import com.demich.cps.contests.database.Contest
+import com.demich.cps.contests.database.ContestPlatform
 import com.demich.cps.contests.database.toGeneralPlatform
 import com.demich.cps.navigation.CPSNavigator
 import com.demich.cps.navigation.Screen
@@ -108,7 +108,7 @@ fun CPSNavigator.ScreenScope<Screen.ContestsSettings>.NavContentContestsSettings
 }
 
 val contestPlatforms: List<Platform> =
-    Contest.platformsExceptUnknown.map { it.toGeneralPlatform() }
+    (ContestPlatform.entries - ContestPlatform.unknown).map { it.toGeneralPlatform() }
 
 private data class Specs(
     val enabledPlatforms: ContestsCombinedEnabledPlatforms,
