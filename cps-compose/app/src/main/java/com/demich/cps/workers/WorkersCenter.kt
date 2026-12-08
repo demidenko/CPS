@@ -215,8 +215,8 @@ internal suspend fun CoroutineWorker.setForeground(builder: NotificationBuilder)
 }
 
 
-private val PeriodicWorkRequest.Companion.minPeriodicInterval: Duration
-    get() = MIN_PERIODIC_INTERVAL_MILLIS.milliseconds
+private companion val PeriodicWorkRequest.minPeriodicInterval: Duration
+    get() = PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS.milliseconds
 
 @IgnorableReturnValue
 private fun PeriodicWorkRequest.Builder.setNextScheduleTimeOverride(instant: Instant) =

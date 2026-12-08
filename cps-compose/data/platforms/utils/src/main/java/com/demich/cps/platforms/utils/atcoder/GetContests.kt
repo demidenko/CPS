@@ -13,6 +13,8 @@ import kotlinx.datetime.format.char
 import kotlinx.datetime.parse
 import org.jsoup.nodes.Element
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
 
 suspend fun AtCoderApi.getContests(): List<Contest> =
@@ -58,7 +60,7 @@ private class AtCoderContestParser {
             .map(::extractContest)
 }
 
-internal fun Duration.Companion.parseHHMM(input: String): Duration {
+internal companion fun Duration.parseHHMM(input: String): Duration {
     val i = input.indexOf(':')
     require(i != -1) { "expected ':' in $input" }
     require(input.length == i + 3) { "expected 2 minutes characters in $input" }
