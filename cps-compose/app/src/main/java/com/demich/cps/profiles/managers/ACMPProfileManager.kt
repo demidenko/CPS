@@ -65,11 +65,11 @@ class ACMPProfileManager :
             val userInfo = profileResult.userInfo
             SmallProfilePanelTypeArchive(
                 title = userInfo.userName,
-                infoArgs = listOf(
+                infoArgs = [
                     "solved" to userInfo.solvedTasks.toString(),
                     "rating" to userInfo.rating.toString(),
                     "rank" to userInfo.rank.toString()
-                )
+                ]
             )
         } else {
             SmallProfilePanelTypeArchive(

@@ -222,7 +222,7 @@ private fun ExpandCommentButton(
             .clickable(onClick = onClick)
             .background(
                 brush = Brush.verticalGradient(
-                    colors = listOf(backgroundColor.copy(alpha = 0f), backgroundColor)
+                    colors = [backgroundColor.copy(alpha = 0f), backgroundColor]
                 )
             )
     ) {

@@ -338,10 +338,10 @@ private fun CodeforcesApiAccessSettingsItem(
             Text(text = "ok")
         },
         dialogTitle = "codeforces::api",
-        fields = listOf(
+        fields = [
             "api-key" to CodeforcesApiAccess::key,
             "secret" to CodeforcesApiAccess::secret
-        ),
+        ],
         decode = { list ->
             CodeforcesApiAccess(key = list[0], secret = list[1])
         },

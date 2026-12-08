@@ -81,7 +81,7 @@ fun NavBackStackEntry.getScreen(): Screen {
     error("unknown route ${destination.route}")
 }
 
-private val screenClasses = listOf(
+private val screenClasses = [
     Screen.Contests::class,
     Screen.Community::class,
     Screen.Profiles::class,
@@ -95,5 +95,4 @@ private val screenClasses = listOf(
     Screen.CommunityFollowList::class,
     Screen.CommunityCodeforcesBlog::class,
     Screen.CommunitySettings::class
-
-)
+]

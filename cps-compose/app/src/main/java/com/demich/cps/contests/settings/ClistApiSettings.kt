@@ -32,10 +32,10 @@ fun ClistApiAccessSettingsItem(
             )
         },
         dialogTitle = "clist.by::api",
-        fields = listOf(
+        fields = [
             "login" to ClistApiAccess::login,
             "api-key" to ClistApiAccess::key,
-        ),
+        ],
         decode = { list ->
             ClistApiAccess(login = list[0], key = list[1])
         },

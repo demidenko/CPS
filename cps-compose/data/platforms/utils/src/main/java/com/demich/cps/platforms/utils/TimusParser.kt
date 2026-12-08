@@ -10,7 +10,7 @@ class TimusParser {
                 ?: return null
             val rows =
                 if (selectFirst("div.author_none_solved") != null)
-                    listOf("0", "0", "0", "0")
+                    ["0", "0", "0", "0"]
                 else select("td.author_stats_value").map { row ->
                     row.text().let { it.substring(0, it.indexOf(" out of ")) }
                 }

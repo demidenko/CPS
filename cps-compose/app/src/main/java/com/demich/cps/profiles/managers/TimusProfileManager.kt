@@ -47,10 +47,10 @@ class TimusProfileManager :
             val userInfo = profileResult.userInfo
             SmallProfilePanelTypeArchive(
                 title = userInfo.userName,
-                infoArgs = listOf(
+                infoArgs = [
                     "solved" to userInfo.solvedTasks.toString(),
                     "rank" to userInfo.rankTasks.toString()
-                )
+                ]
             )
         } else {
             SmallProfilePanelTypeArchive(
