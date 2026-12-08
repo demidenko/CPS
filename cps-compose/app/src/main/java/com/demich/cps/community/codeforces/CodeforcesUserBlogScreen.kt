@@ -185,7 +185,7 @@ private class BlogLoadingViewModel: ViewModel() {
             val user = repository.blog(blogId = blogId).userProfile
             combine(
                 flow = flow {
-                    emit(repository.getAndReloadBlogEntries(handle = user.handle).getOrThrow())
+                    emit(repository.getAndUpdateBlogEntries(handle = user.handle))
                 },
                 flow2 = CodeforcesClient().flowOfColorTag(profile = user)
             ) { blogEntries, tag ->

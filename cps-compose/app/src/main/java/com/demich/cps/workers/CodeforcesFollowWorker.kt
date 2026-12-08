@@ -60,7 +60,7 @@ class CodeforcesFollowWorker(
         blogsToUpdate
             .sortedByDescending { it.userLastOnlineTimeOrNull() ?: Instant.DISTANT_PAST }
             .forEachWithProgress { blog ->
-                repository.getAndReloadBlogEntries(handle = blog.handle).getOrThrow()
+                val  _ = repository.getAndUpdateBlogEntries(handle = blog.handle)
                 lastOnlineItem.edit { set(key = blog.id, value = blog.userLastOnlineTimeOrNull()) }
             }
     }

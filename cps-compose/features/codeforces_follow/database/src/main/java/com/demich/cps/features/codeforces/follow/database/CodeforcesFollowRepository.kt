@@ -40,14 +40,12 @@ abstract class CodeforcesFollowRepository(
     suspend fun blogs(): List<CodeforcesUserBlogInfo> =
         dao.getShortBlogs().map { it.toCodeforcesUserBlog() }
 
-    // TODO
-    suspend fun getAndReloadBlogEntries(handle: String) = runCatching {
+    suspend fun getAndUpdateBlogEntries(handle: String) =
         dao.getAndUpdateBlogEntries(
             api = getApi(locale = getLocale()),
             handle = handle,
             onNewBlogEntry = ::notifyNewBlogEntry
         )
-    }
 
     suspend fun addNewUser(result: ProfileResult<CodeforcesUserInfo>) {
         if (!dao.createUserWithoutBlog(profileResult = result)) return
@@ -64,7 +62,7 @@ abstract class CodeforcesFollowRepository(
                 }
         }
 
-        getAndReloadBlogEntries(handle = result.handle)
+        updateBlogEntriesCatching(handle = result.handle)
     }
 
     @IgnorableReturnValue
@@ -79,12 +77,16 @@ abstract class CodeforcesFollowRepository(
     protected abstract fun notifyNewBlogEntry(blogEntry: CodeforcesBlogEntry)
 }
 
+@IgnorableReturnValue
+suspend fun CodeforcesFollowRepository.updateBlogEntriesCatching(handle: String) =
+    runCatching { getAndUpdateBlogEntries(handle = handle) }
+
 suspend fun CodeforcesFollowRepository.blog(blogId: Long) =
     checkNotNull(blogOrNull(blogId)) { "blogId $blogId not in repository" }
 
 suspend fun CodeforcesFollowRepository.updateFailedBlogEntries() {
     blogs().forEach {
-        if (it.blogSize == null) getAndReloadBlogEntries(handle = it.handle)
+        if (it.blogSize == null) updateBlogEntriesCatching(handle = it.handle)
     }
 }
 
