@@ -47,9 +47,6 @@ abstract class ProfileManager<U: UserInfo> {
             PanelContent(profileResult)
         }
     }
-
-    companion object {
-    }
 }
 
 companion fun ProfileManager.entries(): List<ProfileManager<*>> = [
