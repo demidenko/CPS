@@ -13,12 +13,12 @@ fun Context.showToast(title: String) = Toast.makeText(this, title, Toast.LENGTH_
 
 private fun intentActionView(url: String) = Intent(Intent.ACTION_VIEW, url.toUri())
 
-fun makePendingIntentOpenUrl(url: String, context: Context): PendingIntent =
-    PendingIntent.getActivity(
+companion fun PendingIntent.openInBrowser(url: String, context: Context): PendingIntent =
+    getActivity(
         context,
         0,
         intentActionView(url),
-        PendingIntent.FLAG_IMMUTABLE
+        FLAG_IMMUTABLE
     )
 
 fun String.asHtmlToSpanned(): Spanned =

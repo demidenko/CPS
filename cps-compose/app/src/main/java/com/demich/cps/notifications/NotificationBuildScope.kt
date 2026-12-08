@@ -1,5 +1,6 @@
 package com.demich.cps.notifications
 
+import android.app.PendingIntent
 import android.content.Context
 import android.widget.RemoteViews
 import androidx.compose.ui.graphics.Color
@@ -7,7 +8,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationCompat
 import androidx.core.os.bundleOf
 import com.demich.cps.utils.getValue
-import com.demich.cps.utils.makePendingIntentOpenUrl
+import com.demich.cps.utils.openInBrowser
 import com.demich.cps.utils.writeOnlyProperty
 import kotlin.time.Instant
 
@@ -51,7 +52,7 @@ class NotificationBuildScope(
     }
 
     var url: String by writeOnlyProperty {
-        builder.setContentIntent(makePendingIntentOpenUrl(url = it, context = context))
+        builder.setContentIntent(PendingIntent.openInBrowser(url = it, context = context))
     }
 
     var autoCancel: Boolean by writeOnlyProperty {
