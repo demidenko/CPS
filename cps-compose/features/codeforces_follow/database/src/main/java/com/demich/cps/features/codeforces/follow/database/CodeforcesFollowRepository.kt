@@ -79,7 +79,11 @@ abstract class CodeforcesFollowRepository(
 
 @IgnorableReturnValue
 suspend fun CodeforcesFollowRepository.updateBlogEntriesCatching(handle: String) =
-    runCatching { getAndUpdateBlogEntries(handle = handle) }
+    try {
+        getAndUpdateBlogEntries(handle = handle)
+    } catch (it: kotlin.coroutines.cancellation.CancellationException) {
+        throw it
+    }
 
 suspend fun CodeforcesFollowRepository.blog(blogId: Long) =
     checkNotNull(blogOrNull(blogId)) { "blogId $blogId not in repository" }
