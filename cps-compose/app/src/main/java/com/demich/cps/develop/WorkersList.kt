@@ -66,7 +66,6 @@ import com.demich.cps.ui.theme.cpsColors
 import com.demich.cps.utils.ProvideSystemTimeEachMinute
 import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.collectAsState
-import com.demich.cps.utils.collectAsStateWithLifecycle
 import com.demich.cps.utils.collectUntilFirst
 import com.demich.cps.utils.context
 import com.demich.cps.utils.drawRoundRectWithBorderInside
@@ -159,8 +158,8 @@ private fun WorkersList(
     val periodicWorks = remember { context.getCPSWorks() }
     val monitorWork = remember { CodeforcesMonitorWorker.getWork(context) }
 
-    val eventsState = remember { CPSWorkersDataStore(context).executions }
-        .collectAsStateWithLifecycle(initial = null)
+    val eventsState = remember { CPSWorkersDataStore(context).executions.asFlow() }
+        .collectAsStateWithLifecycle(initialValue = null)
 
     eventsState.onNotNull { executionEvents ->
         LazyColumn(modifier = modifier) {
