@@ -27,6 +27,7 @@ import com.demich.cps.platforms.Platform
 import com.demich.cps.profiles.managers.CListProfileManager
 import com.demich.cps.profiles.managers.ProfileManager
 import com.demich.cps.profiles.managers.ProfileResultWithManager
+import com.demich.cps.profiles.managers.entries
 import com.demich.cps.profiles.managers.flowOfEnabledProfiles
 import com.demich.cps.profiles.managers.platform
 import com.demich.cps.profiles.managers.profileManagerOf

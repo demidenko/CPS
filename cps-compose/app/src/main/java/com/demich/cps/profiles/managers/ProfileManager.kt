@@ -49,19 +49,20 @@ abstract class ProfileManager<U: UserInfo> {
     }
 
     companion object {
-        fun entries(): List<ProfileManager<*>> = [
-            CodeforcesProfileManager(),
-            AtCoderProfileManager(),
-            CodeChefProfileManager(),
-            DmojProfileManager(),
-            ACMPProfileManager(),
-            TimusProfileManager()
-        ]
-
-        fun ratedEntries(): List<RatedProfileManager<*>> =
-            entries().filterIsInstance<RatedProfileManager<*>>()
     }
 }
+
+companion fun ProfileManager.entries(): List<ProfileManager<*>> = [
+        CodeforcesProfileManager(),
+        AtCoderProfileManager(),
+        CodeChefProfileManager(),
+        DmojProfileManager(),
+        ACMPProfileManager(),
+        TimusProfileManager()
+    ]
+
+companion fun ProfileManager.ratedEntries(): List<RatedProfileManager<*>> =
+    entries().filterIsInstance<RatedProfileManager<*>>()
 
 // used in profile screen
 val profilePlatforms: List<Platform> =

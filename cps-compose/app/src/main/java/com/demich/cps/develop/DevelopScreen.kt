@@ -25,6 +25,7 @@ import com.demich.cps.navigation.ScreenStaticTitleState
 import com.demich.cps.platforms.Platform
 import com.demich.cps.profiles.managers.ProfileManager
 import com.demich.cps.profiles.managers.RatedProfileManager
+import com.demich.cps.profiles.managers.ratedEntries
 import com.demich.cps.ui.CPSDefaults
 import com.demich.cps.ui.CPSIconButton
 import com.demich.cps.ui.CPSIcons
