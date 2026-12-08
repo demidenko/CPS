@@ -50,10 +50,6 @@ class CodeChefProfileManager :
     RatedProfileManager<CodeChefUserInfo>(),
     ProfileSuggestionsProvider
 {
-    companion object {
-        private const val star = "★"
-    }
-
     override val platform: Platform get() = codechef
     override val urlHomePage get() = CodeChefUrls.main
 
@@ -114,7 +110,7 @@ class CodeChefProfileManager :
 
     override fun makeRatedSpan(text: String, rating: Int, cpsColors: CPSColors) =
         buildAnnotatedString {
-            append(text = "${getRatingStarNumber(rating)}$star ", color = cpsColors.colorFor(rating))
+            append(text = "${getRatingStarNumber(rating)}$starSymbol ", color = cpsColors.colorFor(rating))
             append(text)
         }
 
@@ -131,12 +127,12 @@ class CodeChefProfileManager :
                 .padding(horizontal = 4.dp, vertical = 1.dp),
             text = buildAnnotatedString {
                 append(getRatingStarNumber(rating).toString())
-                appendInlineContent(star)
+                appendInlineContent(starSymbol)
             },
             color = textColor,
             fontSize = fontSize,
             inlineContent = mapOf(
-                star to InlineTextContent(
+                starSymbol to InlineTextContent(
                     Placeholder(
                         width = fontSize,
                         height = fontSize,
@@ -205,3 +201,5 @@ class CodeChefProfileManager :
     override fun profileStorage(context: Context) = simpleProfileStorage(context)
 
 }
+
+private const val starSymbol = "★"
