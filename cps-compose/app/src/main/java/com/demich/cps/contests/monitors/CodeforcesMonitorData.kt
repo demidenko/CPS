@@ -38,12 +38,10 @@ data class CodeforcesMonitorData(
         data object Pending: ProblemResult
         data object FailedSystemTest: ProblemResult
         data class Points(val points: Double, val isFinal: Boolean): ProblemResult
-
-        companion object {
-            const val failedSystemTestSymbol = "×" // variants: × ⨯ ✖
-        }
     }
 }
+
+const companion val CodeforcesMonitorData.ProblemResult.failedSystemTestSymbol = "×" // variants: × ⨯ ✖
 
 val CodeforcesMonitorData.contestId: Int
     get() = contestInfo.id
