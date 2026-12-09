@@ -54,6 +54,13 @@ val UISettingsDataStore.combinedColorSpecs
         }
     }
 
+val UISettingsDataStore.uiSpecs get() = combine {
+    CPSUiSpecs(
+        devModeEnabled = devModeEnabled.value,
+        cpsColorsSpecs = colorsSpecs.value,
+    )
+}
+
 data class CPSColorsSpecs(
     val darkLightMode: DarkLightMode,
     val usePlatformColors: Boolean
@@ -71,3 +78,8 @@ data class CombinedRatingColorSpecs(
         Min, Max
     }
 }
+
+data class CPSUiSpecs(
+    val devModeEnabled: Boolean,
+    val cpsColorsSpecs: CPSColorsSpecs
+)

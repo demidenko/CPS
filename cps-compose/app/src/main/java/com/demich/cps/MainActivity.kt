@@ -35,6 +35,7 @@ import com.demich.cps.profiles.managers.CodeforcesProfileManager
 import com.demich.cps.ui.CPSScaffold
 import com.demich.cps.ui.settingsUI
 import com.demich.cps.ui.theme.CPSTheme
+import com.demich.cps.ui.uiSpecs
 import com.demich.cps.utils.ProvideBackgroundCoroutineScope
 import com.demich.cps.utils.ProvideSystemTimeZone
 import com.demich.cps.utils.collectAsStateWithNull
@@ -58,9 +59,7 @@ class MainActivity: ComponentActivity() {
 
         setContent {
             CPSStaticProviders {
-                CPSSpecsProviders {
-                    CPSTheme(content = ::CPSContent)
-                }
+                CPSSpecsProviders(content = ::CPSContent)
             }
         }
     }
@@ -150,12 +149,11 @@ private fun CPSSpecsProviders(
 ) {
     val context = context
 
-    val devModeState = remember { context.settingsUI.devModeEnabled }.collectAsStateWithNull()
-    devModeState.onNotNull { devModeEnabled ->
-        CompositionLocalProvider(
-            LocalDevModeEnabled provides devModeEnabled,
-            content = content
-        )
+    val uiSpecsState = remember { context.settingsUI.uiSpecs }.collectAsStateWithNull()
+    uiSpecsState.onNotNull { uiSpecs ->
+        CompositionLocalProvider(LocalDevModeEnabled provides uiSpecs.devModeEnabled) {
+            CPSTheme(specs = uiSpecs.cpsColorsSpecs, content = content)
+        }
     }
 }
 
