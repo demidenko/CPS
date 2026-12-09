@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -32,9 +33,13 @@ import com.demich.cps.profiles.NavContentProfilesScreen
 import com.demich.cps.profiles.NavContentProfilesSettingsScreen
 import com.demich.cps.profiles.managers.CodeforcesProfileManager
 import com.demich.cps.ui.CPSScaffold
+import com.demich.cps.ui.settingsUI
 import com.demich.cps.ui.theme.CPSTheme
 import com.demich.cps.utils.ProvideBackgroundCoroutineScope
 import com.demich.cps.utils.ProvideSystemTimeZone
+import com.demich.cps.utils.collectAsStateWithNull
+import com.demich.cps.utils.context
+import com.demich.cps.utils.onNotNull
 import com.demich.cps.workers.enqueueEnabledWorkers
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -53,7 +58,9 @@ class MainActivity: ComponentActivity() {
 
         setContent {
             CPSStaticProviders {
-                CPSTheme(content = ::CPSContent)
+                CPSSpecsProviders {
+                    CPSTheme(content = ::CPSContent)
+                }
             }
         }
     }
@@ -138,6 +145,21 @@ private fun builder(navigator: CPSNavigator): NavGraphBuilder.() -> Unit = {
 }
 
 @Composable
+private fun CPSSpecsProviders(
+    content: @Composable () -> Unit
+) {
+    val context = context
+
+    val devModeState = remember { context.settingsUI.devModeEnabled }.collectAsStateWithNull()
+    devModeState.onNotNull { devModeEnabled ->
+        CompositionLocalProvider(
+            LocalDevModeEnabled provides devModeEnabled,
+            content = content
+        )
+    }
+}
+
+@Composable
 private fun CPSStaticProviders(
     content: @Composable () -> Unit
 ) {
@@ -149,6 +171,8 @@ private fun CPSStaticProviders(
         }
     }
 }
+
+val LocalDevModeEnabled = compositionLocalOf { false }
 
 val LocalCodeforcesProfileManager = staticCompositionLocalOf<CodeforcesProfileManager> {
     throw IllegalAccessException()

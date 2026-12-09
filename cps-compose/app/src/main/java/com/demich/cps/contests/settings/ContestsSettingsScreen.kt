@@ -3,6 +3,7 @@ package com.demich.cps.contests.settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
+import com.demich.cps.LocalDevModeEnabled
 import com.demich.cps.contests.LocalContestsUnitsFactory
 import com.demich.cps.contests.database.ContestPlatform
 import com.demich.cps.contests.database.toGeneralPlatform
@@ -12,7 +13,6 @@ import com.demich.cps.navigation.ScreenStaticTitleState
 import com.demich.cps.platforms.Platform
 import com.demich.cps.platforms.api.clist.ClistApiAccess
 import com.demich.cps.ui.settings.SettingsColumn
-import com.demich.cps.ui.theme.LocalDevModeEnabled
 import com.demich.cps.utils.LaunchedEffectOneTime
 import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.onNotNull

@@ -31,7 +31,6 @@ private val Context.datastore by dataStoreWrapper("settings_ui")
 
 val UISettingsDataStore.uiSpecs get() = combine {
     CPSUISpecs(
-        devModeEnabled = devModeEnabled.value,
         darkLightMode = darkLightMode.value,
         usePlatformColors = usePlatformColors.value
     )
@@ -56,7 +55,6 @@ val UISettingsDataStore.combinedColorSpecs
     }
 
 data class CPSUISpecs(
-    val devModeEnabled: Boolean,
     val darkLightMode: DarkLightMode,
     val usePlatformColors: Boolean
 )

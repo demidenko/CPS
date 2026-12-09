@@ -12,7 +12,6 @@ import androidx.compose.material.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -55,7 +54,6 @@ private fun CPSProviders(
 
     CompositionLocalProvider(
         LocalCPSColors provides colors,
-        LocalDevModeEnabled provides specs.devModeEnabled,
         content = content
     )
 }
@@ -101,12 +99,9 @@ fun CPSTheme(content: @Composable () -> Unit) {
 fun CPSThemePreview(content: @Composable () -> Unit) {
     CPSTheme(
         specs = CPSUISpecs(
-            devModeEnabled = false,
             darkLightMode = DARK,
             usePlatformColors = false
         ),
         content = content
     )
 }
-
-val LocalDevModeEnabled = compositionLocalOf { false }
