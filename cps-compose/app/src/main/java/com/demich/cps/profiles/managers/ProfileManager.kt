@@ -49,24 +49,17 @@ abstract class ProfileManager<U: UserInfo> {
     }
 }
 
-companion fun ProfileManager.entries(): List<ProfileManager<*>> = [
-        CodeforcesProfileManager(),
-        AtCoderProfileManager(),
-        CodeChefProfileManager(),
-        DmojProfileManager(),
-        ACMPProfileManager(),
-        TimusProfileManager()
-    ]
-
-companion fun ProfileManager.ratedEntries(): List<RatedProfileManager<*>> =
-    entries().filterIsInstance<RatedProfileManager<*>>()
-
-// used in profile screen
-val profilePlatforms: List<Platform> =
-    ProfileManager.entries().map { it.platform }
-
-fun profileManagerOf(platform: Platform) =
-    ProfileManager.entries().first { it.platform == platform }
+fun profileManagerOf(platform: Platform): ProfileManager<*> =
+    when (platform) {
+        codeforces -> CodeforcesProfileManager()
+        atcoder -> AtCoderProfileManager()
+        codechef -> CodeChefProfileManager()
+        dmoj -> DmojProfileManager()
+        clist -> CListProfileManager()
+        acmp -> ACMPProfileManager()
+        timus -> TimusProfileManager()
+        else -> throw IllegalArgumentException("platform $platform has no ProfileManager impl")
+    }
 
 fun <T> Collection<T>.sortByPlatformsOrder(order: List<Platform>, block: (T) -> Platform): List<T> =
     sortedBy {

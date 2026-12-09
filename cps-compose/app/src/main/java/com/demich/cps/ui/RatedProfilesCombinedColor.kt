@@ -15,7 +15,7 @@ import com.demich.cps.profiles.RatingColorTag
 import com.demich.cps.profiles.managers.ProfileManager
 import com.demich.cps.profiles.managers.RatedProfileManager
 import com.demich.cps.profiles.managers.colorFor
-import com.demich.cps.profiles.managers.ratedEntries
+import com.demich.cps.profiles.ratedEntries
 import com.demich.cps.profiles.userinfo.RatedUserInfo
 import com.demich.cps.profiles.userinfo.userInfoOrNull
 import com.demich.cps.ui.theme.cpsColors

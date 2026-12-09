@@ -27,11 +27,10 @@ import com.demich.cps.platforms.Platform
 import com.demich.cps.profiles.managers.CListProfileManager
 import com.demich.cps.profiles.managers.ProfileManager
 import com.demich.cps.profiles.managers.ProfileResultWithManager
-import com.demich.cps.profiles.managers.entries
+import com.demich.cps.profiles.managers.RatedProfileManager
 import com.demich.cps.profiles.managers.flowOfEnabledProfiles
 import com.demich.cps.profiles.managers.platform
 import com.demich.cps.profiles.managers.profileManagerOf
-import com.demich.cps.profiles.managers.profilePlatforms
 import com.demich.cps.profiles.managers.sortByPlatformsOrder
 import com.demich.cps.profiles.userinfo.ProfileResult
 import com.demich.cps.profiles.userinfo.UserInfo
@@ -210,7 +209,7 @@ private fun AddProfileButton(
             modifier = Modifier.background(cpsColors.backgroundAdditional)
         ) {
             val platforms: List<Platform> = remember(enabledPlatforms) {
-                val all = profilePlatforms
+                val all = Platform.profileScreenPlatforms
                 all - enabledPlatforms + Platform.clist
             }
 
@@ -237,6 +236,21 @@ private fun AddProfileButton(
         }
     }
 }
+
+companion val Platform.profileScreenPlatforms: List<Platform> = [
+    codeforces,
+    atcoder,
+    codechef,
+    dmoj,
+    acmp,
+    timus
+]
+
+companion fun ProfileManager.entries(): List<ProfileManager<*>> =
+    Platform.profileScreenPlatforms.map { profileManagerOf(it) }
+
+companion fun ProfileManager.ratedEntries(): List<RatedProfileManager<*>> =
+    entries().filterIsInstance<RatedProfileManager<*>>()
 
 @Composable
 internal fun <U: UserInfo> ChangeSavedProfileDialog(
