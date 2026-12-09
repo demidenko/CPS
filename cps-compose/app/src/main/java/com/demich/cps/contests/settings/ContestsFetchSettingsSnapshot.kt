@@ -48,7 +48,7 @@ fun ContestsFetchSettingsSnapshot.differenceFrom(other: ContestsFetchSettingsSna
         val current = contestsDateConstraints
         if (prev != current) {
             //TODO: delete contests if current in prev
-            toReload.addAll(contestPlatforms)
+            toReload.addAll(Platform.contestPlatforms)
             clistReload = true
         }
     }

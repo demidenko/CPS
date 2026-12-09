@@ -107,7 +107,7 @@ fun CPSNavigator.ScreenScope<Screen.ContestsSettings>.NavContentContestsSettings
     ContestsSettingsScreen()
 }
 
-val contestPlatforms: List<Platform> =
+companion val Platform.contestPlatforms: List<Platform> =
     (ContestPlatform.entries - ContestPlatform.unknown).map { it.toGeneralPlatform() }
 
 private data class Specs(

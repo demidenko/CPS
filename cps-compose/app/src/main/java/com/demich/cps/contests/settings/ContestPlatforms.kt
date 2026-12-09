@@ -74,14 +74,14 @@ private fun ContestPlatformsSettingsItemExpandedContent(
     onCheckedChange: (Platform, Boolean) -> Unit
 ) {
     val availableSources = remember {
-        contestPlatforms.associateWith { platform ->
+        Platform.contestPlatforms.associateWith { platform ->
             val platform = platform.toContestPlatform()
             ContestsFetchSource.entries.filter { platform in it.platforms }.toEnumSet()
         }
     }
 
     Column {
-        contestPlatforms.forEach { platform ->
+        Platform.contestPlatforms.forEach { platform ->
             PlatformCheckRow(
                 platform = platform,
                 availableSources = availableSources.getValue(platform),

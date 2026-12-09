@@ -23,6 +23,7 @@ import androidx.lifecycle.ViewModel
 import com.demich.cps.contests.ContestsUnitsFactory
 import com.demich.cps.contests.LocalContestsUnitsFactory
 import com.demich.cps.fetchstate.FetchState
+import com.demich.cps.platforms.Platform
 import com.demich.cps.platforms.api.clist.ClistResource
 import com.demich.cps.platforms.clients.ClistClient
 import com.demich.cps.platforms.clients.niceMessage
@@ -179,6 +180,6 @@ private class CListResourcesLoadingViewModel: ViewModel() {
 }
 
 private fun List<ClistResource>.filterNotMain(): List<ClistResource> {
-    val mainIds = contestPlatforms.mapNotNull { it.clistResourceId }.toSet()
+    val mainIds = Platform.contestPlatforms.mapNotNull { it.clistResourceId }.toSet()
     return filter { it.id !in mainIds }
 }
