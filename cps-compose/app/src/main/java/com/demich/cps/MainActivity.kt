@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
@@ -21,6 +22,7 @@ import com.demich.cps.community.settings.settingsCommunity
 import com.demich.cps.contests.NavContentContestsScreen
 import com.demich.cps.contests.settings.NavContentContestsSettingsScreen
 import com.demich.cps.develop.NavContentDevelopmentScreen
+import com.demich.cps.navigation.CPSNavigator
 import com.demich.cps.navigation.Screen
 import com.demich.cps.navigation.navBarState
 import com.demich.cps.navigation.navEntry
@@ -61,73 +63,11 @@ class MainActivity: ComponentActivity() {
     }
 }
 
-
 @Composable
 private fun CPSContent() {
     val navigator = rememberCPSNavigator()
 
-    val navBuilder: NavGraphBuilder.() -> Unit = {
-        navigator.navEntry<Screen.Profiles> {
-            NavContentProfilesScreen(
-                navigateToProfileScreen = { platform ->
-                    navigator.navigateTo(Screen.ProfileExpanded(platform))
-                }
-            )
-        }
-
-        navigator.navEntry<Screen.ProfileExpanded> {
-            NavContentProfilesExpandedScreen(
-                navigateToSettings = {
-                    val platform = screen.platform
-                    navigator.navigateTo(Screen.ProfileSettings(platform))
-                },
-                navigateBack = {
-                    navigator.popBack()
-                }
-            )
-        }
-
-        navigator.navEntry<Screen.ProfileSettings> {
-            NavContentProfilesSettingsScreen()
-        }
-
-        navigator.navEntry<Screen.Community> {
-            NavContentCommunityScreen(
-                navigateToSettings = { navigator.navigateTo(Screen.CommunitySettings) },
-                navigateToFollowList = { navigator.navigateTo(Screen.CommunityFollowList) }
-            )
-        }
-
-        navigator.navEntry<Screen.CommunitySettings> {
-            NavContentCommunitySettingsScreen()
-        }
-
-        navigator.navEntry<Screen.CommunityFollowList> {
-            NavContentCommunityFollowListScreen(
-                navigateToBlogScreen = { id ->
-                    navigator.navigateTo(Screen.CommunityCodeforcesBlog(blogId = id))
-                }
-            )
-        }
-
-        navigator.navEntry<Screen.CommunityCodeforcesBlog> {
-            NavContentCodeforcesBlog()
-        }
-
-        navigator.navEntry<Screen.Contests> {
-            NavContentContestsScreen(
-                navigateToSettings = { navigator.navigateTo(Screen.ContestsSettings) }
-            )
-        }
-
-        navigator.navEntry<Screen.ContestsSettings> {
-            NavContentContestsSettingsScreen()
-        }
-
-        navigator.navEntry<Screen.Development> {
-            NavContentDevelopmentScreen()
-        }
-    }
+    val navBuilder = remember { builder(navigator) }
 
     CPSScaffold(
         navBarState = navigator::navBarState,
@@ -136,7 +76,69 @@ private fun CPSContent() {
     ) {
         navigator.NavHost(builder = navBuilder)
     }
+}
 
+private fun builder(navigator: CPSNavigator): NavGraphBuilder.() -> Unit = {
+    navigator.navEntry<Screen.Profiles> {
+        NavContentProfilesScreen(
+            navigateToProfileScreen = { platform ->
+                navigator.navigateTo(Screen.ProfileExpanded(platform))
+            }
+        )
+    }
+
+    navigator.navEntry<Screen.ProfileExpanded> {
+        NavContentProfilesExpandedScreen(
+            navigateToSettings = {
+                val platform = screen.platform
+                navigator.navigateTo(Screen.ProfileSettings(platform))
+            },
+            navigateBack = {
+                navigator.popBack()
+            }
+        )
+    }
+
+    navigator.navEntry<Screen.ProfileSettings> {
+        NavContentProfilesSettingsScreen()
+    }
+
+    navigator.navEntry<Screen.Community> {
+        NavContentCommunityScreen(
+            navigateToSettings = { navigator.navigateTo(Screen.CommunitySettings) },
+            navigateToFollowList = { navigator.navigateTo(Screen.CommunityFollowList) }
+        )
+    }
+
+    navigator.navEntry<Screen.CommunitySettings> {
+        NavContentCommunitySettingsScreen()
+    }
+
+    navigator.navEntry<Screen.CommunityFollowList> {
+        NavContentCommunityFollowListScreen(
+            navigateToBlogScreen = { id ->
+                navigator.navigateTo(Screen.CommunityCodeforcesBlog(blogId = id))
+            }
+        )
+    }
+
+    navigator.navEntry<Screen.CommunityCodeforcesBlog> {
+        NavContentCodeforcesBlog()
+    }
+
+    navigator.navEntry<Screen.Contests> {
+        NavContentContestsScreen(
+            navigateToSettings = { navigator.navigateTo(Screen.ContestsSettings) }
+        )
+    }
+
+    navigator.navEntry<Screen.ContestsSettings> {
+        NavContentContestsSettingsScreen()
+    }
+
+    navigator.navEntry<Screen.Development> {
+        NavContentDevelopmentScreen()
+    }
 }
 
 val LocalCodeforcesProfileManager = staticCompositionLocalOf<CodeforcesProfileManager> {
