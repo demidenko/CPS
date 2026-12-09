@@ -52,12 +52,8 @@ class MainActivity: ComponentActivity() {
         }
 
         setContent {
-            ProvideSystemTimeZone {
-                ProvideBackgroundCoroutineScope {
-                    CompositionLocalProvider(LocalCodeforcesProfileManager provides CodeforcesProfileManager()) {
-                        CPSTheme(content = ::CPSContent)
-                    }
-                }
+            CPSStaticProviders {
+                CPSTheme(content = ::CPSContent)
             }
         }
     }
@@ -138,6 +134,19 @@ private fun builder(navigator: CPSNavigator): NavGraphBuilder.() -> Unit = {
 
     navigator.navEntry<Screen.Development> {
         NavContentDevelopmentScreen()
+    }
+}
+
+@Composable
+private fun CPSStaticProviders(
+    content: @Composable () -> Unit
+) {
+    ProvideSystemTimeZone {
+        ProvideBackgroundCoroutineScope {
+            CompositionLocalProvider(LocalCodeforcesProfileManager provides CodeforcesProfileManager()) {
+                content()
+            }
+        }
     }
 }
 
