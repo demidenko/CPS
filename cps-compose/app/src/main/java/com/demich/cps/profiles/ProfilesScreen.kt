@@ -31,7 +31,6 @@ import com.demich.cps.profiles.managers.RatedProfileManager
 import com.demich.cps.profiles.managers.flowOfEnabledProfiles
 import com.demich.cps.profiles.managers.platform
 import com.demich.cps.profiles.managers.profileManagerOf
-import com.demich.cps.profiles.managers.sortByPlatformsOrder
 import com.demich.cps.profiles.userinfo.ProfileResult
 import com.demich.cps.profiles.userinfo.UserInfo
 import com.demich.cps.ui.CPSDefaults
@@ -290,6 +289,15 @@ private fun CListImportDialog(
         }
     )
 }
+
+fun <T> Collection<T>.sortByPlatformsOrder(order: List<Platform>, block: (T) -> Platform): List<T> =
+    sortedBy {
+        val platform = block(it)
+        val index = order.indexOf(platform)
+        // missing should be in the end
+        if (index == -1) order.size + platform.ordinal
+        else index
+    }
 
 private fun flowOfProfilesOrder(context: Context) =
     combine(

@@ -20,9 +20,9 @@ import com.demich.cps.platforms.Platform
 import com.demich.cps.profiles.managers.ProfileManager
 import com.demich.cps.profiles.managers.flowOfEnabledProfiles
 import com.demich.cps.profiles.managers.platform
-import com.demich.cps.profiles.managers.sortByPlatformsOrder
 import com.demich.cps.profiles.ratedEntries
 import com.demich.cps.profiles.settingsProfiles
+import com.demich.cps.profiles.sortByPlatformsOrder
 import com.demich.cps.ui.CPSCheckBox
 import com.demich.cps.ui.CPSDefaults
 import com.demich.cps.ui.CPSIconButton
