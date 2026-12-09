@@ -17,9 +17,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.demich.cps.ui.CPSUISpecs
+import com.demich.cps.ui.CPSColorsSpecs
+import com.demich.cps.ui.colorsSpecs
 import com.demich.cps.ui.settingsUI
-import com.demich.cps.ui.uiSpecs
 import com.demich.cps.utils.collectAsStateWithNull
 import com.demich.cps.utils.context
 import com.demich.cps.utils.onNotNull
@@ -43,8 +43,8 @@ private fun setSystemBarsStyle(context: Context, isDarkMode: Boolean) {
 }
 
 @Composable
-private fun CPSProviders(
-    specs: CPSUISpecs,
+private fun ProvideCPSColors(
+    specs: CPSColorsSpecs,
     content: @Composable () -> Unit
 ) {
     val isDarkMode = specs.darkLightMode.isDarkMode()
@@ -60,10 +60,10 @@ private fun CPSProviders(
 
 @Composable
 private fun CPSTheme(
-    specs: CPSUISpecs,
+    specs: CPSColorsSpecs,
     content: @Composable () -> Unit
 ) {
-    CPSProviders(specs = specs) {
+    ProvideCPSColors(specs = specs) {
         MaterialTheme(
             colors = cpsColors.materialColors(),
             typography = Typography(
@@ -86,7 +86,7 @@ private fun CPSTheme(
 @Composable
 fun CPSTheme(content: @Composable () -> Unit) {
     val context = context
-    val specsState = remember { context.settingsUI.uiSpecs }.collectAsStateWithNull()
+    val specsState = remember { context.settingsUI.colorsSpecs }.collectAsStateWithNull()
     specsState.onNotNull { specs ->
         CPSTheme(
             specs = specs,
@@ -98,7 +98,7 @@ fun CPSTheme(content: @Composable () -> Unit) {
 @Composable
 fun CPSThemePreview(content: @Composable () -> Unit) {
     CPSTheme(
-        specs = CPSUISpecs(
+        specs = CPSColorsSpecs(
             darkLightMode = DARK,
             usePlatformColors = false
         ),

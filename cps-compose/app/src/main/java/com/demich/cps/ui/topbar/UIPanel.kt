@@ -9,8 +9,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.demich.cps.ui.CPSIconButton
 import com.demich.cps.ui.CPSIcons
+import com.demich.cps.ui.colorsSpecs
 import com.demich.cps.ui.settingsUI
-import com.demich.cps.ui.uiSpecs
 import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.collectAsStateWithNull
 import com.demich.cps.utils.context
@@ -43,7 +43,7 @@ private fun Buttons(
     val context = context
     val settingsUI = remember { context.settingsUI }
 
-    val specsState = remember { settingsUI.uiSpecs }.collectAsStateWithNull()
+    val specsState = remember { settingsUI.colorsSpecs }.collectAsStateWithNull()
     specsState.onNotNull { specs ->
         Row(
             modifier = modifier,
