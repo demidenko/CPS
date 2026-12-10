@@ -29,7 +29,10 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
-class CodeforcesMonitorWorker(val context: Context, params: WorkerParameters): CoroutineWorker(context, params) {
+class CodeforcesMonitorWorker(
+    context: Context,
+    params: WorkerParameters
+): CoroutineWorker(context, params) {
 
     companion {
         fun getWork(context: Context): CPSOneTimeWork =
@@ -62,15 +65,15 @@ class CodeforcesMonitorWorker(val context: Context, params: WorkerParameters): C
     }
 
     override suspend fun doWork(): Result {
-        val monitor = CodeforcesMonitorDataStore(context)
+        val monitor = CodeforcesMonitorDataStore(applicationContext)
 
         val args = monitor.args() ?: return Result.failure()
 
-        val notificationBuilder = createNotificationBuilder(handle = args.handle, context = context)
+        val notificationBuilder = createNotificationBuilder(handle = args.handle, context = applicationContext)
             .also { setForeground(it) }
 
         val notifier = CodeforcesMonitorNotifier(
-            context = context,
+            context = applicationContext,
             notificationBuilder = notificationBuilder,
             handle = args.handle
         )
@@ -82,7 +85,7 @@ class CodeforcesMonitorWorker(val context: Context, params: WorkerParameters): C
                 .onEach { notifier.apply(it) }
                 .launchIn(this)
 
-            val profileStorage = CodeforcesProfileManager().profileStorage(context)
+            val profileStorage = CodeforcesProfileManager().profileStorage(applicationContext)
             val client = CodeforcesClient(apiAccess = profileStorage.apiAccess())
             monitor.launchIn(
                 scope = this,
@@ -92,7 +95,7 @@ class CodeforcesMonitorWorker(val context: Context, params: WorkerParameters): C
                     launch { profileStorage.applyRatingChange(ratingChange) }
                 },
                 onSubmissionFinalResult = { submission ->
-                    launch { notify(submission, context) }
+                    launch { notify(submission, applicationContext) }
                 },
                 onCompletion = {
                     job.cancel()
