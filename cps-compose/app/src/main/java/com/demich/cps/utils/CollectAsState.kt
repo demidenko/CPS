@@ -71,12 +71,6 @@ fun <T: Any> DataStoreValue<T>.collectAsStateWithNull(): State<T?> =
     collectAsState(initial = null)
 
 @Composable
-fun <T: Any> Flow<T>.collectUntilFirst(): State<T?> =
-    produceState(initialValue = null, key1 = this) {
-        value = first()
-    }
-
-@Composable
 fun <T: Any> DataStoreValue<T>.collectUntilFirst(): State<T?> =
     produceState(initialValue = null) {
         value = invoke()
