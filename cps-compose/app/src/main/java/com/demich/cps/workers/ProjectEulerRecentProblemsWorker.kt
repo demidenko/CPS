@@ -42,7 +42,9 @@ class ProjectEulerRecentProblemsWorker(
                     mapOf("next problem" to problemPublishTime.value)
                 }
         }
+    }
 
+    companion {
         @IgnorableReturnValue
         suspend fun extractAndSaveHint(
             parser: ProjectEulerRssParser,
