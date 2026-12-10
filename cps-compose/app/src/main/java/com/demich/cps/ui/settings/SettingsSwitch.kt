@@ -61,21 +61,6 @@ private inline fun SwitchByItem(
 
 @Composable
 context(scope: SettingsContainerScope)
-fun SwitchByItem(
-    item: DataStoreItem<Boolean>,
-    title: String,
-    description: String = ""
-) {
-    SwitchByItem(
-        item = item,
-        title = title,
-        description = description,
-        onCheckedChange = { }
-    )
-}
-
-@Composable
-context(scope: SettingsContainerScope)
 fun SwitchByWork(
     item: DataStoreItem<Boolean>,
     title: String,
