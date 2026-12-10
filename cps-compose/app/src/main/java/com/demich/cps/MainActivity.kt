@@ -33,6 +33,7 @@ import com.demich.cps.profiles.NavContentProfilesScreen
 import com.demich.cps.profiles.NavContentProfilesSettingsScreen
 import com.demich.cps.profiles.managers.CodeforcesProfileManager
 import com.demich.cps.ui.CPSScaffold
+import com.demich.cps.ui.CPSScaffoldSpecs
 import com.demich.cps.ui.settingsUI
 import com.demich.cps.ui.theme.CPSTheme
 import com.demich.cps.ui.uiSpecs
@@ -66,12 +67,15 @@ class MainActivity: ComponentActivity() {
 }
 
 @Composable
-private fun CPSContent() {
+private fun CPSContent(
+    specs: CPSScaffoldSpecs
+) {
     val navigator = rememberCPSNavigator()
 
     val navBuilder = remember { builder(navigator) }
 
     CPSScaffold(
+        specs = specs,
         navBarState = navigator::navBarState,
         onNavigateToScreen = navigator::navigateTo,
         topBarContent = { navigator.TopBarWithStatusBar(modifier = Modifier.fillMaxWidth()) }
@@ -145,14 +149,16 @@ private fun builder(navigator: CPSNavigator): NavGraphBuilder.() -> Unit = {
 
 @Composable
 private fun CPSSpecsProviders(
-    content: @Composable () -> Unit
+    content: @Composable (CPSScaffoldSpecs) -> Unit
 ) {
     val context = context
 
     val uiSpecsState = remember { context.settingsUI.uiSpecs }.collectAsStateWithNull()
     uiSpecsState.onNotNull { uiSpecs ->
         CompositionLocalProvider(LocalDevModeEnabled provides uiSpecs.devModeEnabled) {
-            CPSTheme(specs = uiSpecs.cpsColorsSpecs, content = content)
+            CPSTheme(specs = uiSpecs.cpsColorsSpecs) {
+                content(CPSScaffoldSpecs(bottomBarSpecs = uiSpecs.bottomBarSpecs))
+            }
         }
     }
 }

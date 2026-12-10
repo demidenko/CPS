@@ -58,6 +58,7 @@ val UISettingsDataStore.uiSpecs get() = combine {
     CPSUiSpecs(
         devModeEnabled = devModeEnabled.value,
         cpsColorsSpecs = colorsSpecs.value,
+        bottomBarSpecs = bottomNavBarSpecs.value
     )
 }
 
@@ -81,5 +82,6 @@ data class CombinedRatingColorSpecs(
 
 data class CPSUiSpecs(
     val devModeEnabled: Boolean,
-    val cpsColorsSpecs: CPSColorsSpecs
+    val cpsColorsSpecs: CPSColorsSpecs,
+    val bottomBarSpecs: CPSBottomNavBarSpecs
 )

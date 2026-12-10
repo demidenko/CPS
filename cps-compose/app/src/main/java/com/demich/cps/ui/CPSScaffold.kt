@@ -32,10 +32,8 @@ import com.demich.cps.ui.theme.cpsColors
 import com.demich.cps.utils.animateToggleColorAsState
 import com.demich.cps.utils.backgroundColor
 import com.demich.cps.utils.backgroundCoroutineScope
-import com.demich.cps.utils.collectAsStateWithNull
 import com.demich.cps.utils.context
 import com.demich.cps.utils.ifThen
-import com.demich.cps.utils.onNotNull
 import com.demich.datastore_itemized.saveIn
 
 @Stable
@@ -44,6 +42,7 @@ internal fun <T> switchAnimationSpec() = spring<T>(stiffness = Spring.StiffnessM
 @Composable
 fun CPSScaffold(
     modifier: Modifier = Modifier,
+    specs: CPSScaffoldSpecs,
     navBarState: () -> CPSNavBarState?,
     onNavigateToScreen: (Screen.RootScreen) -> Unit,
     topBarContent: @Composable () -> Unit,
@@ -56,6 +55,7 @@ fun CPSScaffold(
     ) {
         NavBarShelf(
             modifier = Modifier.fillMaxSize(),
+            specs = specs.bottomBarSpecs,
             state = navBarState,
             onNavigateToScreen = onNavigateToScreen,
             content = {
@@ -69,9 +69,14 @@ fun CPSScaffold(
     }
 }
 
+data class CPSScaffoldSpecs(
+    val bottomBarSpecs: CPSBottomNavBarSpecs
+)
+
 @Composable
 private fun NavBarShelf(
     modifier: Modifier = Modifier,
+    specs: CPSBottomNavBarSpecs,
     state: () -> CPSNavBarState?,
     onNavigateToScreen: (Screen.RootScreen) -> Unit,
     content: @Composable () -> Unit,
@@ -96,6 +101,7 @@ private fun NavBarShelf(
         }
 
         BottomBarAndNavBar(
+            specs = specs,
             state = state,
             onNavigateToScreen = onNavigateToScreen,
             bottomBarSettingsEnabled = settingsEnabled,
@@ -120,6 +126,7 @@ private fun bottomBarBackgroundColorState(enabled: Boolean) =
 @Composable
 private fun BottomBarAndNavBar(
     modifier: Modifier = Modifier,
+    specs: CPSBottomNavBarSpecs,
     state: () -> CPSNavBarState?,
     onNavigateToScreen: (Screen.RootScreen) -> Unit,
     bottomBarSettingsEnabled: Boolean,
@@ -129,37 +136,33 @@ private fun BottomBarAndNavBar(
     val context = context
     val scope = backgroundCoroutineScope
 
-    val specsState = remember { context.settingsUI.bottomNavBarSpecs }.collectAsStateWithNull()
-
     val backgroundColor by bottomBarBackgroundColorState(bottomBarSettingsEnabled)
 
     val state = state()
 
-    specsState.onNotNull { specs ->
-        Box(
-            modifier = modifier
-                .backgroundColor {
-                    if (state != null) backgroundColor
-                    else Color.Unspecified
-                }
-                .navigationBarsPadding()
-        ) {
-            if (state != null) {
-                CPSBottomBar(
-                    selectedRootScreen = state.selectedRootScreen,
-                    onNavigateToScreen = onNavigateToScreen,
-                    additionalContent = state.additionalContent,
-                    settingsEnabled = bottomBarSettingsEnabled,
-                    onEnableSettings = onEnableBottomBarSettings,
-                    onDisableSettings = onDisableBottomBarSettings,
-                    backgroundColor = { backgroundColor },
-                    specs = specs,
-                    onChangeLayout = {
-                        context.settingsUI.navigationLayoutType.saveIn(scope, it)
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                )
+    Box(
+        modifier = modifier
+            .backgroundColor {
+                if (state != null) backgroundColor
+                else Color.Unspecified
             }
+            .navigationBarsPadding()
+    ) {
+        if (state != null) {
+            CPSBottomBar(
+                selectedRootScreen = state.selectedRootScreen,
+                onNavigateToScreen = onNavigateToScreen,
+                additionalContent = state.additionalContent,
+                settingsEnabled = bottomBarSettingsEnabled,
+                onEnableSettings = onEnableBottomBarSettings,
+                onDisableSettings = onDisableBottomBarSettings,
+                backgroundColor = { backgroundColor },
+                specs = specs,
+                onChangeLayout = {
+                    context.settingsUI.navigationLayoutType.saveIn(scope, it)
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
