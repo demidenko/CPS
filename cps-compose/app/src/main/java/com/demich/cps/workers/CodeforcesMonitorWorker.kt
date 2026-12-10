@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
 
 class CodeforcesMonitorWorker(val context: Context, params: WorkerParameters): CoroutineWorker(context, params) {
 
-    companion object {
+    companion {
         fun getWork(context: Context): CPSOneTimeWork =
             object : CPSOneTimeWork(name = "cf_monitor", context = context) {
                 override val requestBuilder: OneTimeWorkRequest.Builder
