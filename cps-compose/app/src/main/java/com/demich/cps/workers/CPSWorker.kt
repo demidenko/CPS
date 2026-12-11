@@ -40,9 +40,8 @@ abstract class CPSWorker(
             return Result.success()
         }
 
-        val event = ExecutionEvent(start = workerStartTime)
         val workersInfo = CPSWorkersDataStore(applicationContext)
-        workersInfo.add(work.name, event)
+        val event = workersInfo.add(work.name, ExecutionEvent(start = workerStartTime))
 
         val resultCatching = runWorkCatching()
 
@@ -161,10 +160,11 @@ class CPSWorkersDataStore(context: Context): ItemizedDataStore(context.workersDa
     val executions = jsonCPS.itemMap<String, List<CPSWorker.ExecutionEvent>>("executions")
 }
 
+@IgnorableReturnValue
 private suspend fun CPSWorkersDataStore.add(
     workName: String,
     event: CPSWorker.ExecutionEvent
-) {
+): CPSWorker.ExecutionEvent {
     executions.edit {
         val dateThreshold = event.start - 24.hours
         update(workName) { list ->
@@ -177,6 +177,7 @@ private suspend fun CPSWorkersDataStore.add(
             }
         }
     }
+    return event
 }
 
 
