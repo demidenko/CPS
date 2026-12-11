@@ -15,6 +15,7 @@ import com.demich.datastore_itemized.flowOf
 import com.demich.datastore_itemized.fromSnapshot
 import com.demich.datastore_itemized.value
 import com.demich.kotlin_stdlib_boost.minOfNotNull
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
@@ -47,10 +48,11 @@ class CodeforcesMonitorLauncherWorker(
         }
     }
 
-    private fun isActual(time: Instant) = workerStartTime - time < 24.hours
-
     override suspend fun runWork() {
         //TODO: restart failed monitor
+
+        val currentTime = Clock.System.now()
+        fun isActual(time: Instant) = currentTime - time < 24.hours
 
         val storage = CodeforcesProfileManager().profileStorage(applicationContext)
 
@@ -86,7 +88,7 @@ class CodeforcesMonitorLauncherWorker(
             }
         }
 
-        work.enqueueToCodeforcesContest(workerStartTime)
+        work.enqueueToCodeforcesContest()
     }
 }
 
@@ -127,14 +129,13 @@ private suspend inline fun CodeforcesApi.getFirstNewSubmissions(
     return GetResult(firstPredicate = null, first = first)
 }
 
-private suspend fun CPSPeriodicWork.enqueueToCodeforcesContest(
-    workerStartTime: Instant
-) {
+private suspend fun CPSPeriodicWork.enqueueToCodeforcesContest() {
+    val currentTime = Clock.System.now()
     context.contestsRepository.getContestsNotFinished(
         platform = codeforces,
-        currentTime = workerStartTime
+        currentTime = currentTime
     ).minOfNotNull {
-        when (it.phaseAt(workerStartTime)) {
+        when (it.phaseAt(currentTime)) {
             RUNNING if it.duration < 24.hours -> {
                 enqueueAsap()
                 return
