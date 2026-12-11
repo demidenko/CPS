@@ -37,10 +37,10 @@ import com.demich.cps.ui.LoadingContentBox
 import com.demich.cps.ui.TextButtonsSelectRow
 import com.demich.cps.ui.geom.RectProjector
 import com.demich.cps.ui.theme.cpsColors
-import com.demich.cps.utils.getSystemTime
 import com.demich.cps.utils.minOfWithIndex
 import com.demich.kotlin_stdlib_boost.partitionIndex
 import kotlinx.coroutines.launch
+import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
@@ -106,7 +106,7 @@ private fun RatingGraphWithHeader(
     }
 
     // TODO: carefully change to provide current time
-    val currentTime = remember { getSystemTime() }
+    val currentTime = remember { Clock.System.now() }
 
     //TODO: reset on ratings changes
     var filterType: RatingFilterType by rememberSaveable {

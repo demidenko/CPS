@@ -8,6 +8,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.Serializable
+import kotlin.time.Clock
 
 
 enum class NewEntryType {
@@ -35,7 +36,8 @@ private fun MutableMap<Int, NewEntryInfo>.markAtLeast(
     if (oldType == null || type >= oldType) set(key = id, value = NewEntryInfo(type, date))
 }
 
-private fun systemDate(): LocalDate = getSystemTime().toLocalDateTime(TimeZone.UTC).date
+private fun systemDate(): LocalDate =
+    Clock.System.now().toLocalDateTime(TimeZone.UTC).date
 
 class NewEntriesDataStoreItem (
     private val item: DataStoreItem<NewEntriesMap>

@@ -14,13 +14,13 @@ import com.demich.cps.platforms.clients.AtCoderClient
 import com.demich.cps.platforms.clients.ClistClient
 import com.demich.cps.platforms.clients.DmojClient
 import com.demich.cps.platforms.clients.codeforces.CodeforcesClient
-import com.demich.cps.utils.getSystemTime
 import com.demich.cps.utils.truncateBySeconds
 import com.demich.datastore_itemized.DataStoreSnapshot
 import com.demich.datastore_itemized.fromSnapshot
 import com.demich.datastore_itemized.value
 import com.demich.kotlin_stdlib_boost.toEnumSet
 import kotlinx.coroutines.CoroutineScope
+import kotlin.time.Clock
 
 context(scope: CoroutineScope)
 suspend fun ContestsSettingsDataStore.contestsFetchFlows() =
@@ -39,7 +39,7 @@ private fun ContestsSettingsDataStore.makeContestsFetchFlows(platforms: Set<Cont
     contestsFetchFlows(
         cacheScope = scope,
         setup = fetchPriorityLists.value.filterKeys { it in platforms },
-        dateConstraints = contestsDateConstraints.value.at(currentTime = getSystemTime().truncateBySeconds()),
+        dateConstraints = contestsDateConstraints.value.at(currentTime = Clock.System.now().truncateBySeconds()),
     ) { fetchSource ->
         when (fetchSource) {
             clist_api -> ClistContestsFetcher(
