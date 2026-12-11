@@ -4,11 +4,14 @@ import android.content.Context
 import androidx.work.WorkerParameters
 import com.demich.cps.platforms.clients.codeforces.CodeforcesClient
 import com.demich.cps.platforms.utils.codeforces.CodeforcesApiHelpMethod
+import com.demich.cps.platforms.utils.codeforces.CodeforcesApiHelpMethodParameter
 import com.demich.cps.platforms.utils.codeforces.getApiHelpMethods
 import com.demich.cps.ui.settingsUI
 import com.demich.cps.utils.jsonCPS
 import com.demich.datastore_itemized.ItemizedDataStore
 import com.demich.datastore_itemized.edit
+import com.demich.datastore_itemized.flowOf
+import com.demich.datastore_itemized.value
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Instant
@@ -31,19 +34,15 @@ class CodeforcesApiDocsWorker(
                         batteryNotLow = true
                     )
                 } else null
+
+            override fun flowOfDevInfo() = CodeforcesApiDocsStorage(context).flowOf {
+                mapOf("size" to docs.value.size)
+            }
         }
     }
 
     override suspend fun runWork() {
-        val current = CodeforcesClient().getApiHelpMethods().sortedBy { it.name }
-
-        current.forEach {
-            println(it.name)
-            it.parameters.forEach {
-                println(it.name)
-                println(it.description)
-            }
-        }
+        val current = CodeforcesClient().getApiHelpMethods().toDocsMap()
 
         val docs = CodeforcesApiDocsStorage(applicationContext).docs
         val last = docs().maxByOrNull { it.key }?.value
@@ -53,13 +52,51 @@ class CodeforcesApiDocsWorker(
         docs.edit { put(Clock.System.now(), current) }
 
         if (last != null) {
-            // TODO: notify diff
+            diff(
+                cur = current,
+                prev = last,
+                onNew = {
+                    // TODO: notify
+                },
+                onRemoved = {
+                    // TODO: notify
+                }
+            )
         }
     }
 }
 
+private fun diff(
+    cur: Docs,
+    prev: Docs,
+    onNew: (CodeforcesApiHelpMethod) -> Unit,
+    onRemoved: (CodeforcesApiHelpMethod) -> Unit
+) {
+    if (cur == prev) return
+
+    // new entries
+    cur.filter { it.key !in prev }.forEach {
+        onNew(CodeforcesApiHelpMethod(name = it.key, parameters = it.value))
+    }
+
+    // removed
+    prev.filter { it.key !in cur }.forEach {
+        onRemoved(CodeforcesApiHelpMethod(name = it.key, parameters = it.value))
+    }
+
+    // TODO changed
+}
+
+private typealias Docs = Map<String, List<CodeforcesApiHelpMethodParameter>>
+
+@OptIn(ExperimentalStdlibApi::class)
+private fun List<CodeforcesApiHelpMethod>.toDocsMap() = run {
+    check(allDistinctBy { it.name }) { "names are not distinct" }
+    associate { it.name to it.parameters }
+}
+
 class CodeforcesApiDocsStorage(context: Context): ItemizedDataStore(context.datastore) {
-    val docs = jsonCPS.itemMap<Instant, List<CodeforcesApiHelpMethod>>(name = "docs")
+    val docs = jsonCPS.itemMap<Instant, Docs>(name = "docs")
 }
 
 private val Context.datastore by workerDataStoreDelegate(CodeforcesApiDocsWorker)
