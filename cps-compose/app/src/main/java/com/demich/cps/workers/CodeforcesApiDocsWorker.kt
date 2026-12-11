@@ -60,31 +60,42 @@ class CodeforcesApiDocsWorker(
                 },
                 onRemoved = {
                     // TODO: notify
+                },
+                onChanged = {
+                    // TODO: notify
                 }
             )
         }
     }
 }
 
-private fun diff(
+private inline fun diff(
     cur: CodeforcesApiHelpMethods,
     prev: CodeforcesApiHelpMethods,
-    onNew: (CodeforcesApiHelpMethod) -> Unit,
-    onRemoved: (CodeforcesApiHelpMethod) -> Unit
+    onNew: (List<CodeforcesApiHelpMethod>) -> Unit,
+    onRemoved: (List<CodeforcesApiHelpMethod>) -> Unit,
+    onChanged: (List<CodeforcesApiHelpMethod>) -> Unit
 ) {
     if (cur == prev) return
 
     // new entries
-    cur.filter { it.key !in prev }.forEach {
-        onNew(CodeforcesApiHelpMethod(name = it.key, parameters = it.value))
-    }
+    cur.filter { it.key !in prev }
+        .map { CodeforcesApiHelpMethod(name = it.key, parameters = it.value) }
+        .let(onNew)
 
     // removed
-    prev.filter { it.key !in cur }.forEach {
-        onRemoved(CodeforcesApiHelpMethod(name = it.key, parameters = it.value))
-    }
+    prev.filter { it.key !in cur }
+        .map { CodeforcesApiHelpMethod(name = it.key, parameters = it.value) }
+        .let(onRemoved)
 
-    // TODO changed
+    // changed
+    cur.mapNotNull {
+        val cur = it.value
+        prev[it.key]?.let { prev ->
+            if (prev.sortedBy { it.name } == cur.sortedBy { it.name }) null
+            else CodeforcesApiHelpMethod(name = it.key, parameters = cur)
+        }
+    }.let(onChanged)
 }
 
 private typealias CodeforcesApiHelpMethods = Map<String, List<CodeforcesApiHelpMethodParameter>>
