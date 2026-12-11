@@ -41,7 +41,7 @@ abstract class CPSWorker(
         }
 
         val workersInfo = CPSWorkersDataStore(applicationContext)
-        val event = workersInfo.add(work.name, ExecutionEvent(start = workerStartTime))
+        val event = workersInfo.add(work.name, ExecutionEvent(start = Clock.System.now()))
 
         val resultCatching = runWorkCatching()
 
@@ -51,7 +51,7 @@ abstract class CPSWorker(
         }
 
 
-        workersInfo.add(work.name, event.copy(end = timeMarker.now(), resultType = result.toType()))
+        workersInfo.add(work.name, event.copy(end = Clock.System.now(), resultType = result.toType()))
 
         resultCatching.onFailure {
             if (result.toType() == FAILURE) {

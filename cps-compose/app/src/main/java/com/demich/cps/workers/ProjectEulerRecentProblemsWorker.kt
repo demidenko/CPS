@@ -10,11 +10,11 @@ import com.demich.cps.platforms.clients.ProjectEulerClient
 import com.demich.cps.platforms.utils.ProjectEulerParser
 import com.demich.cps.platforms.utils.ProjectEulerRssParser
 import com.demich.cps.ui.platformLogoResIdOrThrow
-import com.demich.cps.utils.getSystemTime
 import com.demich.cps.utils.jsonCPS
 import com.demich.datastore_itemized.ItemizedDataStore
 import com.demich.datastore_itemized.flowOf
 import com.demich.datastore_itemized.value
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
@@ -50,7 +50,7 @@ class ProjectEulerRecentProblemsWorker(
             parser: ProjectEulerRssParser,
             context: Context
         ): Instant? {
-            val currentTime = getSystemTime()
+            val currentTime = Clock.System.now()
             return parser.parseProblems()
                 .mapNotNull { (val date) -> date.takeIf { it > currentTime } }
                 .minOrNull()
@@ -92,7 +92,7 @@ class ProjectEulerRecentProblemsWorker(
 
     private suspend fun getPublishTimeHint(): Instant? {
         applicationContext.workerStorage.problemPublishTime().let {
-            if (it != null && it > workerStartTime) return it
+            if (it != null && it > Clock.System.now()) return it
         }
         val rssParser = ProjectEulerRssParser(rssPage = ProjectEulerClient().getRSSPage())
         return extractAndSaveHint(parser = rssParser, context = applicationContext)
