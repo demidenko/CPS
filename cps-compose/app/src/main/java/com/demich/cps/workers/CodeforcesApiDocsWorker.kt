@@ -44,12 +44,12 @@ class CodeforcesApiDocsWorker(
     override suspend fun runWork() {
         val current = CodeforcesClient().getApiHelpMethods().toDocsMap()
 
-        val docs = CodeforcesApiDocsStorage(applicationContext).docs
-        val last = docs().maxByOrNull { it.key }?.value
+        val item = CodeforcesApiDocsStorage(applicationContext).docs
+        val last = item().maxByOrNull { it.key }?.value
 
         if (last != null && last == current) return
 
-        docs.edit { put(Clock.System.now(), current) }
+        item.edit { put(Clock.System.now(), current) }
 
         if (last != null) {
             diff(
@@ -67,8 +67,8 @@ class CodeforcesApiDocsWorker(
 }
 
 private fun diff(
-    cur: Docs,
-    prev: Docs,
+    cur: CodeforcesApiHelpMethods,
+    prev: CodeforcesApiHelpMethods,
     onNew: (CodeforcesApiHelpMethod) -> Unit,
     onRemoved: (CodeforcesApiHelpMethod) -> Unit
 ) {
@@ -87,7 +87,7 @@ private fun diff(
     // TODO changed
 }
 
-private typealias Docs = Map<String, List<CodeforcesApiHelpMethodParameter>>
+private typealias CodeforcesApiHelpMethods = Map<String, List<CodeforcesApiHelpMethodParameter>>
 
 @OptIn(ExperimentalStdlibApi::class)
 private fun List<CodeforcesApiHelpMethod>.toDocsMap() = run {
@@ -96,7 +96,7 @@ private fun List<CodeforcesApiHelpMethod>.toDocsMap() = run {
 }
 
 class CodeforcesApiDocsStorage(context: Context): ItemizedDataStore(context.datastore) {
-    val docs = jsonCPS.itemMap<Instant, Docs>(name = "docs")
+    val docs = jsonCPS.itemMap<Instant, CodeforcesApiHelpMethods>(name = "docs")
 }
 
 private val Context.datastore by workerDataStoreDelegate(CodeforcesApiDocsWorker)
