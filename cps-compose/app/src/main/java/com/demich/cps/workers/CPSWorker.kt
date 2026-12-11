@@ -20,7 +20,6 @@ import com.demich.datastore_itemized.ItemizedDataStore
 import com.demich.datastore_itemized.dataStoreWrapper
 import com.demich.datastore_itemized.edit
 import kotlinx.serialization.Serializable
-import kotlin.reflect.KProperty
 import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
@@ -30,9 +29,6 @@ abstract class CPSWorker(
     protected val work: CPSPeriodicWork,
     val parameters: WorkerParameters
 ): CoroutineWorker(work.context, parameters) {
-
-    private val timeMarker = TimeMarker(clock = Clock.System)
-    protected val workerStartTime by timeMarker
 
     final override suspend fun doWork(): Result {
         if (!work.isEnabled()) {
@@ -70,7 +66,6 @@ abstract class CPSWorker(
     private suspend fun runWorkCatching() =
         runCatching {
             setProgressInfo(ProgressBarInfo(total = 0))
-            timeMarker.markNew()
             runWork()
         }
 
@@ -178,15 +173,6 @@ private suspend fun CPSWorkersDataStore.add(
         }
     }
     return event
-}
-
-
-private class TimeMarker(clock: Clock): Clock by clock {
-    private var time: Instant = now()
-    fun markNew() {
-        time = now()
-    }
-    operator fun getValue(thisRef: CPSWorker, property: KProperty<*>) = time
 }
 
 private fun notificationFailure(
