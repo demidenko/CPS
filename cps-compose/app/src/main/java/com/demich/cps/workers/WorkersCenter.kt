@@ -187,7 +187,8 @@ fun Context.getCPSWorks(): List<CPSPeriodicWork> =
         CodeforcesFollowWorker,
         CodeforcesUpsolvingSuggestionsWorker,
         ProjectEulerRecentProblemsWorker,
-        UtilityWorker
+        UtilityWorker,
+        CodeforcesApiDocsWorker
     ).map { it.getWork(this) }
 
 suspend fun Context.enqueueEnabledWorkers() {
