@@ -24,12 +24,12 @@ import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.context
 import com.demich.cps.utils.enterInColumn
 import com.demich.cps.utils.exitInColumn
-import com.demich.cps.utils.getSystemTime
 import com.demich.cps.utils.onNotNull
 import com.demich.cps.workers.CodeforcesMonitorWorker
 import com.demich.cps.workers.state
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlin.time.Clock
 
 @Composable
 fun CodeforcesMonitorWidget(modifier: Modifier = Modifier) {
@@ -60,7 +60,7 @@ fun CodeforcesMonitorWidget(modifier: Modifier = Modifier) {
                     val contestId = args.contestId
                     scope.launch {
                         CodeforcesProfileManager().profileStorage(context)
-                            .monitorCanceledContests.add(contestId, getSystemTime())
+                            .monitorCanceledContests.add(contestId, Clock.System.now())
                         unitsFactory.codeforcesMonitorStorage().reset()
                     }
                 }

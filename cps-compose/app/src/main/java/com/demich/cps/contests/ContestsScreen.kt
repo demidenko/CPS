@@ -56,7 +56,6 @@ import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.clickableNoRipple
 import com.demich.cps.utils.enterInColumn
 import com.demich.cps.utils.exitInColumn
-import com.demich.cps.utils.getSystemTime
 import com.demich.cps.utils.rememberRunBlocking
 import com.demich.cps.workers.CPSPeriodicWork
 import com.demich.cps.workers.isRunning
@@ -111,7 +110,7 @@ fun CPSNavigator.ScreenScope<Screen.Contests>.NavContentContestsScreen(
         onReloadRequest = onReload,
         onDeleteRequest = { contest ->
             scope.launch {
-                unitsFactory.infoStorage().ignoredContests.add(contest.compositeId, getSystemTime())
+                unitsFactory.infoStorage().ignoredContests.add(contest.compositeId, Clock.System.now())
             }
         }
     )

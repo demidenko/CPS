@@ -31,8 +31,8 @@ import com.demich.cps.ui.theme.cpsColors
 import com.demich.cps.utils.WarningLevel
 import com.demich.cps.utils.contextLocalTimeZone
 import com.demich.cps.utils.formatTimerFull
-import com.demich.cps.utils.getSystemTime
 import com.demich.cps.utils.localCurrentTime
+import kotlin.time.Clock
 
 @Composable
 internal fun ContestExpandedItemContent(
@@ -184,7 +184,7 @@ private fun ContestItemMenuButton(
 private fun Contest.properLink(): String? {
     if (platform == codeforces) {
         val contestId = id.toIntOrNull() ?: return link
-        return when (phaseAt(time = getSystemTime())) {
+        return when (phaseAt(time = Clock.System.now())) {
             UPCOMING -> CodeforcesUrls.contestPending(contestId = contestId)
             else -> CodeforcesUrls.contest(contestId = contestId)
         }

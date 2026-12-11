@@ -40,12 +40,12 @@ import com.demich.cps.utils.LoadingStatus
 import com.demich.cps.utils.append
 import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.context
-import com.demich.cps.utils.getSystemTime
 import com.demich.cps.utils.ifThen
 import com.demich.datastore_itemized.saveIn
 import com.demich.kotlin_stdlib_boost.swap
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
@@ -84,7 +84,7 @@ fun ProfilePanel(
                 detectTapGestures(
                     onPress = {
                         if (tryAwaitRelease()) {
-                            mode.lastClickState.value = getSystemTime()
+                            mode.lastClickState.value = Clock.System.now()
                         }
                     },
                     onDoubleTap = {
@@ -215,7 +215,7 @@ private fun hidingState(
     val hideDuration = 2.seconds
     value = 1f
     while (isActive) {
-        val dist = getSystemTime() - lastClick
+        val dist = Clock.System.now() - lastClick
         if (dist > delay + hideDuration) {
             value = 0f
             break
