@@ -31,8 +31,8 @@ abstract class CPSWorker(
     val parameters: WorkerParameters
 ): CoroutineWorker(work.context, parameters) {
 
-    private val timeHolder = TimeHolder(clock = Clock.System)
-    protected val workerStartTime by timeHolder
+    private val timeMarker = TimeMarker(clock = Clock.System)
+    protected val workerStartTime by timeMarker
 
     final override suspend fun doWork(): Result {
         if (!work.isEnabled()) {
@@ -52,7 +52,7 @@ abstract class CPSWorker(
         }
 
 
-        workersInfo.add(work.name, event.copy(end = timeHolder.now(), resultType = result.toType()))
+        workersInfo.add(work.name, event.copy(end = timeMarker.now(), resultType = result.toType()))
 
         resultCatching.onFailure {
             if (result.toType() == FAILURE) {
@@ -71,7 +71,7 @@ abstract class CPSWorker(
     private suspend fun runWorkCatching() =
         runCatching {
             setProgressInfo(ProgressBarInfo(total = 0))
-            timeHolder.resetSaved()
+            timeMarker.markNew()
             runWork()
         }
 
@@ -180,12 +180,12 @@ private suspend fun CPSWorkersDataStore.add(
 }
 
 
-private class TimeHolder(private val clock: Clock): Clock by clock {
-    private var time: Instant = clock.now()
-    fun resetSaved() {
-        time = clock.now()
+private class TimeMarker(clock: Clock): Clock by clock {
+    private var time: Instant = now()
+    fun markNew() {
+        time = now()
     }
-    operator fun getValue(thisRef: Any?, property: KProperty<*>) = time
+    operator fun getValue(thisRef: CPSWorker, property: KProperty<*>) = time
 }
 
 private fun notificationFailure(
