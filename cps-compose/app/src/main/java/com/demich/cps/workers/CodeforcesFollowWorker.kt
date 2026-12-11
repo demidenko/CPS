@@ -12,6 +12,7 @@ import com.demich.cps.profiles.userinfo.userInfoOrNull
 import com.demich.cps.utils.jsonCPS
 import com.demich.datastore_itemized.ItemizedDataStore
 import com.demich.datastore_itemized.edit
+import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Instant
@@ -49,7 +50,7 @@ class CodeforcesFollowWorker(
         val skipper = SkippingHeuristic(
             profiles = profiles,
             lastOnline = lastOnlineItem(),
-            currentTime = workerStartTime,
+            currentTime = Clock.System.now(),
             safeToSkipDuration = 24.hours
         )
 

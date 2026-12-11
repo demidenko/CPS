@@ -74,7 +74,7 @@ class CodeforcesLostRecentWorker(
             locale = applicationContext.settingsCommunity.codeforcesLocale()
         )
 
-        val currentTime = workerStartTime
+        val currentTime = Clock.System.now()
         lostStorage.updateEntries(
             api = client,
             pageContentProvider = client,

@@ -6,6 +6,7 @@ import com.demich.cps.community.codeforces.CodeforcesNewEntriesDataStore
 import com.demich.cps.contests.ContestsInfoDataStore
 import com.demich.cps.utils.removeOlderThan
 import com.demich.datastore_itemized.edit
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 
 class UtilityWorker(
@@ -35,7 +36,7 @@ class UtilityWorker(
 
     private suspend fun removeOldIgnoredContests() {
         ContestsInfoDataStore(applicationContext).edit {
-            ignoredContests.removeOlderThan(workerStartTime - 30.days)
+            ignoredContests.removeOlderThan(Clock.System.now() - 30.days)
         }
     }
 

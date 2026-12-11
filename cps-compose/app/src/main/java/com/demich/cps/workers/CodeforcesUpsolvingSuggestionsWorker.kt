@@ -19,6 +19,7 @@ import com.demich.cps.utils.awaitPair
 import com.demich.cps.utils.removeOlderThan
 import com.demich.datastore_itemized.edit
 import com.demich.kotlin_stdlib_boost.mapToSet
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 
@@ -54,7 +55,7 @@ class CodeforcesUpsolvingSuggestionsWorker(
             ?.handle
             ?: return
 
-        val dateThreshold = workerStartTime - 90.days
+        val dateThreshold = Clock.System.now() - 90.days
 
         storage.edit {
             upsolvingSuggestedProblems.removeOlderThan(dateThreshold)
