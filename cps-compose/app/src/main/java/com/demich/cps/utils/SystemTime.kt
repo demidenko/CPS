@@ -4,11 +4,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import kotlin.time.Clock
 import kotlin.time.Instant
-
-fun getSystemTime(): Instant =
-    Clock.System.now()
 
 fun getSystemTimeZone(): TimeZone =
     TimeZone.currentSystemDefault()
