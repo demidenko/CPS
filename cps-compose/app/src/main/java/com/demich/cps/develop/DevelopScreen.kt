@@ -1,5 +1,6 @@
 package com.demich.cps.develop
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -51,8 +52,13 @@ private fun DevelopScreen() {
     //TestHandles(modifier = Modifier.fillMaxWidth())
     Column {
         WorkersList(modifier = Modifier.fillMaxWidth().weight(1f))
-        WorkersEventsInfo(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp))
-        NewEntriesCfInfo(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp))
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            WorkersEventsInfo()
+            NewEntriesCfInfo()
+        }
     }
 }
 
