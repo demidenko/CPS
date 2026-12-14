@@ -182,10 +182,10 @@ fun Context.getCPSWorks(): List<CPSPeriodicWork> =
         ProfilesWorker,
         NewsWorker,
         ContestsWorker,
-        CodeforcesMonitorLauncherWorker,
-        CodeforcesLostRecentWorker,
         CodeforcesFollowWorker,
+        CodeforcesLostRecentWorker,
         CodeforcesUpsolvingSuggestionsWorker,
+        CodeforcesMonitorLauncherWorker,
         ProjectEulerRecentProblemsWorker,
         UtilityWorker,
         CodeforcesApiDocsWorker
