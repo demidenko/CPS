@@ -12,6 +12,7 @@ import com.demich.cps.profiles.userinfo.userInfoOrNull
 import com.demich.cps.utils.jsonCPS
 import com.demich.datastore_itemized.ItemizedDataStore
 import com.demich.datastore_itemized.edit
+import com.demich.kotlin_stdlib_boost.mapToSet
 import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
@@ -65,6 +66,14 @@ class CodeforcesFollowWorker(
                 lastOnlineItem.edit { set(key = blog.id, value = blog.userLastOnlineTimeOrNull()) }
             }
     }
+
+    companion {
+        suspend fun validateHeuristicsStorage(context: Context) {
+            CodeforcesFollowWorkerStorage(context).removeInvalidIds(
+                validIds = context.followRepository.blogs().mapToSet { it.id }
+            )
+        }
+    }
 }
 
 private fun CodeforcesUserBlogInfo.userLastOnlineTimeOrNull(): Instant? =
@@ -75,8 +84,11 @@ private class CodeforcesFollowWorkerStorage(context: Context): ItemizedDataStore
         private val Context.dataStore by workerDataStoreDelegate(CodeforcesFollowWorker)
     }
 
-    //TODO: clean up unused ids sometimes
     val usersLastOnlineTime = jsonCPS.itemMap<Long, Instant?>(name = "users_last_online")
+
+    suspend fun removeInvalidIds(validIds: Set<Long>) {
+        usersLastOnlineTime.update { it.filterKeys { it in validIds } }
+    }
 }
 
 private class SkippingHeuristic(

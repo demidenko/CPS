@@ -32,6 +32,7 @@ class UtilityWorker(
     override suspend fun runWork() {
         removeOldIgnoredContests()
         removeOldCodeforcesNewEntries()
+        CodeforcesFollowWorker.validateHeuristicsStorage(context = applicationContext)
     }
 
     private suspend fun removeOldIgnoredContests() {
