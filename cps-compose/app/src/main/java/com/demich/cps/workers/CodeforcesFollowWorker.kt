@@ -52,7 +52,7 @@ class CodeforcesFollowWorker(
             profiles = profiles,
             lastOnline = lastOnlineItem(),
             currentTime = Clock.System.now(),
-            safeToSkipDuration = 24.hours
+            safeToSkipDuration = 18.hours
         )
 
         val blogsToUpdate = repository.blogs().filter {
