@@ -54,7 +54,7 @@ inline fun <T> collectAsStateWithLifecycle(crossinline block: () -> Flow<T>): St
 inline fun <T> collectItemAsState(
     crossinline block: () -> DataStoreValue<T>
 ): State<T> =
-    rememberRunBlocking { block().run { asFlow() to invoke() } }.let { [flow, value] ->
+    rememberRunBlocking { block().run { asFlow() to read() } }.let { [flow, value] ->
         flow.collectAsState(initial = value)
     }
 

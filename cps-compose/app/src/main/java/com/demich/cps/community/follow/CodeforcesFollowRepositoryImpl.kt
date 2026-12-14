@@ -14,7 +14,7 @@ import com.demich.cps.platforms.utils.codeforces.extractTitle
 val Context.followRepository: CodeforcesFollowRepository
     get() = CodeforcesFollowRepositoryImpl(
         context = this,
-        currentLocale = settingsCommunity.codeforcesLocale::invoke
+        currentLocale = settingsCommunity.codeforcesLocale::read
     )
 
 private class CodeforcesFollowRepositoryImpl(
