@@ -37,8 +37,10 @@ internal constructor(
         reader = dataStoreValue.reader
     )
 
-    suspend operator fun invoke(): T =
+    suspend fun read(): T =
         reader.restore(dataStore.data.first())
+
+    suspend operator fun invoke(): T = read()
 
     fun asFlow(): Flow<T> =
         dataStore.data
