@@ -170,39 +170,41 @@ private fun ContestsScreen(
     onReloadRequest: () -> Unit,
     onDeleteRequest: (Contest) -> Unit
 ) {
-    Column {
+    Column(modifier = Modifier.fillMaxSize()) {
         CodeforcesMonitorWidget(modifier = Modifier.fillMaxWidth())
-        if (anyPlatformEnabled) {
-            ContestsReloadablePager(
-                sortedContests = sortedContests,
-                loadingState = loadingState,
-                viewState = viewState,
-                filterState = filterState,
-                onReloadRequest = onReloadRequest,
-                onDeleteRequest = onDeleteRequest,
-                modifier = Modifier.weight(1f, false)
-            )
-            FilterTextField(
-                filterState = filterState,
-                modifier = Modifier.fillMaxWidth()
-            )
-        } else {
-            NoneEnabledMessage(modifier = Modifier.fillMaxSize())
+        if (sortedContests != null) {
+            if (anyPlatformEnabled) {
+                ContestsReloadablePager(
+                    sortedContests = sortedContests,
+                    loadingState = loadingState,
+                    viewState = viewState,
+                    filterState = filterState,
+                    onReloadRequest = onReloadRequest,
+                    onDeleteRequest = onDeleteRequest,
+                    modifier = Modifier.weight(1f, false)
+                )
+                FilterTextField(
+                    filterState = filterState,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            } else {
+                NoneEnabledMessage(modifier = Modifier.fillMaxSize())
+            }
+
+            SideEffect(sortedContests, filterState) {
+                filterState.available = sortedContests.contests.isNotEmpty()
+            }
+
+            SideEffect(sortedContests, viewState) {
+                viewState.syncExpanded(sortedContests)
+            }
         }
-    }
-
-    SideEffect(sortedContests, filterState) {
-        filterState.available = sortedContests != null && sortedContests.contests.isNotEmpty()
-    }
-
-    SideEffect(sortedContests, viewState) {
-        if (sortedContests != null) viewState.syncExpanded(sortedContests)
     }
 }
 
 @Composable
 private fun ContestsReloadablePager(
-    sortedContests: SortedContests?,
+    sortedContests: SortedContests,
     loadingState: ContestsLoadingState?,
     viewState: ContestsListViewState,
     filterState: FilterState,
@@ -237,7 +239,7 @@ private fun ContestsReloadablePager(
 
 @Composable
 private fun ContestsPager(
-    sortedContests: SortedContests?,
+    sortedContests: SortedContests,
     viewState: ContestsListViewState,
     filterState: FilterState,
     onDeleteRequest: (Contest) -> Unit,
@@ -247,7 +249,7 @@ private fun ContestsPager(
     val page = viewState.contestsPage
     saveableStateHolder.SaveableStateProvider(key = page) {
         ContestsPage(
-            contests = sortedContests?.sublist(page),
+            contests = sortedContests.sublist(page),
             viewState = viewState,
             filterState = filterState,
             onDeleteRequest = onDeleteRequest,
@@ -273,15 +275,15 @@ private fun List<Contest>.filterBy(state: FilterState) =
 
 @Composable
 private fun ContestsPage(
-    contests: List<Contest>?,
+    contests: List<Contest>,
     viewState: ContestsListViewState,
     filterState: FilterState,
     onDeleteRequest: (Contest) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val filtered: List<Contest>? by remember(contests, filterState) {
+    val filtered: List<Contest> by remember(contests, filterState) {
         derivedStateOf {
-            contests?.filterBy(filterState)
+            contests.filterBy(filterState)
         }
     }
 
@@ -295,7 +297,7 @@ private fun ContestsPage(
 
 @Composable
 private fun ContestsColumn(
-    contests: List<Contest>?,
+    contests: List<Contest>,
     viewState: ContestsListViewState,
     onDeleteRequest: (Contest) -> Unit,
     modifier: Modifier = Modifier
