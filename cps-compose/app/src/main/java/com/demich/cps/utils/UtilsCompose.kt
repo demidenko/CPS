@@ -1,5 +1,6 @@
 package com.demich.cps.utils
 
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.compose.animation.EnterTransition
@@ -300,7 +301,9 @@ value class ResetableUUIDState(private val state: MutableState<Uuid>): State<Uui
 }
 
 @Composable
-fun rememberUUIDState(): ResetableUUIDState =
-    rememberSaveable {
-        ResetableUUIDState(mutableStateOf(Uuid.random()))
-    }
+fun rememberUUIDState(): ResetableUUIDState {
+    val uuidState = rememberSaveable { mutableStateOf(Uuid.random()) }
+
+    @SuppressLint("UnrememberedMutableState")
+    return ResetableUUIDState(state = uuidState)
+}
