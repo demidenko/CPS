@@ -124,17 +124,18 @@ fun produceSortedContestsWithTime(
     flow: Flow<List<Contest>>,
     clock: Clock
 ): Pair<State<SortedContests?>, State<Instant>> {
-    val sorter = remember { SortedContestsState() }
-
-    val currentTimeState = remember {
+    val states = remember {
         val initTime = clock.now().truncateBySeconds()
-        mutableStateOf(initTime)
+        val currentTimeState = mutableStateOf(initTime)
+        val sorter = SortedContestsState()
+        Pair(sorter, currentTimeState)
     }
 
     val lifecycleOwner = LocalLifecycleOwner.current
 
     LaunchedEffect(lifecycleOwner, flow, clock) {
         lifecycleOwner.repeatOnLifecycle(state = STARTED) {
+            (val sorter = first, val currentTimeState = second) = states
             combine(
                 flow = flow.distinctUntilChanged().map { it.toImmutableList() },
                 flow2 = clock.flowOfTruncatedCurrentTime(1)
@@ -145,5 +146,5 @@ fun produceSortedContestsWithTime(
         }
     }
 
-    return Pair(sorter, currentTimeState)
+    return states
 }
