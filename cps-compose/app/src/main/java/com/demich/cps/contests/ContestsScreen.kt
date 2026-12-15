@@ -83,7 +83,7 @@ fun CPSNavigator.ScreenScope<Screen.Contests>.NavContentContestsScreen(
 
     screenTitle = remember(viewState) {
         ScreenTitleState {
-            when (viewState.contestsPage) {
+            when (viewState.currentPage) {
                 Finished -> cpsScreenTitleOf("contests", "finished")
                 RunningOrUpcoming -> cpsScreenTitleOf("contests")
             }
@@ -117,7 +117,7 @@ fun CPSNavigator.ScreenScope<Screen.Contests>.NavContentContestsScreen(
 
     bottomBar = {
         ContestsBottomBar(
-            viewState = viewState,
+            pager = viewState,
             filterState = filterState,
             anyPlatformEnabled = anyPlatformEnabled,
             loadingStatus = loadingState?.loadingStatus,
@@ -246,7 +246,7 @@ private fun ContestsPager(
     modifier: Modifier = Modifier
 ) {
     val saveableStateHolder = rememberSaveableStateHolder()
-    val page = viewState.contestsPage
+    val page = viewState.currentPage
     saveableStateHolder.SaveableStateProvider(key = page) {
         ContestsPage(
             contests = sortedContests.sublist(page),
@@ -258,7 +258,7 @@ private fun ContestsPager(
     }
 }
 
-private fun SortedContests.sublist(page: ContestsListViewState.ContestsPage): List<Contest> =
+private fun SortedContests.sublist(page: ContestsPage): List<Contest> =
     when (page) {
         Finished -> finished
         RunningOrUpcoming -> runningOrUpcoming

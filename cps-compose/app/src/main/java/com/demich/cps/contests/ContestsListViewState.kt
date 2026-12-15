@@ -37,7 +37,7 @@ private fun Contest.isParallelTo(other: Contest): Boolean =
 @Composable
 fun rememberContestsListViewState(): ContestsListViewState {
     val contestsPageState = rememberSaveable {
-        mutableStateOf(ContestsListViewState.ContestsPage.RunningOrUpcoming)
+        mutableStateOf(ContestsPage.RunningOrUpcoming)
     }
 
     return rememberScoped(key = contestsPageState) {
@@ -52,7 +52,7 @@ fun rememberContestsListViewState(): ContestsListViewState {
 class ContestsListViewState(
     contestsPageState: MutableState<ContestsPage>,
     private val noCollisionMinDuration: Duration?
-) {
+): ContestsPager {
     private val expandedContestsState = mutableStateOf<Map<ContestCompositeId, Contest>>(emptyMap())
     private val expandedContests by expandedContestsState
     private var notFinishedIds by mutableStateOf<Set<ContestCompositeId>>(emptySet())
@@ -98,11 +98,7 @@ class ContestsListViewState(
         return null
     }
 
-    var contestsPage by contestsPageState
-
-    enum class ContestsPage {
-        Finished, RunningOrUpcoming
-    }
+    override var currentPage by contestsPageState
 }
 
 private inline fun <T> MutableState<T>.update(transform: (T) -> T) {

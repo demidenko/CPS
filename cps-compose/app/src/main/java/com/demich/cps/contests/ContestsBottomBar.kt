@@ -10,7 +10,7 @@ import com.demich.cps.utils.LoadingStatus
 
 @Composable
 fun ContestsBottomBar(
-    viewState: ContestsListViewState,
+    pager: ContestsPager,
     filterState: FilterState,
     anyPlatformEnabled: Boolean,
     loadingStatus: LoadingStatus?,
@@ -22,9 +22,9 @@ fun ContestsBottomBar(
 
     if (anyPlatformEnabled) {
         ContestsPageSwitchButton(
-            contestsPage = viewState.contestsPage,
+            contestsPage = pager.currentPage,
             onClick = {
-                viewState.contestsPage = it
+                pager.currentPage = it
             }
         )
     }
@@ -38,8 +38,8 @@ fun ContestsBottomBar(
 
 @Composable
 private fun ContestsPageSwitchButton(
-    contestsPage: ContestsListViewState.ContestsPage,
-    onClick: (ContestsListViewState.ContestsPage) -> Unit
+    contestsPage: ContestsPage,
+    onClick: (ContestsPage) -> Unit
 ) {
     CPSIconButton(
         icon = CPSIcons.Swap,
