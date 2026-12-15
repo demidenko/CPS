@@ -78,12 +78,13 @@ fun CPSNavigator.ScreenScope<Screen.Contests>.NavContentContestsScreen(
 
     val viewModel = contestsViewModel()
 
+    val pager = rememberContestsPager()
     val viewState = rememberContestsListViewState()
     val filterState = rememberFilterState()
 
-    screenTitle = remember(viewState) {
+    screenTitle = remember(pager) {
         ScreenTitleState {
-            when (viewState.currentPage) {
+            when (pager.currentPage) {
                 Finished -> cpsScreenTitleOf("contests", "finished")
                 RunningOrUpcoming -> cpsScreenTitleOf("contests")
             }
@@ -104,6 +105,7 @@ fun CPSNavigator.ScreenScope<Screen.Contests>.NavContentContestsScreen(
 
     ContestsScreen(
         loadingState = { loadingState },
+        pager = pager,
         viewState = viewState,
         filterState = filterState,
         anyPlatformEnabled = anyPlatformEnabled,
@@ -117,7 +119,7 @@ fun CPSNavigator.ScreenScope<Screen.Contests>.NavContentContestsScreen(
 
     bottomBar = {
         ContestsBottomBar(
-            pager = viewState,
+            pager = pager,
             filterState = filterState,
             anyPlatformEnabled = anyPlatformEnabled,
             loadingStatus = loadingState?.loadingStatus,
@@ -133,6 +135,7 @@ fun CPSNavigator.ScreenScope<Screen.Contests>.NavContentContestsScreen(
 @Composable
 private fun ContestsScreen(
     loadingState: () -> ContestsLoadingState?,
+    pager: ContestsPager,
     viewState: ContestsListViewState,
     filterState: FilterState,
     anyPlatformEnabled: Boolean,
@@ -151,6 +154,7 @@ private fun ContestsScreen(
         ContestsScreen(
             sortedContests = contestsState.value,
             loadingState = loadingState(),
+            pager = pager,
             viewState = viewState,
             filterState = filterState,
             anyPlatformEnabled = anyPlatformEnabled,
@@ -164,6 +168,7 @@ private fun ContestsScreen(
 private fun ContestsScreen(
     sortedContests: SortedContests?,
     loadingState: ContestsLoadingState?,
+    pager: ContestsPager,
     viewState: ContestsListViewState,
     filterState: FilterState,
     anyPlatformEnabled: Boolean,
@@ -177,6 +182,7 @@ private fun ContestsScreen(
                 ContestsReloadablePager(
                     sortedContests = sortedContests,
                     loadingState = loadingState,
+                    pager = pager,
                     viewState = viewState,
                     filterState = filterState,
                     onReloadRequest = onReloadRequest,
@@ -206,6 +212,7 @@ private fun ContestsScreen(
 private fun ContestsReloadablePager(
     sortedContests: SortedContests,
     loadingState: ContestsLoadingState?,
+    pager: ContestsPager,
     viewState: ContestsListViewState,
     filterState: FilterState,
     onReloadRequest: () -> Unit,
@@ -226,6 +233,7 @@ private fun ContestsReloadablePager(
                 )
                 ContestsPager(
                     sortedContests = sortedContests,
+                    pager = pager,
                     viewState = viewState,
                     filterState = filterState,
                     onDeleteRequest = onDeleteRequest,
@@ -240,13 +248,14 @@ private fun ContestsReloadablePager(
 @Composable
 private fun ContestsPager(
     sortedContests: SortedContests,
+    pager: ContestsPager,
     viewState: ContestsListViewState,
     filterState: FilterState,
     onDeleteRequest: (Contest) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val saveableStateHolder = rememberSaveableStateHolder()
-    val page = viewState.currentPage
+    val page = pager.currentPage
     saveableStateHolder.SaveableStateProvider(key = page) {
         ContestsPage(
             contests = sortedContests.sublist(page),

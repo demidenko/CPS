@@ -5,7 +5,6 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.demich.cps.contests.database.Contest
 import com.demich.cps.contests.database.generalPlatformOrNull
@@ -36,13 +35,9 @@ private fun Contest.isParallelTo(other: Contest): Boolean =
 
 @Composable
 fun rememberContestsListViewState(): ContestsListViewState {
-    val contestsPageState = rememberSaveable {
-        mutableStateOf(ContestsPage.RunningOrUpcoming)
-    }
-
-    return rememberScoped(key = contestsPageState) {
+    // TODO: remove use of rememberScoped
+    return rememberScoped {
         ContestsListViewState(
-            contestsPageState = contestsPageState,
             noCollisionMinDuration = 1.hours
         )
     }
@@ -50,9 +45,8 @@ fun rememberContestsListViewState(): ContestsListViewState {
 
 @Stable
 class ContestsListViewState(
-    contestsPageState: MutableState<ContestsPage>,
     private val noCollisionMinDuration: Duration?
-): ContestsPager {
+) {
     private val expandedContestsState = mutableStateOf<Map<ContestCompositeId, Contest>>(emptyMap())
     private val expandedContests by expandedContestsState
     private var notFinishedIds by mutableStateOf<Set<ContestCompositeId>>(emptySet())
@@ -97,8 +91,6 @@ class ContestsListViewState(
         if (duration < noCollisionMinDuration) return WARNING
         return null
     }
-
-    override var currentPage by contestsPageState
 }
 
 private inline fun <T> MutableState<T>.update(transform: (T) -> T) {
