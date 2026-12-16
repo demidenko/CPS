@@ -1,10 +1,13 @@
 package com.demich.cps.ui
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.Badge
 import androidx.compose.material.ButtonDefaults
@@ -36,7 +39,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -421,5 +426,24 @@ inline fun WithDivider(
     Column(modifier = modifier) {
         content()
         Divider()
+    }
+}
+
+@Composable
+fun DashDivider(
+    color: Color = cpsColors.divider,
+    thickness: Dp = 1.dp
+) {
+    Canvas(Modifier.fillMaxWidth().height(thickness)) {
+        val thickness = thickness.toPx()
+        drawLine(
+            color = color,
+            strokeWidth = thickness,
+            start = Offset(0f, thickness / 2),
+            end = Offset(size.width, thickness / 2),
+            pathEffect = PathEffect.dashPathEffect(
+                intervals = floatArrayOf(10f, 10f)
+            )
+        )
     }
 }
