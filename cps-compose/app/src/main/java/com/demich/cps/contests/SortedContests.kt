@@ -56,12 +56,20 @@ private fun List<Contest>.nextReorderTime(sortedAt: Instant): Instant =
         }
     } ?: Instant.DISTANT_FUTURE
 
-private fun comparator(phase: Contest.Phase): Comparator<Contest> =
+private fun compareAt(phase: Contest.Phase, c1: Contest, c2: Contest): Int =
     when (phase) {
+        UPCOMING -> compareValuesBy(c1, c2) { it.startTime }
+        RUNNING -> compareValuesBy(c1, c2) { it.endTime }
+        FINISHED -> -compareValuesBy(c1, c2) { it.endTime }
+    }
+
+private fun comparator(phase: Contest.Phase): Comparator<Contest> =
+    Comparator { c1, c2 -> compareAt(phase, c1, c2) }
+    /*when (phase) {
         UPCOMING -> compareBy { it.startTime }
         RUNNING -> compareBy { it.endTime }
         FINISHED -> compareByDescending { it.endTime }
-    }
+    }*/
 
 private fun comparatorAt(time: Instant) = Comparator<Contest> { c1, c2 ->
     val phase1 = c1.phaseAt(time)
@@ -75,7 +83,7 @@ private fun comparatorAt(time: Instant) = Comparator<Contest> { c1, c2 ->
             }
         }
     } else {
-        comparator(phase1).compare(c1, c2)
+        compareAt(phase1, c1, c2)
     }
 }.thenBy { it.platform }.thenBy { it.id }.thenBy { it.duration }
 
