@@ -70,23 +70,3 @@ data class Contest (
         FINISHED
     }
 }
-
-companion fun Contest.comparatorAt(time: Instant) = Comparator<Contest> { c1, c2 ->
-    val phase1 = c1.phaseAt(time)
-    val phase2 = c2.phaseAt(time)
-    if (phase1 != phase2) {
-        compareValuesBy(phase1, phase2) {
-            when (it) {
-                FINISHED -> 0
-                RUNNING -> 1
-                UPCOMING -> 2
-            }
-        }
-    } else {
-        when (phase1) {
-            UPCOMING -> compareValues(c1.startTime, c2.startTime)
-            RUNNING -> compareValues(c1.endTime, c2.endTime)
-            FINISHED -> -compareValues(c1.endTime, c2.endTime)
-        }
-    }
-}.thenBy { it.platform }.thenBy { it.id }.thenBy { it.duration }

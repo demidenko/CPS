@@ -10,7 +10,6 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.demich.cps.contests.database.Contest
-import com.demich.cps.contests.database.comparatorAt
 import com.demich.cps.utils.flowOfTruncatedCurrentTime
 import com.demich.cps.utils.truncateBySeconds
 import com.demich.kotlin_stdlib_boost.minOfNotNull
@@ -57,8 +56,31 @@ private fun List<Contest>.nextReorderTime(sortedAt: Instant): Instant =
         }
     } ?: Instant.DISTANT_FUTURE
 
+private fun comparator(phase: Contest.Phase): Comparator<Contest> =
+    when (phase) {
+        UPCOMING -> compareBy { it.startTime }
+        RUNNING -> compareBy { it.endTime }
+        FINISHED -> compareByDescending { it.endTime }
+    }
+
+private fun comparatorAt(time: Instant) = Comparator<Contest> { c1, c2 ->
+    val phase1 = c1.phaseAt(time)
+    val phase2 = c2.phaseAt(time)
+    if (phase1 != phase2) {
+        compareValuesBy(phase1, phase2) {
+            when (it) {
+                FINISHED -> 0
+                RUNNING -> 1
+                UPCOMING -> 2
+            }
+        }
+    } else {
+        comparator(phase1).compare(c1, c2)
+    }
+}.thenBy { it.platform }.thenBy { it.id }.thenBy { it.duration }
+
 private fun ImmutableList<Contest>.sortedAt(at: Instant): ImmutableList<Contest> {
-    val comparator = Contest.comparatorAt(at)
+    val comparator = comparatorAt(at)
     return if (isSortedWith(comparator)) this
     else ImmutableListAdapter(sortedWith(comparator))
 }
