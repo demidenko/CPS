@@ -44,6 +44,13 @@ private fun ContestsSettingsScreen() {
                             if (checked) add(platform) else remove(platform)
                         }
                     }
+                },
+                onClistCheckedChange = { resource, checked ->
+                    scope.launch {
+                        settingsStorage.clistAdditionalResources.edit {
+                            if (checked) add(index = 0, resource) else remove(resource)
+                        }
+                    }
                 }
             )
 

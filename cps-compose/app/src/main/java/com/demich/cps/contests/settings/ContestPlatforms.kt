@@ -36,7 +36,8 @@ import com.demich.kotlin_stdlib_boost.toEnumSet
 context(scope: SettingsContainerScope)
 fun ContestPlatformsSettingsItem(
     enabledPlatforms: ContestsCombinedEnabledPlatforms,
-    onCheckedChange: (Platform, Boolean) -> Unit
+    onCheckedChange: (Platform, Boolean) -> Unit,
+    onClistCheckedChange: (ClistResource, Boolean) -> Unit
 ) {
     Expandable(
         title = "Platforms",
@@ -48,7 +49,8 @@ fun ContestPlatformsSettingsItem(
         expandedContent = {
             ContestPlatformsSettingsItemExpandedContent(
                 enabledPlatforms = enabledPlatforms,
-                onCheckedChange = onCheckedChange
+                onCheckedChange = onCheckedChange,
+                onClistCheckedChange = onClistCheckedChange
             )
         }
     )
@@ -72,7 +74,8 @@ private fun EnabledPlatformsSubtitle(
 @Composable
 private fun ContestPlatformsSettingsItemExpandedContent(
     enabledPlatforms: ContestsCombinedEnabledPlatforms,
-    onCheckedChange: (Platform, Boolean) -> Unit
+    onCheckedChange: (Platform, Boolean) -> Unit,
+    onClistCheckedChange: (ClistResource, Boolean) -> Unit
 ) {
     val availableSources = remember {
         Platform.contestPlatforms.associateWith { platform ->
@@ -91,7 +94,8 @@ private fun ContestPlatformsSettingsItemExpandedContent(
             )
         }
         ClistAdditionalRow(
-            resources = enabledPlatforms.clistResources
+            resources = enabledPlatforms.clistResources,
+            onCheckedChange = onClistCheckedChange
         )
     }
 }
@@ -143,7 +147,8 @@ private fun FetchSourcesSetupButton(
 
 @Composable
 private fun ClistAdditionalRow(
-    resources: List<ClistResource>
+    resources: List<ClistResource>,
+    onCheckedChange: (ClistResource, Boolean) -> Unit
 ) {
     var showDialog by remember { mutableStateOf(false) }
 
@@ -165,6 +170,7 @@ private fun ClistAdditionalRow(
     if (showDialog) {
         ClistAdditionalResourcesDialog(
             selected = resources,
+            onCheckedChange = onCheckedChange,
             onDismissRequest = { showDialog = false }
         )
     }

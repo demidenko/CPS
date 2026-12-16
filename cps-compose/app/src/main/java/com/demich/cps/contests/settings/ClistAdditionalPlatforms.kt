@@ -15,7 +15,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -35,16 +34,14 @@ import com.demich.cps.ui.WithDivider
 import com.demich.cps.ui.dialogs.CPSDialog
 import com.demich.cps.ui.lazylist.LazyColumnWithScrollBar
 import com.demich.cps.ui.theme.cpsColors
-import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.backgroundFetchStateHost
 import com.demich.cps.utils.rememberUUIDState
-import com.demich.datastore_itemized.edit
 import com.sebaslogen.resaca.viewModelScoped
-import kotlinx.coroutines.launch
 
 @Composable
-internal fun ClistAdditionalResourcesDialog(
+fun ClistAdditionalResourcesDialog(
     selected: List<ClistResource>,
+    onCheckedChange: (ClistResource, Boolean) -> Unit,
     onDismissRequest: () -> Unit
 ) {
     val unitsFactory = LocalContestsUnitsFactory.current
@@ -56,24 +53,16 @@ internal fun ClistAdditionalResourcesDialog(
         .flowOfFetchResources(unitsFactory = unitsFactory, key = uuidState.value)
         .collectAsState()
 
-    val scope = backgroundCoroutineScope
-
     CPSDialog(
         modifier = Modifier.fillMaxWidth(),
         onDismissRequest = onDismissRequest
     ) {
-        val item = remember { unitsFactory.settingsStorage().clistAdditionalResources }
-
         DialogContent(
             fetchState = fetchState,
             onFetchRetry = uuidState::reset,
             selected = selected,
-            onSelectResource = {
-                scope.launch { item.edit { add(index = 0, element = it) } }
-            },
-            onUnselectResource = {
-                scope.launch { item.edit { remove(it) } }
-            }
+            onSelectResource = { onCheckedChange(it, true) },
+            onUnselectResource = { onCheckedChange(it, false) }
         )
     }
 }
