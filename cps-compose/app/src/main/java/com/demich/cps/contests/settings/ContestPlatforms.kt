@@ -19,6 +19,7 @@ import com.demich.cps.contests.database.toContestPlatform
 import com.demich.cps.contests.fetching.ContestsFetchSource
 import com.demich.cps.platforms.Platform
 import com.demich.cps.platforms.api.clist.ClistResource
+import com.demich.cps.platforms.utils.clistResourceId
 import com.demich.cps.ui.CPSCheckBox
 import com.demich.cps.ui.CPSDefaults
 import com.demich.cps.ui.CPSIconButton
@@ -62,7 +63,7 @@ private fun EnabledPlatformsSubtitle(
         selected = remember(enabledPlatforms) {
             buildList {
                 enabledPlatforms.platforms.sortedBy { it.ordinal }.forEach { add(it.name) }
-                enabledPlatforms.clistResources.forEach { add(it.name) }
+                addAll(enabledPlatforms.clistResources.platformNames())
             }
         }
     )
@@ -152,7 +153,7 @@ private fun ClistAdditionalRow(
             Text(text = "clist additional", style = CPSDefaults.MonospaceTextStyle)
             if (resources.isNotEmpty()) {
                 ProvideTextStyle(TextStyle(fontSize = 10.sp, color = cpsColors.contentAdditional)) {
-                    WordsWithCounterOnOverflow(words = resources.map { it.name })
+                    WordsWithCounterOnOverflow(words = resources.platformNames())
                 }
             }
         }
@@ -176,3 +177,9 @@ private fun LeadingIcon(platform: Platform) =
         color = cpsColors.content,
         modifier = Modifier.padding(end = 8.dp)
     )
+
+private fun Iterable<ClistResource>.platformNames(): List<String> =
+    map { resource ->
+        val platform = Platform.entries.firstOrNull { it.clistResourceId == resource.id }
+        platform?.name ?: resource.name
+    }
