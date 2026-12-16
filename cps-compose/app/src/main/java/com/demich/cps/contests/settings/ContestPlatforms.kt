@@ -164,6 +164,7 @@ private fun ClistAdditionalRow(
 
     if (showDialog) {
         ClistAdditionalResourcesDialog(
+            selected = resources,
             onDismissRequest = { showDialog = false }
         )
     }

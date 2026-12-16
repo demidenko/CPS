@@ -37,8 +37,6 @@ import com.demich.cps.ui.lazylist.LazyColumnWithScrollBar
 import com.demich.cps.ui.theme.cpsColors
 import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.backgroundFetchStateHost
-import com.demich.cps.utils.collectAsStateWithNull
-import com.demich.cps.utils.onNotNull
 import com.demich.cps.utils.rememberUUIDState
 import com.demich.datastore_itemized.edit
 import com.sebaslogen.resaca.viewModelScoped
@@ -46,6 +44,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 internal fun ClistAdditionalResourcesDialog(
+    selected: List<ClistResource>,
     onDismissRequest: () -> Unit
 ) {
     val unitsFactory = LocalContestsUnitsFactory.current
@@ -64,21 +63,18 @@ internal fun ClistAdditionalResourcesDialog(
         onDismissRequest = onDismissRequest
     ) {
         val item = remember { unitsFactory.settingsStorage().clistAdditionalResources }
-        val state = item.collectAsStateWithNull()
 
-        state.onNotNull { selected ->
-            DialogContent(
-                fetchState = fetchState,
-                onFetchRetry = uuidState::reset,
-                selected = selected,
-                onSelectResource = {
-                    scope.launch { item.edit { add(index = 0, element = it) } }
-                },
-                onUnselectResource = {
-                    scope.launch { item.edit { remove(it) } }
-                }
-            )
-        }
+        DialogContent(
+            fetchState = fetchState,
+            onFetchRetry = uuidState::reset,
+            selected = selected,
+            onSelectResource = {
+                scope.launch { item.edit { add(index = 0, element = it) } }
+            },
+            onUnselectResource = {
+                scope.launch { item.edit { remove(it) } }
+            }
+        )
     }
 }
 
