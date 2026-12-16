@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -42,8 +43,8 @@ import com.demich.cps.ui.AnimatedVisibleOfNotNull
 import com.demich.cps.ui.CPSIcons
 import com.demich.cps.ui.CPSMenuBuilder
 import com.demich.cps.ui.CPSSwipeRefreshBox
+import com.demich.cps.ui.DashDivider
 import com.demich.cps.ui.EmptyMessageBox
-import com.demich.cps.ui.WithDivider
 import com.demich.cps.ui.filter.FilterState
 import com.demich.cps.ui.filter.FilterTextField
 import com.demich.cps.ui.filter.filterByTokensAsSubsequence
@@ -311,13 +312,23 @@ private fun ContestsColumn(
     onDeleteRequest: (Contest) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val zipped = remember(contests) {
+        object : AbstractList<Pair<Contest, Contest?>>() {
+            override val size get() = contests.size
+            override fun get(index: Int) = Pair(
+                contests[index],
+                contests.getOrNull(index + 1)
+            )
+        }
+    }
+
     LazyColumnOfData(
         scrollUpButtonEnabled = true,
         modifier = modifier,
-        items = contests,
-        key = { it.compositeId }
-    ) { contest ->
-        WithDivider(
+        items = zipped,
+        key = { it.first.compositeId }
+    ) { [contest, next] ->
+        Column(
             modifier = Modifier
                 .animateItem(placementSpec = spring())
                 .animateContentSize(spring())
@@ -332,6 +343,12 @@ private fun ContestsColumn(
                     .clickableNoRipple { viewState.toggleExpanded(contest) }
                     .contestItemPaddings()
             )
+
+            if (next != null && contest.isParallelTo(next)) {
+                DashDivider()
+            } else {
+                Divider()
+            }
         }
     }
 }

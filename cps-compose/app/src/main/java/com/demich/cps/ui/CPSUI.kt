@@ -429,6 +429,9 @@ inline fun WithDivider(
     }
 }
 
+private val dashPathEffect =
+    PathEffect.dashPathEffect(intervals = floatArrayOf(10f, 10f))
+
 @Composable
 fun DashDivider(
     color: Color = cpsColors.divider,
@@ -441,9 +444,7 @@ fun DashDivider(
             strokeWidth = thickness,
             start = Offset(0f, thickness / 2),
             end = Offset(size.width, thickness / 2),
-            pathEffect = PathEffect.dashPathEffect(
-                intervals = floatArrayOf(10f, 10f)
-            )
+            pathEffect = dashPathEffect
         )
     }
 }

@@ -28,7 +28,7 @@ val Contest.isVirtual: Boolean
 private fun Contest.isOnSamePlatform(other: Contest): Boolean =
     platform == other.platform && (platform != unknown || host == other.host)
 
-private fun Contest.isParallelTo(other: Contest): Boolean =
+fun Contest.isParallelTo(other: Contest): Boolean =
     isOnSamePlatform(other) &&
     startTime == other.startTime &&
     endTime == other.endTime
