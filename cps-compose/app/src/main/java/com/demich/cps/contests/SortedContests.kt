@@ -14,6 +14,7 @@ import com.demich.cps.utils.flowOfTruncatedCurrentTime
 import com.demich.cps.utils.truncateBySeconds
 import com.demich.kotlin_stdlib_boost.minOfNotNull
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collect
@@ -28,12 +29,34 @@ data class SortedContests(
     val source: List<Contest>,
     private val sorted: Map<Contest.Phase, ImmutableList<Contest>>
 ) {
+    private fun getList(phase: Contest.Phase) =
+        sorted.getOrElse(phase) { persistentListOf() }
+
     val finished: List<Contest> =
-        sorted[FINISHED].orEmpty()
+        getList(FINISHED)
 
     val runningOrUpcoming: List<Contest> =
-        sorted[RUNNING].orEmpty() + sorted[UPCOMING].orEmpty()
+        concat(getList(RUNNING), getList(UPCOMING))
 }
+
+private fun <T> concat(a: ImmutableList<T>, b: ImmutableList<T>): ImmutableList<T> =
+    when {
+        a.isEmpty() -> b
+        b.isEmpty() -> a
+        else -> object : AbstractList<T>(), ImmutableList<T> {
+            override fun get(index: Int): T =
+                when {
+                    index < a.size -> a[index]
+                    else -> b[index - a.size]
+                }
+
+            override val size: Int
+                get() = a.size + b.size
+
+            override fun subList(fromIndex: Int, toIndex: Int) =
+                super<ImmutableList>.subList(fromIndex, toIndex)
+        }
+    }
 
 private fun List<Contest>.nextReorderTime(after: Instant): Instant =
     minOfNotNull {
