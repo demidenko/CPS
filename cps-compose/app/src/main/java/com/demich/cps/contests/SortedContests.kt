@@ -14,7 +14,10 @@ import com.demich.cps.utils.flowOfTruncatedCurrentTime
 import com.demich.cps.utils.truncateBySeconds
 import com.demich.kotlin_stdlib_boost.minOfNotNull
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.PersistentList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
@@ -26,13 +29,32 @@ import kotlin.time.Instant
 
 data class SortedContests(
     val source: List<Contest>,
-    private val sorted: Map<Contest.Phase, ImmutableList<Contest>>
+    private val sorted: Map<Contest.Phase, PersistentList<Contest>>
 ) {
+    private fun getList(phase: Contest.Phase) = sorted.getOrElse(phase) { persistentListOf() }
+
     val finished: List<Contest> =
-        sorted[FINISHED].orEmpty()
+        getList(FINISHED)
 
     val runningOrUpcoming: List<Contest> =
-        sorted[RUNNING].orEmpty() + sorted[UPCOMING].orEmpty()
+        getList(RUNNING).addingAll(getList(UPCOMING))
+}
+
+private fun basicComparator(phase: Contest.Phase): Comparator<Contest> =
+    when (phase) {
+        UPCOMING -> compareBy { it.startTime }
+        RUNNING -> compareBy { it.endTime }
+        FINISHED -> compareByDescending { it.endTime }
+    }
+
+private fun ImmutableList<Contest>.sortedAt(at: Instant): Map<Contest.Phase, PersistentList<Contest>> {
+    val map = groupBy { it.phaseAt(at) }
+    return map.mapValues { [phase, list] ->
+        val comparator = basicComparator(phase)
+            .thenBy { it.platform }.thenBy { it.id }.thenBy { it.duration }
+
+        list.sortedWith(comparator).toPersistentList()
+    }
 }
 
 private fun List<Contest>.nextReorderTime(after: Instant): Instant =
@@ -44,28 +66,11 @@ private fun List<Contest>.nextReorderTime(after: Instant): Instant =
         }
     } ?: Instant.DISTANT_FUTURE
 
-private fun basicComparator(phase: Contest.Phase): Comparator<Contest> =
-    when (phase) {
-        UPCOMING -> compareBy { it.startTime }
-        RUNNING -> compareBy { it.endTime }
-        FINISHED -> compareByDescending { it.endTime }
-    }
-
-private fun ImmutableList<Contest>.sortedAt(at: Instant): Map<Contest.Phase, ImmutableList<Contest>> {
-    val map = groupBy { it.phaseAt(at) }
-    return map.mapValues { [phase, list] ->
-        val comparator = basicComparator(phase)
-            .thenBy { it.platform }.thenBy { it.id }.thenBy { it.duration }
-
-        list.sortedWith(comparator).toImmutableList()
-    }
-}
-
 private abstract class ContestsSorter {
     protected class SortedData private constructor(
         val source: ImmutableList<Contest>,
         val sortedAt: Instant,
-        val sorted: Map<Contest.Phase, ImmutableList<Contest>>
+        val sorted: Map<Contest.Phase, PersistentList<Contest>>
     ) {
         constructor(
             source: ImmutableList<Contest>,
