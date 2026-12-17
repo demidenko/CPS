@@ -62,7 +62,7 @@ class ContestsListViewState(
     fun syncExpanded(contests: SortedContests) {
         expandedContestsState.update { prev ->
             // not efficient but whatever
-            contests.contests
+            contests.source
                 .filter { it.compositeId in prev }
                 .associateBy { it.compositeId }
         }

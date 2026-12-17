@@ -199,7 +199,7 @@ private fun ContestsScreen(
             }
 
             SideEffect(sortedContests, filterState) {
-                filterState.available = sortedContests.contests.isNotEmpty()
+                filterState.available = sortedContests.source.isNotEmpty()
             }
 
             SideEffect(sortedContests, viewState) {

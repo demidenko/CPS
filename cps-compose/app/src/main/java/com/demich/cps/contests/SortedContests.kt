@@ -28,7 +28,7 @@ import kotlin.time.Instant
 
 // FINISHED | RUNNING | UPCOMING
 data class SortedContests(
-    val contests: List<Contest>,
+    private val contests: List<Contest>,
     private val firstRunningOrUpcoming: Int
     // TODO: firstUpcoming to get contest with phase
 ) {
@@ -40,6 +40,8 @@ data class SortedContests(
         firstRunningOrUpcoming = contests.partitionIndex { it.phaseAt(sortedAt) == FINISHED }
     )
 
+    val source: List<Contest> get() = contests
+
     val finished: List<Contest> =
         contests.subList(fromIndex = 0, toIndex = firstRunningOrUpcoming)
 
@@ -47,11 +49,11 @@ data class SortedContests(
         contests.subList(fromIndex = firstRunningOrUpcoming, toIndex = contests.size)
 }
 
-private fun List<Contest>.nextReorderTime(sortedAt: Instant): Instant =
+private fun List<Contest>.nextReorderTime(after: Instant): Instant =
     minOfNotNull {
         when {
-            sortedAt < it.startTime -> it.startTime
-            sortedAt < it.endTime -> it.endTime
+            after < it.startTime -> it.startTime
+            after < it.endTime -> it.endTime
             else -> null
         }
     } ?: Instant.DISTANT_FUTURE
@@ -108,7 +110,7 @@ private abstract class ContestsSorter {
             sorted = source.sortedAt(sortedAt)
         )
 
-        private val nextReorderTime: Instant = sorted.nextReorderTime(sortedAt)
+        private val nextReorderTime: Instant = source.nextReorderTime(sortedAt)
 
         val result = SortedContests(
             contests = sorted,
