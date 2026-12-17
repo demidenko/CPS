@@ -5,6 +5,7 @@ import android.app.NotificationChannelGroup
 import android.app.NotificationManager
 import android.content.Context
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.getSystemService
 
 class NotificationChannelInfo internal constructor(
     val id: String,
@@ -37,9 +38,9 @@ class NotificationChannelSingleId internal constructor(
 }
 
 fun NotificationChannelSingleId.getActiveNotification(context: Context): Notification? =
-    (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
-        .activeNotifications
-        .find { it.id == notificationId }
+    context.getSystemService<NotificationManager>()
+        ?.activeNotifications
+        ?.find { it.id == notificationId }
         ?.notification
 
 class NotificationChannelRangeId internal constructor(
