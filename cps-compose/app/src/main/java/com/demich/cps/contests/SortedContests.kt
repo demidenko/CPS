@@ -44,41 +44,17 @@ private fun List<Contest>.nextReorderTime(after: Instant): Instant =
         }
     } ?: Instant.DISTANT_FUTURE
 
-private fun compareAt(phase: Contest.Phase, c1: Contest, c2: Contest): Int =
+private fun basicComparator(phase: Contest.Phase): Comparator<Contest> =
     when (phase) {
-        UPCOMING -> compareValuesBy(c1, c2) { it.startTime }
-        RUNNING -> compareValuesBy(c1, c2) { it.endTime }
-        FINISHED -> -compareValuesBy(c1, c2) { it.endTime }
-    }
-
-private fun comparator(phase: Contest.Phase): Comparator<Contest> =
-    Comparator { c1, c2 -> compareAt(phase, c1, c2) }
-    /*when (phase) {
         UPCOMING -> compareBy { it.startTime }
         RUNNING -> compareBy { it.endTime }
         FINISHED -> compareByDescending { it.endTime }
-    }*/
-
-private fun comparatorAt(time: Instant) = Comparator<Contest> { c1, c2 ->
-    val phase1 = c1.phaseAt(time)
-    val phase2 = c2.phaseAt(time)
-    if (phase1 != phase2) {
-        compareValuesBy(phase1, phase2) {
-            when (it) {
-                FINISHED -> 0
-                RUNNING -> 1
-                UPCOMING -> 2
-            }
-        }
-    } else {
-        compareAt(phase1, c1, c2)
     }
-}.thenBy { it.platform }.thenBy { it.id }.thenBy { it.duration }
 
 private fun ImmutableList<Contest>.sortedAt(at: Instant): Map<Contest.Phase, ImmutableList<Contest>> {
     val map = groupBy { it.phaseAt(at) }
     return map.mapValues { [phase, list] ->
-        val comparator = comparator(phase)
+        val comparator = basicComparator(phase)
             .thenBy { it.platform }.thenBy { it.id }.thenBy { it.duration }
 
         list.sortedWith(comparator).toImmutableList()
