@@ -17,7 +17,6 @@ import com.demich.cps.platforms.utils.codeforces.CodeforcesHandleCssTag
 import com.demich.cps.platforms.utils.codeforces.toCssTag
 import com.demich.cps.platforms.utils.codeforces.toUserTag
 import com.demich.cps.utils.jsonCPS
-import com.demich.cps.utils.toSystemLocalDate
 import com.demich.datastore_itemized.ItemizedDataStore
 import com.demich.datastore_itemized.combine
 import com.demich.datastore_itemized.dataStoreWrapper
@@ -27,6 +26,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.Month
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlin.time.Clock
@@ -177,4 +178,6 @@ private fun Collection<CodeforcesLostEntry>.counters(): String {
 }
 
 private fun isCFMagicSafeMonth(): Boolean =
-    Clock.System.now().toSystemLocalDate().month in Month.MARCH .. Month.OCTOBER
+    context(TimeZoneContext.System.currentTimeZone()) {
+        Clock.System.now().toLocalDateTime().month in Month.MARCH .. Month.OCTOBER
+    }

@@ -6,6 +6,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 
 val LocalTimeZone = staticCompositionLocalOf<TimeZone> {
@@ -25,3 +26,6 @@ fun ProvideSystemTimeZone(content: @Composable () -> Unit) {
         content = content
     )
 }
+
+private fun getSystemTimeZone(): TimeZone =
+    TimeZoneContext.System.currentTimeZone()
