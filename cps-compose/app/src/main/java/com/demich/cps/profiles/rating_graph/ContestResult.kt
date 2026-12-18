@@ -30,7 +30,6 @@ import com.demich.cps.utils.ProvideContentColor
 import com.demich.cps.utils.contextLocalTimeZone
 import com.demich.cps.utils.toSignedString
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 
 @Composable
@@ -43,7 +42,7 @@ internal fun ContestResult(
         rating = ratingChange.rating,
         change = ratingChange.run { if (oldRating == null) null else ratingDiff() },
         contestTitle = ratingChange.contestTitle,
-        date = contextLocalTimeZone { ratingChange.date.toLocalDateTime(timeZone = contextOf<TimeZone>()) },
+        date = contextLocalTimeZone { ratingChange.date.toLocalDateTime() },
         rank = ratingChange.rank,
         ratingColor = ratingColor,
         modifier = modifier

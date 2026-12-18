@@ -15,11 +15,11 @@ context(timeZone: TimeZone)
 fun Contest.formatDateRangeCompact(): String {
     require(startTime <= endTime)
 
-    val startLocalDateTime = startTime.toLocalDateTime(timeZone)
+    val startLocalDateTime = startTime.toLocalDateTime()
     val start = startLocalDateTime.formatFullDateTime(showDayOfWeek = true, showYear = false)
     if (startTime == endTime) return start
 
-    val endLocalDateTime = endTime.toLocalDateTime(timeZone)
+    val endLocalDateTime = endTime.toLocalDateTime()
     val end = if (eventDuration < 24.hours) endLocalDateTime.formatTime() else "..."
 
     return "$start-$end"
@@ -34,11 +34,11 @@ fun Contest.formatDateRange(
     //TODO: show year
     val showYear = false
 
-    val startLocalDateTime = startTime.toLocalDateTime(timeZone)
+    val startLocalDateTime = startTime.toLocalDateTime()
     val start = startLocalDateTime.formatFullDateTime(showDayOfWeek = showDayOfWeek, showYear = showYear)
     if (startTime == endTime) return start
 
-    endTime.toLocalDateTime(timeZone).run {
+    endTime.toLocalDateTime().run {
         return if (date == startLocalDateTime.date) {
             "$start-${formatTime()}"
         } else {

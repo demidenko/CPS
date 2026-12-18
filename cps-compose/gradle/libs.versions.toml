@@ -4,7 +4,7 @@ kotlin = "2.5.0"
 ksp = "2.3.16" # https://github.com/google/ksp/releases
 
 serialization = "1.13.0" # https://github.com/Kotlin/kotlinx.serialization/releases
-datetime = "0.8.0" # https://github.com/Kotlin/kotlinx-datetime/releases
+datetime = "0.9.0" # https://github.com/Kotlin/kotlinx-datetime/releases
 coroutines = "1.11.0" # https://github.com/Kotlin/kotlinx.coroutines/releases
 collections-immutable = "0.5.2" # https://github.com/Kotlin/kotlinx.collections.immutable/releases
 

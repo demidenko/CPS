@@ -10,6 +10,6 @@ fun getSystemTimeZone(): TimeZone =
     TimeZone.currentSystemDefault()
 
 fun Instant.toSystemDateTime(): LocalDateTime =
-    toLocalDateTime(timeZone = getSystemTimeZone())
+    toLocalDateTime(getSystemTimeZone())
 
 fun Instant.toSystemLocalDate(): LocalDate = toSystemDateTime().date

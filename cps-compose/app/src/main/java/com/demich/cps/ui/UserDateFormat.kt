@@ -99,10 +99,10 @@ fun Instant.formatFullDateTime(
     showYear: Boolean = true,
     showDayOfWeek: Boolean = false
 ): String =
-    toLocalDateTime(timeZone = timeZone)
+    toLocalDateTime()
         .formatFullDateTime(showYear = showYear, showDayOfWeek = showDayOfWeek)
 
 context(timeZone: TimeZone)
 fun Instant.formatFullDate(): String =
-    toLocalDateTime(timeZone = timeZone).date
+    toLocalDateTime().date
         .format(CPSDateFormats.dateFormat(showYear = true, showDayOfWeek = false))
