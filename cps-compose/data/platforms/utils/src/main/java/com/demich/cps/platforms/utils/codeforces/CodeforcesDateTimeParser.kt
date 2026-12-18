@@ -1,7 +1,7 @@
 package com.demich.cps.platforms.utils.codeforces
 
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.UtcOffset
 import kotlinx.datetime.format.MonthNames
 import kotlinx.datetime.format.alternativeParsing
 import kotlinx.datetime.format.char
@@ -14,7 +14,7 @@ internal interface CodeforcesPageDateTimeParser {
 }
 
 internal class CodeforcesPageDateTimeParserImpl: CodeforcesPageDateTimeParser {
-    private val moscowTimeZone = TimeZone.of("Europe/Moscow")
+    private val moscowUtcOffset = UtcOffset(hours = +3) // TimeZone "Europe/Moscow"
 
     private val dateTimeFormat = LocalDateTime.Format {
         alternativeParsing({
@@ -39,7 +39,8 @@ internal class CodeforcesPageDateTimeParserImpl: CodeforcesPageDateTimeParser {
     }
 
     override fun parse(input: String) =
-        LocalDateTime.parse(input = input, format = dateTimeFormat).toInstant(moscowTimeZone)
+        LocalDateTime.parse(input = input, format = dateTimeFormat)
+            .toInstant(offset = moscowUtcOffset)
 }
 
 context(parser: CodeforcesPageDateTimeParser)
