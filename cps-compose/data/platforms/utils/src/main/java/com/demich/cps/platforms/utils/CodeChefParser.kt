@@ -5,7 +5,8 @@ import com.demich.cps.profiles.userinfo.CodeChefUserInfo
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toInstant
 import kotlin.time.Instant
@@ -35,4 +36,4 @@ fun CodeChefRatingChange.date(): Instant =
         date(LocalDate.Formats.ISO)
         char(' ')
         time(LocalTime.Formats.ISO)
-    }.parse(end_date).toInstant(TimeZone.of("IST"))
+    }.parse(end_date).toInstant(TimeZoneContext.System.get("IST"), TransitionHandler.USE_OFFSET_BEFORE)
