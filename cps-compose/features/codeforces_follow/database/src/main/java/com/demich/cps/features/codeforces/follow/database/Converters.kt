@@ -1,7 +1,7 @@
 package com.demich.cps.features.codeforces.follow.database
 
 import androidx.room3.ColumnTypeConverter
-import com.demich.cps.features.room.RoomJsonConverter
+import com.demich.cps.features.room.RoomJsonConverterNullable
 import com.demich.cps.profiles.userinfo.CodeforcesUserInfo
 import kotlinx.serialization.SerializationException
 
@@ -38,14 +38,14 @@ internal class IntCollectionAsBytesConverter {
         buildSet(capacity = s.intCollectionSize()) { extractInts(s) }
 }
 
-internal class CodeforcesUserInfoConverter: RoomJsonConverter<CodeforcesUserInfo?>() {
+internal class CodeforcesUserInfoConverter: RoomJsonConverterNullable<CodeforcesUserInfo>() {
     @ColumnTypeConverter
-    override fun encode(value: CodeforcesUserInfo?) = encodeToString(value)
+    override fun encode(value: CodeforcesUserInfo?) = value?.let { encodeToString(it) }
 
     @ColumnTypeConverter
-    override fun decode(str: String): CodeforcesUserInfo? {
+    override fun decode(str: String?): CodeforcesUserInfo? {
         return try {
-            decodeFromString(str)
+            str?.let { decodeFromString(it) }
         } catch (e: SerializationException) {
             null
         }
