@@ -246,8 +246,8 @@ private suspend fun CodeforcesLostStorage.updateLost(
     }
 }
 
-private suspend fun CodeforcesLostStorage.editNullColorTags(
-    tag: (CodeforcesLostEntry) -> CodeforcesUserTag?
+private suspend inline fun CodeforcesLostStorage.editNullColorTags(
+    crossinline tag: (CodeforcesLostEntry) -> CodeforcesUserTag?
 ) {
     editEntries {
         replaceValues {
