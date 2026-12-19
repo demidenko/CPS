@@ -9,8 +9,8 @@ interface CodeforcesLostStorage {
 internal suspend inline fun <reified T: CodeforcesLostEntry> CodeforcesLostStorage.getEntriesOf(): List<T> =
     getEntries().values.filterIsInstance<T>()
 
-suspend inline fun CodeforcesLostStorage.editEntries(
-    crossinline block: MutableMap<Int, CodeforcesLostEntry>.() -> Unit
+suspend fun CodeforcesLostStorage.editEntries(
+    block: MutableMap<Int, CodeforcesLostEntry>.() -> Unit
 ) {
     update {
         it.toMutableMap().apply(block)
