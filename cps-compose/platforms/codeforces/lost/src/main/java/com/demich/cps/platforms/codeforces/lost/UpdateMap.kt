@@ -3,12 +3,12 @@ package com.demich.cps.platforms.codeforces.lost
 internal inline fun <K, V: Any> MutableCollection<MutableMap.MutableEntry<K, V>>.replaceValues(
     transform: (K, V) -> V?
 ) {
-    removeAllInline {
-        val newValue = transform(it.key, it.value)
-        if (newValue == null) true
-        else {
-            it.setValue(newValue)
-            false
+    with(iterator()) {
+        while (hasNext()) {
+            val it = next()
+            val newValue = transform(it.key, it.value)
+            if (newValue == null) remove()
+            else it.setValue(newValue)
         }
     }
 }
@@ -65,16 +65,5 @@ private fun merge(a: CodeforcesLostEntry, b: CodeforcesLostEntry): CodeforcesLos
             is CodeforcesLostBlogEntryFresh -> a.copy(authorUserTag = userTag)
             is CodeforcesLostBlogEntrySuspect -> b.copy(authorUserTag = userTag)
         }
-    }
-}
-
-
-// based on std removeAll
-private inline fun <T> MutableIterable<T>.removeAllInline(predicate: (T) -> Boolean) {
-    with(iterator()) {
-        while (hasNext())
-            if (predicate(next())) {
-                remove()
-            }
     }
 }
