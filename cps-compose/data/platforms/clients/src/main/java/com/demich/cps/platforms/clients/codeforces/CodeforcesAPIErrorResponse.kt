@@ -97,11 +97,11 @@ internal fun CodeforcesAPIErrorResponse.toApiException(): CodeforcesApiException
     }
 
     comment.ifIsFieldMsg("contestId") { msg ->
-        msg.ifIntSurrounded("Contest with id ", " not found") {
-            return CodeforcesApiContestNotFoundException(comment, contestId = it)
+        msg.ifIntegerSurrounded("Contest with id ", " not found") {
+            return CodeforcesApiContestNotFoundException(comment, contestId = it.toInt())
         }
-        msg.ifIntSurrounded("Contest with id ", " has not started") {
-            return CodeforcesApiContestNotStartedException(comment, contestId = it)
+        msg.ifIntegerSurrounded("Contest with id ", " has not started") {
+            return CodeforcesApiContestNotStartedException(comment, contestId = it.toInt())
         }
         when (msg) {
             "Rating changes are unavailable for this contest" -> return CodeforcesApiContestRatingChangesUnavailableException(comment)
@@ -110,8 +110,8 @@ internal fun CodeforcesAPIErrorResponse.toApiException(): CodeforcesApiException
     }
 
     comment.ifIsFieldMsg("blogEntryId") { msg ->
-        msg.ifIntSurrounded("Blog entry with id ", " not found") {
-            return CodeforcesApiBlogEntryNotFoundException(comment, blogEntryId = it)
+        msg.ifIntegerSurrounded("Blog entry with id ", " not found") {
+            return CodeforcesApiBlogEntryNotFoundException(comment, blogEntryId = it.toInt())
         }
     }
 
@@ -120,8 +120,8 @@ internal fun CodeforcesAPIErrorResponse.toApiException(): CodeforcesApiException
         // "Internal Server Error" -> status 500
     }
 
-    comment.ifIntSurrounded("Blog entry with id ", " not found") {
-        return CodeforcesApiBlogEntryNotFoundException(comment, blogEntryId = it)
+    comment.ifIntegerSurrounded("Blog entry with id ", " not found") {
+        return CodeforcesApiBlogEntryNotFoundException(comment, blogEntryId = it.toInt())
     }
 
     return CodeforcesApiUnspecifiedException(comment)
@@ -163,13 +163,7 @@ private inline fun String.ifSurrounded(prefix: String, suffix: String, block: (S
     }
 }
 
-private inline fun String.ifIntSurrounded(prefix: String, suffix: String, block: (Int) -> Unit) {
-    ifSurrounded(prefix = prefix, suffix = suffix) {
-        it.toIntOrNull()?.let(block)
-    }
-}
-
-private inline fun String.ifLongSurrounded(prefix: String, suffix: String, block: (Long) -> Unit) {
+private inline fun String.ifIntegerSurrounded(prefix: String, suffix: String, block: (Long) -> Unit) {
     ifSurrounded(prefix = prefix, suffix = suffix) {
         it.toLongOrNull()?.let(block)
     }
