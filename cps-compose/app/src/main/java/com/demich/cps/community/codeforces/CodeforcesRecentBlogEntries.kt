@@ -74,9 +74,10 @@ private fun RecentBlogEntry(
     recentComments: CodeforcesRecentCommentsOfBlogEntry,
     modifier: Modifier = Modifier
 ) {
-    val blogEntry = recentComments.blogEntry
-    val unique = remember(recentComments) {
-        recentComments.comments.distinctBy { it.author }
+    val (blogEntry, comments) = recentComments
+
+    val unique = remember(comments) {
+        comments.distinctBy { it.author }
     }
 
     RecentBlogEntry(
