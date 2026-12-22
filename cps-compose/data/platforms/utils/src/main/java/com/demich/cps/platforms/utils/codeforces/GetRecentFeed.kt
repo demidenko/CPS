@@ -17,7 +17,7 @@ private fun extractRecentFeed(source: String): CodeforcesRecentFeed {
     val usedIds = mutableSetOf<Int>()
     var index = 0
     for (comment in comments) {
-        val id = comment.blogEntryId
+        val id = comment.blogEntry.id
         if (id !in blogEntriesIds) {
             blogEntriesIds.add(id)
             if (index < blogEntries.size) {
@@ -43,8 +43,8 @@ private fun extractRecentFeed(source: String): CodeforcesRecentFeed {
 
 private fun CodeforcesWebComment.toRecentFeedBlogEntry(isLowRated: Boolean) =
     CodeforcesRecentFeedBlogEntry(
-        id = blogEntryId,
-        title = blogEntryTitle,
-        author = blogEntryAuthor,
+        id = blogEntry.id,
+        title = blogEntry.title,
+        author = blogEntry.author,
         isLowRated = isLowRated
     )

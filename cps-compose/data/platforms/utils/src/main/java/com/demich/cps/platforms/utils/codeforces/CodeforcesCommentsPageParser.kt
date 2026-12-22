@@ -56,9 +56,11 @@ class CodeforcesCommentsPageParser:
             html = commentHtml,
             rating = commentRating,
             creationTime = commentCreationTime,
-            blogEntryId = blogEntryId,
-            blogEntryTitle = blogEntryTitle,
-            blogEntryAuthor = blogEntryAuthor,
+            blogEntry = BlogEntryHeader(
+                id = blogEntryId,
+                title = blogEntryTitle,
+                author = blogEntryAuthor
+            )
         )
     }
 
@@ -72,3 +74,9 @@ class CodeforcesCommentsPageParser:
     fun parseComments(page: String): List<CodeforcesWebComment> =
         extractComments(page.parseDocument()).values().toList()
 }
+
+private data class BlogEntryHeader(
+    override val id: Int,
+    override val title: String,
+    override val author: CodeforcesHandle
+): CodeforcesWebBlogEntryHeader

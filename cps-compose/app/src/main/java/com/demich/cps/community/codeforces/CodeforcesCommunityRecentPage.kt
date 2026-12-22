@@ -150,7 +150,7 @@ private fun RecentCommentsInBlogEntry(
 }
 
 private fun CodeforcesRecentFeed.grouped(): List<CodeforcesRecentCommentsOfBlogEntry> {
-    val commentsGrouped = comments.groupBy { it.blogEntryId }
+    val commentsGrouped = comments.groupBy { it.blogEntry.id }
     return blogEntries.map { blogEntry ->
         CodeforcesRecentCommentsOfBlogEntry(
             blogEntry = blogEntry,

@@ -69,7 +69,7 @@ fun CodeforcesComments(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable {
-                    uriHandler.openUri(CodeforcesUrls.comment(blogEntryId = comment.blogEntryId, commentId = comment.id))
+                    uriHandler.openUri(CodeforcesUrls.comment(blogEntryId = comment.blogEntry.id, commentId = comment.id))
                 }
                 .padding(start = 3.dp, end = 5.dp, top = 2.dp, bottom = 3.dp)
                 .animateContentSize()
@@ -87,7 +87,7 @@ private fun Comment(
     Comment(
         modifier = modifier,
         authorHandle = comment.author.toHandleSpan(),
-        blogEntryTitle = comment.blogEntryTitle.takeIf { showBlogEntryTitle },
+        blogEntryTitle = comment.blogEntry.title.takeIf { showBlogEntryTitle },
         rating = comment.rating,
         timeAgo = contextLocalTimeZone { comment.creationTime.formatTimeAgo(until = localCurrentTime) },
         commentHtml = comment.html

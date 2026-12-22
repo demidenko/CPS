@@ -8,7 +8,5 @@ data class CodeforcesWebComment(
     val html: String,
     val rating: Int,
     val creationTime: Instant,
-    val blogEntryId: Int,
-    val blogEntryTitle: String,
-    val blogEntryAuthor: CodeforcesHandle
+    val blogEntry: CodeforcesWebBlogEntryHeader
 )

@@ -5,13 +5,19 @@ import com.demich.cps.platforms.utils.parseHtmlElement
 import kotlin.time.Instant
 
 data class CodeforcesWebBlogEntry(
-    val id: Int,
-    val title: String,
-    val author: CodeforcesHandle,
+    override val id: Int,
+    override val title: String,
+    override val author: CodeforcesHandle,
     val creationTime: Instant,
     val rating: Int,
     val commentsCount: Int?
-)
+): CodeforcesWebBlogEntryHeader
+
+interface CodeforcesWebBlogEntryHeader {
+    val id: Int
+    val title: String
+    val author: CodeforcesHandle
+}
 
 fun CodeforcesBlogEntry.extractTitle(): String =
     title.parseHtmlElement().text()

@@ -6,8 +6,8 @@ data class CodeforcesRecentFeed(
 )
 
 data class CodeforcesRecentFeedBlogEntry(
-    val id: Int,
-    val title: String,
-    val author: CodeforcesHandle,
+    override val id: Int,
+    override val title: String,
+    override val author: CodeforcesHandle,
     val isLowRated: Boolean
-)
+): CodeforcesWebBlogEntryHeader
