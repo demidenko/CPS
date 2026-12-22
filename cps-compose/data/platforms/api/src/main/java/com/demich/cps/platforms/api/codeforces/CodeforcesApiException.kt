@@ -9,7 +9,7 @@ class CodeforcesApiCallLimitExceededException(comment: String): CodeforcesApiExc
 
 class CodeforcesApiUserNotFoundException(comment: String, val handle: String): CodeforcesApiException(comment)
 
-class CodeforcesApiBlogEntryNotFoundException(comment: String, val blogEntryId: Int): CodeforcesApiException(comment)
+class CodeforcesApiBlogEntryNotFoundException(comment: String, val blogEntryId: Long): CodeforcesApiException(comment)
 
 class CodeforcesApiBlogReadNotAllowedException(comment: String): CodeforcesApiException(comment)
 

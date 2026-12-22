@@ -111,7 +111,7 @@ internal fun CodeforcesAPIErrorResponse.toApiException(): CodeforcesApiException
 
     comment.ifIsFieldMsg("blogEntryId") { msg ->
         msg.ifIntegerSurrounded("Blog entry with id ", " not found") {
-            return CodeforcesApiBlogEntryNotFoundException(comment, blogEntryId = it.toInt())
+            return CodeforcesApiBlogEntryNotFoundException(comment, blogEntryId = it)
         }
     }
 
@@ -121,7 +121,7 @@ internal fun CodeforcesAPIErrorResponse.toApiException(): CodeforcesApiException
     }
 
     comment.ifIntegerSurrounded("Blog entry with id ", " not found") {
-        return CodeforcesApiBlogEntryNotFoundException(comment, blogEntryId = it.toInt())
+        return CodeforcesApiBlogEntryNotFoundException(comment, blogEntryId = it)
     }
 
     return CodeforcesApiUnspecifiedException(comment)
