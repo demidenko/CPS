@@ -52,7 +52,7 @@ class CodeforcesFollowWorker(
             profiles = profiles,
             lastOnline = lastOnlineItem(),
             currentTime = Clock.System.now(),
-            safeToSkipDuration = 18.hours
+            safeToSkipDuration = 6.hours // cf api record: 60h ago but user online
         )
 
         val blogsToUpdate = repository.blogs().filter {
