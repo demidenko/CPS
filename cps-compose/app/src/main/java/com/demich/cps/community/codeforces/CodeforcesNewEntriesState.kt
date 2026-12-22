@@ -10,7 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.UriHandler
 import com.demich.cps.platforms.api.codeforces.CodeforcesUrls
-import com.demich.cps.platforms.utils.codeforces.CodeforcesWebBlogEntry
+import com.demich.cps.platforms.utils.codeforces.CodeforcesWebBlogEntryHeader
 import com.demich.cps.utils.NewEntryType
 import com.demich.cps.utils.backgroundCoroutineScope
 import com.demich.cps.utils.context
@@ -56,8 +56,8 @@ fun rememberNewEntriesState(): NewEntriesState {
 
 @Stable
 abstract class CodeforcesNewEntriesState {
-    protected open fun onOpenBlogEntry(blogEntry: CodeforcesWebBlogEntry) = Unit
-    fun openBlogEntry(blogEntry: CodeforcesWebBlogEntry, handler: UriHandler) {
+    protected open fun onOpenBlogEntry(blogEntry: CodeforcesWebBlogEntryHeader) = Unit
+    fun openBlogEntry(blogEntry: CodeforcesWebBlogEntryHeader, handler: UriHandler) {
         onOpenBlogEntry(blogEntry)
         handler.openUri(CodeforcesUrls.blogEntry(blogEntryId = blogEntry.id))
     }
@@ -86,7 +86,7 @@ fun rememberCodeforcesNewEntriesState(
 
     return remember(newEntriesState, showNewEntries) {
         object : CodeforcesNewEntriesState() {
-            override fun onOpenBlogEntry(blogEntry: CodeforcesWebBlogEntry) {
+            override fun onOpenBlogEntry(blogEntry: CodeforcesWebBlogEntryHeader) {
                 newEntriesState.markOpened(id = blogEntry.id)
             }
 
