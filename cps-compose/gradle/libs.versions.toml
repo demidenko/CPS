@@ -27,9 +27,9 @@ datastore = "1.3.0" # https://developer.android.com/jetpack/androidx/releases/da
 jsoup = "1.23.2" # https://github.com/jhy/jsoup/releases
 jspecify = "1.0.0"
 
-resaca = "5.1.7" # https://github.com/sebaslogen/resaca/releases
+resaca = "5.1.8" # https://github.com/sebaslogen/resaca/releases
 
-korlibs = "6.0.1"
+korlibs = "6.1.0" # https://github.com/korlibs/korlibs-crypto/releases
 
 accompanist = "0.37.3"
 
@@ -72,7 +72,7 @@ androidx-datastore-preferences = { module = "androidx.datastore:datastore-prefer
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 resaca = { module = "io.github.sebaslogen:resaca", version.ref = "resaca" }
-korlibs-crypto = { module = "com.soywiz:korlibs-crypto", version.ref = "korlibs" }
+korlibs-crypto = { module = "org.korge:korlibs-crypto", version.ref = "korlibs" }
 
 accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist" }
 
