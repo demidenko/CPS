@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.demich.cps.LocalDevModeEnabled
 import com.demich.cps.contests.database.Contest
+import com.demich.cps.contests.fetching.ContestsFetchSource
 import com.demich.cps.contests.list_items.ContestItem
 import com.demich.cps.contests.monitors.CodeforcesMonitorDataStore
 import com.demich.cps.contests.monitors.flowOfContestId
@@ -220,28 +221,29 @@ private fun ContestsReloadablePager(
     onDeleteRequest: (Contest) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    if (loadingState != null) {
-        CPSSwipeRefreshBox(
-            isRefreshing = loadingState.loadingStatus == LOADING,
-            onRefresh = onReloadRequest,
-            modifier = modifier
-        ) {
-            Column {
+    CPSSwipeRefreshBox(
+        isRefreshing = loadingState?.loadingStatus == LOADING,
+        enabled = loadingState != null,
+        onRefresh = onReloadRequest,
+        modifier = modifier
+    ) {
+        Column {
+            loadingState?.errors?.let {
                 LoadingErrors(
-                    loadingState = loadingState,
+                    errors = it,
                     modifier = Modifier
                         .fillMaxWidth()
                 )
-                ContestsPager(
-                    sortedContests = sortedContests,
-                    pager = pager,
-                    viewState = viewState,
-                    filterState = filterState,
-                    onDeleteRequest = onDeleteRequest,
-                    modifier = Modifier
-                        .fillMaxSize()
-                )
             }
+            ContestsPager(
+                sortedContests = sortedContests,
+                pager = pager,
+                viewState = viewState,
+                filterState = filterState,
+                onDeleteRequest = onDeleteRequest,
+                modifier = Modifier
+                    .fillMaxSize()
+            )
         }
     }
 }
@@ -363,11 +365,10 @@ internal fun Modifier.contestItemPaddings() =
 
 @Composable
 private fun LoadingErrors(
-    loadingState: ContestsLoadingState,
+    errors: List<Pair<ContestsFetchSource?, Throwable>>,
     modifier: Modifier = Modifier
 ) {
     val exposeAll = LocalDevModeEnabled.current
-    val errors = loadingState.errors
 
     val message = remember(errors, exposeAll) {
         if (errors.isEmpty()) null

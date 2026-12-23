@@ -358,6 +358,7 @@ fun CPSCountBadge(count: Int) {
 @Composable
 fun CPSSwipeRefreshBox(
     isRefreshing: Boolean,
+    enabled: Boolean = true,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
@@ -368,7 +369,7 @@ fun CPSSwipeRefreshBox(
     )
     Box(
         modifier = modifier
-            .pullRefresh(state)
+            .pullRefresh(state = state, enabled = enabled)
             .clipToBounds()
     ) {
         content()
