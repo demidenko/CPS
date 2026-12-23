@@ -1,7 +1,6 @@
 package com.demich.cps.community.codeforces
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -143,21 +142,16 @@ private fun CodeforcesPagerHeader(
             .height(CPSDefaults.tabsRowHeight)
             .background(cpsColors.topBarBackground)
     ) {
-        Box(
+        Icon(
+            painter = platformLogoPainterOrThrow(platform = codeforces),
+            contentDescription = null,
+            tint = cpsColors.content,
             modifier = Modifier
                 .padding(vertical = 10.dp)
                 .padding(start = 6.dp, end = 10.dp)
-        ) {
-            Icon(
-                painter = platformLogoPainterOrThrow(platform = codeforces),
-                contentDescription = null,
-                tint = cpsColors.content,
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .aspectRatio(1f)
-                    .fillMaxSize()
-            )
-        }
+                .aspectRatio(1f)
+                .fillMaxSize()
+        )
 
         CommunityTabRow(
             modifier = Modifier.fillMaxSize(),
