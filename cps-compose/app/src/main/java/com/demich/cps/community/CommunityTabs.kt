@@ -2,8 +2,7 @@ package com.demich.cps.community
 
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.material.BadgedBox
 import androidx.compose.material.TabPosition
@@ -11,7 +10,6 @@ import androidx.compose.material.TabRow
 import androidx.compose.material.TabRowDefaults
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -60,34 +58,32 @@ fun CommunityTab(
     selectedTextColor: Color,
     unselectedTextColor: Color
 ) {
-    Box(modifier = modifier.fillMaxSize()) {
-        BadgedBox(
-            modifier = Modifier.align(Alignment.Center),
-            badge = {
-                if (badgeCount != null) { // TODO: not proper, use sealed?
-                    AnimatedVisibleOfNotNull(
-                        value = badgeCount.takeIf { it != 0 },
-                        enter = scaleIn(),
-                        exit = scaleOut(),
-                        content = { CPSCountBadge(count = it) }
-                    )
-                }
+    BadgedBox(
+        modifier = modifier.wrapContentSize(),
+        badge = {
+            if (badgeCount != null) { // TODO: not proper, use sealed?
+                AnimatedVisibleOfNotNull(
+                    value = badgeCount.takeIf { it != 0 },
+                    enter = scaleIn(),
+                    exit = scaleOut(),
+                    content = { CPSCountBadge(count = it) }
+                )
             }
-        ) {
-            Text(
-                text = title,
-                color = tabColor(
-                    index = index,
-                    selectedIndex = pagerState.currentPage,
-                    selectedOffset = pagerState.currentPageOffsetFraction,
-                    selectedTextColor = selectedTextColor,
-                    unselectedTextColor = unselectedTextColor
-                ),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.075.em,
-            )
         }
+    ) {
+        Text(
+            text = title,
+            color = tabColor(
+                index = index,
+                selectedIndex = pagerState.currentPage,
+                selectedOffset = pagerState.currentPageOffsetFraction,
+                selectedTextColor = selectedTextColor,
+                unselectedTextColor = unselectedTextColor
+            ),
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.075.em,
+        )
     }
 }
 
