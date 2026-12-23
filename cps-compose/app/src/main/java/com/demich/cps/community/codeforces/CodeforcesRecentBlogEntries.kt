@@ -2,11 +2,11 @@ package com.demich.cps.community.codeforces
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material.Divider
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -137,24 +137,20 @@ private fun RecentBlogEntryFooter(
             maxLines = 1,
         )
         if (commentators.isNotEmpty()) {
-            Box(
+            CommentsRow(
+                iconSize = iconSize,
+                spaceSize = 1.dp,
                 modifier = Modifier
                     .weight(1f)
                     .padding(start = 10.dp)
-                    .fillMaxWidth()
+                    .wrapContentWidth(Alignment.End)
             ) {
-                CommentsRow(
-                    iconSize = iconSize,
-                    spaceSize = 1.dp,
-                    modifier = Modifier.align(Alignment.TopEnd)
-                ) {
-                    Text(
-                        text = commentators,
-                        fontSize = fontSize,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                Text(
+                    text = commentators,
+                    fontSize = fontSize,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
     }
