@@ -155,6 +155,8 @@ private fun CodeforcesPagerHeader(
 
         CommunityTabRow(
             modifier = Modifier.fillMaxSize(),
+            backgroundColor = cpsColors.topBarBackground,
+            indicatorColor = cpsColors.accent,
             pagerState = pagerState
         ) {
             pagerState.tabs.forEach { title ->
@@ -164,7 +166,6 @@ private fun CodeforcesPagerHeader(
                     pagerState = pagerState,
                     newEntriesState = newEntriesState,
                     modifier = Modifier
-                        .background(cpsColors.topBarBackground)
                         .clickableNoRipple {
                             animationScope.launch { pagerState.scrollTo(title) }
                         }

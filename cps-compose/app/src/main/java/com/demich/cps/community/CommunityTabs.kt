@@ -20,27 +20,28 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.demich.cps.ui.AnimatedVisibleOfNotNull
 import com.demich.cps.ui.CPSCountBadge
-import com.demich.cps.ui.theme.cpsColors
 import kotlin.math.max
 import kotlin.math.min
 
 @Composable
 fun CommunityTabRow(
     modifier: Modifier = Modifier,
+    backgroundColor: Color,
+    indicatorColor: Color,
     pagerState: PagerState,
     tabs: @Composable () -> Unit
 ) {
     TabRow(
         modifier = modifier,
         selectedTabIndex = pagerState.currentPage,
-        backgroundColor = cpsColors.background,
+        backgroundColor = backgroundColor,
         indicator = { tabPositions ->
             TabRowDefaults.Indicator(
                 modifier = Modifier.pagerTabIndicatorOffset(
                     pagerState = pagerState,
                     tabPositions = tabPositions
                 ),
-                color = cpsColors.accent
+                color = indicatorColor
             )
         },
         divider = { },
