@@ -39,9 +39,9 @@ private fun Duration.formatRoundedTime(): String =
 
 context(timeZone: TimeZone)
 fun Instant.formatRoundedTime(until: Instant): String {
-    daysUntil(until, timeZone = timeZone).let { days ->
-        if (days > 0) monthsUntil(until, timeZone = timeZone).let { months ->
-            if (months > 0) yearsUntil(until, timeZone = timeZone).let { years ->
+    daysUntil(until).let { days ->
+        if (days > 0) monthsUntil(until).let { months ->
+            if (months > 0) yearsUntil(until).let { years ->
                 if (years > 1) return "$years years"
             }
             if (months > 1) return "$months months"

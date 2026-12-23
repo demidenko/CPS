@@ -36,7 +36,6 @@ import com.demich.cps.ui.theme.cpsColors
 import com.demich.cps.utils.contextLocalTimeZone
 import com.demich.cps.utils.formatTimeAgo
 import com.demich.cps.utils.localCurrentTime
-import kotlinx.datetime.TimeZone
 import kotlinx.datetime.yearsUntil
 import kotlin.time.Instant
 
@@ -173,7 +172,7 @@ private fun UserOnlineInfo(
         UserOnlineInfo(
             modifier = modifier,
             text = "online: " + time.formatTimeAgo(until = currentTime),
-            showWarning = time.yearsUntil(currentTime, timeZone = contextOf<TimeZone>()) > 0
+            showWarning = time.yearsUntil(currentTime) > 0
         )
     }
 }
