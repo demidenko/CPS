@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.demich.cps.community.CommunityTab
@@ -61,7 +62,8 @@ fun CodeforcesCommunityScreen(
             backgroundLoader = backgroundLoader,
             pagerState = pagerState,
             newEntriesState = newEntriesState,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            backgroundColor = cpsColors.topBarBackground
         )
         Divider()
         CodeforcesPager(
@@ -133,14 +135,15 @@ private fun CodeforcesPagerHeader(
     backgroundLoader: CodeforcesCommunityBackgroundLoader,
     pagerState: CodeforcesCommunityPagerState,
     newEntriesState: NewEntriesState,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    backgroundColor: Color
 ) {
     val animationScope = rememberCoroutineScope()
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .height(CPSDefaults.tabsRowHeight)
-            .background(cpsColors.topBarBackground)
+            .background(backgroundColor)
     ) {
         Icon(
             painter = platformLogoPainterOrThrow(platform = codeforces),
@@ -155,7 +158,7 @@ private fun CodeforcesPagerHeader(
 
         CommunityTabRow(
             modifier = Modifier.fillMaxSize(),
-            backgroundColor = cpsColors.topBarBackground,
+            backgroundColor = backgroundColor,
             indicatorColor = cpsColors.accent,
             pagerState = pagerState
         ) {
